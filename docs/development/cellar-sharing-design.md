@@ -12,6 +12,7 @@
 - **No separate "merge mode" setting.** The setting-free default (separate cellars + explicit move/copy) *is* the control; the only real per-request state is which cellar is currently "active" (a lightweight cellar switcher, session-based).
 - **Departing/removed members don't take their data with them** — content belongs to the cellar, not the person. `user` is repurposed to `created_by` (nullable, SET_NULL) for historical attribution only.
 - **Two roles are enough**: owner (manage membership, delete/rename cellar) and member (full CRUD on contents). No Django Group/Permission framework — matches the app's existing ad-hoc row-level-check style.
+- **Personal opinions move off the shared record.** `Vintage.rating`/`comment` move to a new per-user `VintageNote(vintage, user)`, so `Wine`/`Vintage` hold only factual, label-level data that is safe to share. Every member keeps their own rating of a jointly tracked vintage (§10).
 - **Biggest implementation cost isn't the sharing logic itself — it's the mechanical rescoping** of ~14 models' unique constraints and ~30 duplicated `.filter(user=request.user)` call sites from `user` to `cellar`. This is real but low-risk, since it can land as its own centralizing/de-duplicating PR before the sharing feature.
 
 ---
@@ -28,6 +29,74 @@
 - `storage/signals.py:8-16` auto-creates one default `Storage` on user signup — the template for auto-creating one personal `Cellar` per user, extended to a 3-step chain (`Cellar` → `CellarMembership(owner)` → default `Storage`).
 
 ## 2. Proposed data model
+
+Overview of the target model, including the `VintageNote` split from §10. Lookup vocab (`Grape`, `Region`, …) is collapsed into one box:
+
+```mermaid
+erDiagram
+    User ||--o{ CellarMembership : "has"
+    Cellar ||--|{ CellarMembership : "has members"
+    Cellar ||--o{ CellarInvitation : "invites"
+    User |o--o{ CellarInvitation : "invited_by"
+
+    Cellar ||--o{ Wine : "owns catalog"
+    Cellar ||--o{ Storage : "owns storage"
+    Cellar |o--o{ LookupVocab : "owns (null = global)"
+
+    Wine ||--|{ Vintage : "vintages"
+    Wine }o--o{ LookupVocab : "grapes, region, ..."
+    Vintage ||--o{ WineImage : "images"
+    Vintage ||--o{ VintageNote : "notes"
+    User |o--o{ VintageNote : "writes"
+
+    Storage ||--o{ StorageItem : "holds"
+    Vintage ||--o{ StorageItem : "bottles of"
+    StorageItem ||--o{ StorageItemEvent : "history"
+
+    Cellar {
+        string name
+    }
+    CellarMembership {
+        int cellar_id FK
+        int user_id FK
+        enum role "owner | member"
+    }
+    CellarInvitation {
+        string email
+        string token "unique, unguessable"
+        enum status "pending | accepted | expired | revoked"
+        datetime expires_at
+    }
+    Wine {
+        int cellar_id FK
+        int created_by_id FK "nullable"
+        string name
+        enum wine_type
+        string country
+    }
+    Vintage {
+        int cellar_id FK
+        int year
+        float abv
+        string barcode
+        date drink_by
+    }
+    VintageNote {
+        int vintage_id FK
+        int user_id FK "nullable"
+        int rating "0-10"
+        text comment
+    }
+    StorageItem {
+        int storage_id FK
+        int vintage_id FK
+        int row
+        int column
+        decimal price
+    }
+```
+
+Every content model gets a `cellar` FK (scoping) and a nullable `created_by` (attribution only). `VintageNote` is the only content model scoped to a user rather than a cellar.
 
 New app `wine_cellar/apps/cellar/`, following the repo's per-app convention (`models.py`/`views.py`/`admin.py`/`forms.py`):
 
@@ -83,6 +152,28 @@ class CellarInvitation(models.Model):
 - **Owner**: rename/delete the cellar, invite/remove members, transfer ownership. **Member**: full CRUD on cellar contents, cannot manage membership. No finer-grained permissions (e.g. hiding specific notes from a partner) — explicitly out of scope for v1, called out here so it isn't silently scope-crept in later.
 - If the sole owner leaves/is removed from a 2-person cellar, the other member is auto-promoted to owner rather than leaving the cellar ownerless (a state the owner-only invite/remove UI couldn't otherwise recover from).
 - Invite by email (`CellarInvitation`): owner sends an invite; existing users get a notification/accept link, non-users get a signup link. Since public signup is closed by default (`ENABLE_SIGNUPS=False`, gated in `user/signup_adapter.py:6-9`), the invite token must explicitly bypass that gate **only** for the invited email — `is_open_for_signup` extended to accept a valid pending-invite token, and the accepted signup must verify the signed-up email matches the invited email (not just "any signup with a valid token"). Token must be unguessable (`secrets.token_urlsafe`, not sequential) and expire (`expires_at`).
+```mermaid
+sequenceDiagram
+    actor Owner
+    participant App
+    actor Invitee
+
+    Owner->>App: Invite email@example.com
+    App->>App: CellarInvitation(token, status=pending, expires_at)
+    App-->>Invitee: Email with accept link (token)
+    Invitee->>App: Open link
+    alt Token unknown, expired or revoked
+        App-->>Invitee: Error
+    else Invitee has an account
+        App->>App: Log in, check email matches invitation
+    else No account (signups closed)
+        App->>App: is_open_for_signup allows this token only
+        App->>App: Sign up, check email matches invitation
+    end
+    App->>App: CellarMembership(role=member), status=accepted
+    App-->>Invitee: Cellar now in navbar switcher
+```
+
 - `request.cellar` (session-based active cellar) must be **re-validated against current membership on every request**, not just at switch time — otherwise a just-removed member keeps a stale session pointer into a cellar they no longer belong to.
 - Cellar with zero remaining members (last member removed/account deleted) is deleted via a `post_delete` signal on `CellarMembership`, mirroring the existing signal-driven auto-create pattern in `storage/signals.py`.
 
@@ -97,9 +188,10 @@ class CellarInvitation(models.Model):
 3. Add nullable `cellar` FK to every `UserContentModel` subclass + `WineImage`.
 4. Data migration: backfill `cellar_id` from each row's owning user's personal cellar (built in step 2).
 5. Make `cellar` non-nullable; drop/recreate all `UniqueConstraint`s (`user`→`cellar`); rename `user`→`created_by`, relax to nullable/`SET_NULL`.
-6. Confirm `manage.py makemigrations --dry-run --check` is clean (per `CLAUDE.md` CI expectations) before merging.
+6. `VintageNote` split (§10) — independent of steps 1–5 and can land first, see §10 for its own migration steps.
+7. Confirm `manage.py makemigrations --dry-run --check` is clean (per `CLAUDE.md` CI expectations) before merging.
 
-**Touch points beyond models** (rescoping, not new logic): `wine/views.py` (~9 sites: `:64,70,78,499,573,629,889,933,1057`), `storage/views.py` (~11 sites), `wine/forms.py:183-201`, `wine/filters.py:125-145`, `wine/tasks.py:65-102`, `storage/signals.py:8-16`, `wine/admin.py` + `storage/admin.py` (add cellar-facing fields — `storage/admin.py` currently exposes no ownership field at all), `user/signup_adapter.py:6-9`, `wine/utils.py:23-25`. Recommend landing a **centralizing middleware/mixin** (`request.cellar`, resolved once, replacing all of the above ad-hoc `.filter(user=request.user)` calls and de-duplicating the two independently copy-pasted `Q(user=None) | Q(user=...))` implementations) as its own preparatory PR before the sharing feature lands — it's a net code-quality improvement independent of sharing, and de-risks the bigger migration.
+**Touch points beyond models** (rescoping, not new logic): `wine/views.py` (~9 sites: `:64,70,78,499,573,629,889,933,1057`), `storage/views.py` (~11 sites), `wine/forms.py:183-201`, `wine/filters.py:125-145`, `wine/tasks.py:65-102`, `storage/signals.py:8-16`, `wine/admin.py` + `storage/admin.py` (add cellar-facing fields — `storage/admin.py` currently exposes no ownership field at all), `user/signup_adapter.py:6-9`, `wine/utils.py:23-25`, `mcp_server/server.py` (every MCP tool queries `Wine.objects` and must be cellar-scoped too). Recommend landing a **centralizing middleware/mixin** (`request.cellar`, resolved once, replacing all of the above ad-hoc `.filter(user=request.user)` calls and de-duplicating the two independently copy-pasted `Q(user=None) | Q(user=...))` implementations) as its own preparatory PR before the sharing feature lands — it's a net code-quality improvement independent of sharing, and de-risks the bigger migration.
 
 ## 7. Deliberately deferred / out of scope for v1
 
@@ -119,12 +211,39 @@ What this actually requires:
 1. **A new authorization rule on `StorageItem` creation.** Today nothing checks this, because same-cellar was assumed. Adding a bottle must require membership in *both* `storage.cellar` (allowed to place stock there) *and* `vintage.wine.cellar` (allowed to reference that wine record) — these can now be different cellars.
 2. **A multi-cellar-aware wine/vintage picker for the "add stock" flow.** Instead of scoping to a single active cellar, the stock-add search becomes `Vintage.objects.filter(wine__cellar__in=<all cellars the user belongs to>)`, so a member can log a bottle of a jointly-tracked wine even though the stock itself goes into their own personal storage.
 3. **The single "active cellar" concept (§4) splits into two independent selections**: which cellar's *catalog* you're browsing/adding wines to, versus which of your *storages* new stock physically goes into. These coincide in the common "share everything" case, so the UI can keep one picker by default and only surface the second when they diverge. (See §9 for why this doesn't actually need a second navbar switcher.)
-4. **Nothing new needed for "including future modifications."** A shared `Vintage` is one database row, not a copy — any member editing its rating, tasting note, or drink-by date changes it for every member with catalog access, exactly per the "real shared ownership, not a snapshot" principle already established in §3.
+4. **Nothing new needed for "including future modifications."** A shared `Vintage` is one database row, not a copy — any member editing its facts or drink-by date changes it for every member with catalog access, exactly per the "real shared ownership, not a snapshot" principle already established in §3. Ratings and comments are the exception: they live per user in `VintageNote` (§10), so each member's opinion stays their own.
 5. **Generalizes to more than two users for free** — `Cellar`/`CellarMembership` was never hardcoded to a pair.
+
+```mermaid
+flowchart LR
+    subgraph A["Fully shared cellar"]
+        direction TB
+        UA1([Alice]) --> SC1[("Shared cellar")]
+        UA2([Bob]) --> SC1
+        SC1 --> WA["Wine / Vintage"]
+        SC1 --> STA["Storage: Kitchen fridge"]
+        STA --> IA["StorageItem"]
+        IA --> WA
+    end
+    subgraph B["Shared catalog, personal stock"]
+        direction TB
+        UB1([Alice]) --> SC2[("Shared cellar")]
+        UB2([Bob]) --> SC2
+        UB1 --> PA[("Alice's cellar")]
+        UB2 --> PB[("Bob's cellar")]
+        SC2 --> WB["Wine / Vintage"]
+        PA --> STB1["Storage: Alice's shelf"]
+        PB --> STB2["Storage: Bob's rack"]
+        STB1 --> IB1["StorageItem"]
+        STB2 --> IB2["StorageItem"]
+        IB1 --> WB
+        IB2 --> WB
+    end
+```
 
 This reframes the two sharing modes as the same primitive used two ways: **"fully shared cellar"** (the original ask, §1-§6) is a couple's `Wine` records *and* `Storage` both pointing at the same shared `Cellar`. **"Shared catalog, personal stock"** (this extension) is `Wine` records pointing at a shared `Cellar` while each member's `Storage` stays pointed at their own personal `Cellar`, exactly as it is today.
 
-**Gap worth flagging, not solving now**: this mode makes it more likely someone wants *personal* opinions on a *jointly* tracked wine (e.g. differing ratings) — but `Vintage.rating`/`comment` are single shared fields, so today the catalog can't hold two different ratings for the same vintage. Supporting that would need a separate overlay model, e.g. `VintageRating(vintage, user, rating, note)`, layered on top later. Likely the next question once this ships, not required for what's being asked now.
+This mode makes it more likely that members want *personal* opinions on a *jointly* tracked wine (e.g. differing ratings). Today `Vintage.rating`/`comment` are single shared fields, which can't hold that. §10 resolves this by moving them to a per-user `VintageNote`.
 
 ## 9. UX: a single navbar cellar switcher, not two
 
@@ -134,3 +253,83 @@ This reframes the two sharing modes as the same primitive used two ways: **"full
 - **Stock doesn't need a second switcher.** The stock-add flow already has a `Storage` picker (`storage_picker_payload`, `storage/views.py`), and every `Storage` belongs to exactly one cellar. Widening that picker's queryset from "active cellar's storages" to "all storages across every cellar the user belongs to" — grouped/labeled by cellar name once there's more than one — gives the cellar choice for free through a control that already exists and is already the more natural axis to pick on ("Kitchen Fridge" vs. "My Shelf" is a more meaningful choice than "Cellar A" vs. "Cellar B"). §8 point 2's cross-cellar vintage search feeds the same form.
 - **Adding a wine while a member of multiple wine-catalog cellars** (e.g. one shared with a partner, a separate one with a wine-tasting club): a new `Wine` defaults to whichever cellar is currently active via the navbar switcher — the same pattern as a workspace/org switcher in Notion or GitHub determining where new content lands by default. An optional inline cellar selector on the "New Wine" form (defaulting to active, shown only once the user belongs to >1 cellar) lets someone add to a non-active cellar without a full context switch first — a convenience, not a requirement.
 - **Duplicate detection stays cellar-scoped, not merged across cellars.** `_find_matching_wine` runs against whichever cellar a `Wine` is being created in. A "Barolo 2018" existing separately in a partner-cellar and a wine-club-cellar is not a duplicate — cellar boundaries exist specifically to keep those catalogs separate, so no cross-cellar dedup should trigger.
+
+## 10. Separating personal data from the shared wine record
+
+Once personal opinions are moved off `Wine`/`Vintage`, sharing a record is safe by default. Two members editing the *facts* of a wine is harmless; two members fighting over one `rating` field is the actual conflict. So the catalog should hold only factual, label-level data, and anything that is one person's opinion moves to a per-user model.
+
+```mermaid
+flowchart TB
+    subgraph Catalog["Catalog: facts, scoped to cellar"]
+        W["Wine<br/>name, type, grapes, region, ..."]
+        V["Vintage<br/>year, abv, barcode, drink_by"]
+        W --> V
+    end
+    subgraph Personal["Opinion: scoped to user"]
+        N1["VintageNote (Alice)<br/>rating 8, comment"]
+        N2["VintageNote (Bob)<br/>rating 6, comment"]
+    end
+    subgraph Stock["Stock: scoped to storage's cellar"]
+        S["StorageItem<br/>row, column, price"]
+    end
+    V --> N1
+    V --> N2
+    V --> S
+```
+
+**Field classification:**
+
+| Category | Fields | Goes to |
+|---|---|---|
+| Facts | `Wine`: name, type, category, grapes, size, country, region, appellation, vineyard, location. `Vintage`: year, abv, barcode. `WineImage` | Stay on the catalog (shared) |
+| Personal opinion | `Vintage.rating`, `Vintage.comment`, future tasting notes | `VintageNote` (per user) |
+| Purchase | `Wine.source`, `Vintage.price` | `StorageItem` (optional follow-up; `StorageItem.price` already exists and `get_average_price_with_currency` already combines both) |
+| Household | `Vintage.drink_by` | Stays on `Vintage` for v1 — a couple wants one date, and reminders already fan out per cellar (§5) |
+| Mostly facts | `food_pairings`, `attributes` | Stay on `Wine` for v1 — mostly label/AI-derived; a per-user M2M isn't worth the extra joins |
+
+**Model:**
+
+```python
+class VintageNote(models.Model):
+    vintage = models.ForeignKey(Vintage, on_delete=models.CASCADE, related_name="notes")
+    user = models.ForeignKey(get_user_model(), on_delete=models.SET_NULL, null=True)
+    rating = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(0), MaxValueValidator(10)]
+    )
+    comment = models.TextField(blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+    modified = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["vintage", "user"], name="unique vintage note")
+        ]
+```
+
+**Why scoped to `user`, not `cellar`:**
+
+- An opinion belongs to a person. Scoping it to the cellar would bring the single-field conflict straight back for any cellar with two or more members.
+- Works the same in both sharing modes (§8): fully shared cellar or shared catalog with personal stock, every member has their own note.
+- A household average comes for free (`vintage.notes.aggregate(Avg("rating"))`), which makes `Wine.get_average_rating` more meaningful than today.
+- Departing members: `user` is `SET_NULL`, so their notes stay in the cellar anonymously — consistent with `created_by` (§2).
+
+**Migration:**
+
+1. Add `VintageNote`.
+2. Data migration: one `VintageNote(vintage=v, user=v.user, rating=v.rating, comment=v.comment)` per vintage that has a rating or comment.
+3. Drop `Vintage.rating` and `Vintage.comment`.
+
+Moving `source`/`price` to `StorageItem` is a separate, optional follow-up.
+
+**Places to change:**
+
+- `WineFilter` and list sorting by rating: join on the current user's note (`notes__user=request.user`) or annotate it.
+- `Wine.get_average_rating` aggregates over `vintages__notes__rating`.
+- `VintageForm` splits into a facts part and a "my note" part.
+- The AI upload pre-fill writes a `VintageNote` instead of setting fields on `Vintage`.
+- `_find_matching_wine` and barcode matching are unaffected, since they only compare facts.
+- MCP tools, serializers, fixtures and tests that read `rating`/`comment`.
+
+**Order of work:** this is independent of the cellar work and useful in a single-user setup too. Landing it before §6 steps 1–5 makes that migration smaller.
+
+**Deferred: a global catalog.** Once `Wine`/`Vintage` hold only facts, the next possible step would be a single catalog shared by all users (no cellar scoping, global barcode and duplicate matching), with a cellar reduced to notes plus stock. Out of scope for now: it needs global lookup vocab (undoing §3), some ownership or moderation of facts, and rules for what unrelated users can see. The `VintageNote` split doesn't block it.
