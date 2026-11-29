@@ -28,16 +28,15 @@
                                         {% if event.vintage_year %}({{ event.vintage_year }}){% endif %}
                                         — {{ event.get_event_type_display }}
                                     </p>
-                                    {% if event.note or event.storage_item %}
-                                        <p class="timeline__meta">
-                                            {% if event.note %}“{{ event.note }}”{% endif %}
-                                            {% if event.note and event.storage_item %} · {% endif %}
-                                            {% if event.storage_item %}
-                                                {{ event.storage_item.storage.name }}
-                                                {% if event.storage_item.row %}, {% translate "Row" %} {{ event.storage_item.row }}, {% translate "Cell" %} {{ event.storage_item.column }}{% endif %}
-                                            {% endif %}
-                                        </p>
-                                    {% endif %}
+                                    <p class="timeline__meta">
+                                        {% if event.created_by %}{{ event.created_by.get_username }}{% endif %}
+                                        {% if show_cellar and event.cellar %}· {{ event.cellar.name }}{% endif %}
+                                        {% if event.note %}· “{{ event.note }}”{% endif %}
+                                        {% if event.storage_item %}
+                                            · {{ event.storage_item.storage.name }}
+                                            {% if event.storage_item.row %}, {% translate "Row" %} {{ event.storage_item.row }}, {% translate "Cell" %} {{ event.storage_item.column }}{% endif %}
+                                        {% endif %}
+                                    </p>
                                 </div>
                                 <time class="timeline__timestamp" datetime="{{ event.created|date:'c' }}">{{ event.created|date }}</time>
                             </li>

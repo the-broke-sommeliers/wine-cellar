@@ -120,20 +120,41 @@
                             <span class="card__field-label">{% translate "In Stock" %}</span>
                             <span class="card__field-value">{{ wine.total_stock }}</span>
                         </div>
-                        {% if wine.get_average_rating %}
+                        {% if ratings.shows_average %}
                             <div class="card__field">
                                 <span class="card__field-label">{% translate "Avg Rating" %}</span>
-                                <span class="card__field-value">{{ wine.get_average_rating }}</span>
+                                <span class="card__field-value"
+                                      title="{% blocktranslate count counter=ratings.count %}Average of {{ counter }} rating{% plural %}Average of {{ counter }} ratings{% endblocktranslate %}">Ø {{ ratings.average_display }}/10 ({{ ratings.count }})</span>
                             </div>
                         {% endif %}
-                        {% if wine.get_average_price_with_currency %}
+                        {% if average_price %}
                             <div class="card__field">
                                 <span class="card__field-label">{% translate "Avg Price" %}</span>
-                                <span class="card__field-value">{{ wine.get_average_price_with_currency }}</span>
+                                <span class="card__field-value">{{ average_price }}</span>
                             </div>
                         {% endif %}
                     {% endif %}
+                    {% if user_cellars|length > 1 %}
+                        <div class="card__field">
+                            <span class="card__field-label">{% translate "Cellars" %}</span>
+                            <span class="card__field-value wine-cellars">
+                                {% for cellar in listed_in %}
+                                    <span class="wine-cellars__badge">{{ cellar.name }}
+                                        <a href="{% url 'wine-delete' wine.pk %}?cellar={{ cellar.pk }}"
+                                           title="{% blocktranslate with name=cellar.name %}Remove from {{ name }}{% endblocktranslate %}"
+                                           aria-label="{% blocktranslate with name=cellar.name %}Remove from {{ name }}{% endblocktranslate %}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+                                    </span>
+                                {% endfor %}
+                                {% if not_listed_in %}
+                                    <a href="{% url 'wine-link' wine.pk %}" class="wine-cellars__add"><i class="fa-solid fa-plus" aria-hidden="true"></i> {% translate "Add to cellar" %}</a>
+                                {% endif %}
+                            </span>
+                        </div>
+                    {% endif %}
                 </div>
+                <p class="wine-detail__merge">
+                    <a href="{% url 'wine-merge-choose' wine.pk %}" class="text--gray"><i class="fa-solid fa-code-merge" aria-hidden="true"></i> {% translate "Merge with a duplicate…" %}</a>
+                </p>
 
                 {% if wine.get_attributes or wine.get_sources %}
                     <div class="card__fields card__fields--standalone">
@@ -212,16 +233,22 @@
                                             <span class="card__field-value">{{ vintage.abv | localize }}%</span>
                                         </div>
                                     {% endif %}
-                                    {% if vintage.rating %}
+                                    {% if vintage.my_note.rating is not None %}
                                         <div class="card__field">
-                                            <span class="card__field-label">{% translate "Rating" %}</span>
-                                            <span class="card__field-value">{{ vintage.rating }}/10</span>
+                                            <span class="card__field-label">{% translate "My Rating" %}</span>
+                                            <span class="card__field-value">{{ vintage.my_note.rating }}/10</span>
                                         </div>
                                     {% endif %}
-                                    {% if vintage.price is not None %}
+                                    {% if vintage.ratings.shows_average %}
                                         <div class="card__field">
-                                            <span class="card__field-label">{% translate "Price" %}</span>
-                                            <span class="card__field-value">{{ vintage.get_price_with_currency }}</span>
+                                            <span class="card__field-label">{% translate "Ratings" %}</span>
+                                            <span class="card__field-value">
+                                                Ø {{ vintage.ratings.average_display }}/10 ({{ vintage.ratings.count }})
+                                                <span class="text--gray">
+                                                    {% for note in vintage.ratings.ratings %}{{ note.user.get_username }} {{ note.rating }}{% if not forloop.last %} · {% endif %}{% endfor %}
+                                                    {% if not vintage.my_note or vintage.my_note.rating is None %} · {{ user.get_username }} –{% endif %}
+                                                </span>
+                                            </span>
                                         </div>
                                     {% endif %}
                                     {% if vintage.drink_by %}
@@ -236,19 +263,27 @@
                                             </span>
                                         </div>
                                     {% endif %}
-                                    {% if vintage.get_average_price_with_currency %}
+                                    {% if vintage.average_price %}
                                         <div class="card__field">
                                             <span class="card__field-label">{% translate "Average Price" %}</span>
-                                            <span class="card__field-value">{{ vintage.get_average_price_with_currency }}</span>
+                                            <span class="card__field-value">{{ vintage.average_price }}</span>
                                         </div>
                                     {% endif %}
                                 </div>
-                                {% if vintage.tasting_notes %}
+                                {% if vintage.my_note.tasting_notes %}
                                     <div class="vintage-panel__comment">
-                                        <span class="card__field-label">{% translate "Tasting Notes" %}</span>
-                                        <p class="card__field-value">{{ vintage.tasting_notes|linebreaksbr }}</p>
+                                        <span class="card__field-label">{% translate "My Tasting Notes" %}</span>
+                                        <p class="card__field-value">{{ vintage.my_note.tasting_notes|linebreaksbr }}</p>
                                     </div>
                                 {% endif %}
+                                {% for note in vintage.other_notes %}
+                                    {% if note.tasting_notes %}
+                                        <div class="vintage-panel__comment">
+                                            <span class="card__field-label">{% blocktranslate with name=note.user.get_username %}Tasting Notes by {{ name }}{% endblocktranslate %}</span>
+                                            <p class="card__field-value">{{ note.tasting_notes|linebreaksbr }}</p>
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
                                 {% url 'vintage-ai-tasting-notes' wine.pk vintage.pk as generate_url %}
                                 {% url 'vintage-ai-tasting-notes-edit' wine.pk vintage.pk as edit_url %}
                                 {% url 'vintage-ai-tasting-notes-delete' wine.pk vintage.pk as delete_url %}
@@ -260,12 +295,20 @@
                                     {% translate "Use Edit to paste tasting notes from an AI tool of your choice." as empty_message %}
                                 {% endif %}
                                 {% include "includes/ai_box.html" with value=vintage.ai_tasting_notes %}
-                                {% if vintage.comment %}
+                                {% if vintage.my_note.comment %}
                                     <div class="vintage-panel__comment">
-                                        <span class="card__field-label">{% translate "Comment" %}</span>
-                                        <p class="card__field-value">{{ vintage.comment|linebreaksbr }}</p>
+                                        <span class="card__field-label">{% translate "My Comment" %}</span>
+                                        <p class="card__field-value">{{ vintage.my_note.comment|linebreaksbr }}</p>
                                     </div>
                                 {% endif %}
+                                {% for note in vintage.other_notes %}
+                                    {% if note.comment %}
+                                        <div class="vintage-panel__comment">
+                                            <span class="card__field-label">{% blocktranslate with name=note.user.get_username %}Comment by {{ name }}{% endblocktranslate %}</span>
+                                            <p class="card__field-value">{{ note.comment|linebreaksbr }}</p>
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
                             </div>
                         {% endfor %}
                     </div>
@@ -310,6 +353,7 @@
                         <thead>
                             <tr>
                                 <th>{% translate "Vintage" %}</th>
+                                {% if user_cellars|length > 1 %}<th>{% translate "Cellar" %}</th>{% endif %}
                                 <th>{% translate "Location" %}</th>
                                 <th>{% translate "Row" %}</th>
                                 <th>{% translate "Cell" %}</th>
@@ -317,10 +361,11 @@
                                 <th></th>
                             </tr>
                         </thead>
-                        {% for item in wine.get_stock %}
+                        {% for item in stock %}
                             <tr data-vintage-row="{{ item.vintage_id }}"
                                 {% if item.opened %}class="stock-item--opened"{% endif %}>
                                 <td>{{ item.vintage.year|default:nv_label }}</td>
+                                {% if user_cellars|length > 1 %}<td>{{ item.storage.cellar.name }}</td>{% endif %}
                                 <td>
                                     {{ item.storage }}
                                     {% if item.opened %}<span class="visually-hidden">{% translate "Opened" %}</span>{% endif %}

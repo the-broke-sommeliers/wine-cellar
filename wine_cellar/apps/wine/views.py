@@ -5,13 +5,13 @@ import uuid
 from decimal import Decimal
 from urllib.parse import urlencode
 
-from django.conf import settings
 from django.contrib.auth.decorators import login_not_required
 from django.core.files.base import ContentFile
-from django.db import IntegrityError, connections, models, transaction
+from django.db import IntegrityError, connections, transaction
 from django.db.models import (
     Avg,
     Count,
+    Exists,
     Max,
     Min,
     OuterRef,
@@ -20,17 +20,30 @@ from django.db.models import (
     Subquery,
     Sum,
 )
-from django.db.models.functions import Coalesce
 from django.forms import model_to_dict
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
-from django.utils.formats import number_format
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import DeleteView, DetailView, FormView, TemplateView, View
 from django_filters.views import FilterView
 
+from wine_cellar.apps.cellar.money import average_price, format_totals
+from wine_cellar.apps.cellar.scoping import (
+    cellar_ids,
+    default_cellar,
+    user_cellars,
+    visible_notes,
+    visible_stock,
+    visible_vintages,
+    visible_wines,
+    wine_cellars_for,
+)
+from wine_cellar.apps.cellar.services import (
+    add_wine_to_cellar,
+    remove_wine_from_cellar,
+)
 from wine_cellar.apps.storage.models import (
     StorageItem,
     StorageItemEvent,
@@ -46,7 +59,21 @@ from wine_cellar.apps.wine.forms import (
     WineUploadAIForm,
     image_fields_map,
 )
-from wine_cellar.apps.wine.models import ImageType, Vintage, Wine, WineImage
+from wine_cellar.apps.wine.matching import find_matching_wine
+from wine_cellar.apps.wine.models import (
+    ImageType,
+    Vintage,
+    VintageNote,
+    Wine,
+    WineImage,
+)
+from wine_cellar.apps.wine.notes import (
+    NOTE_FIELDS,
+    attach_notes,
+    note_initial,
+    save_note,
+    wine_ratings,
+)
 from wine_cellar.apps.wine.serializers import WineAiSerializer
 from wine_cellar.apps.wine.tasks import (
     generate_ai_food_pairings,
@@ -70,61 +97,36 @@ class HomePageView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        wines = Wine.objects.filter(user=self.request.user).count()
-        wines_in_stock = (
-            Wine.objects.filter(
-                vintages__storageitem__isnull=False,
-                vintages__storageitem__deleted=False,
-            )
-            .filter(user=self.request.user)
-            .distinct()
-            .count()
-        )
-        bottles_in_stock = StorageItem.objects.filter(
-            deleted=False, vintage__wine__user=self.request.user
-        ).count()
-        countries = (
-            Wine.objects.filter(user=self.request.user)
-            .values_list("country")
-            .distinct()
-            .count()
-        )
-        oldest = (
-            Vintage.objects.filter(wine__user=self.request.user, year__isnull=False)
-            .order_by("year")
-            .values_list("year", flat=True)
-            .first()
-        ) or "-"
-        youngest = (
-            Vintage.objects.filter(wine__user=self.request.user, year__isnull=False)
-            .order_by("-year")
-            .values_list("year", flat=True)
-            .first()
-        ) or "-"
-        total_value = StorageItem.objects.aggregate(
-            total=Sum(
-                Coalesce("price", "vintage__price"),
-                filter=Q(deleted=False, vintage__wine__user=self.request.user),
-            )
-        )["total"] or Decimal("0")
-        total_value = total_value.quantize(Decimal("0"))
-        user_settings = get_user_settings(self.request.user)
-        currency = settings.CURRENCY_SYMBOLS.get(
-            getattr(user_settings, "currency", "EUR"), "€"
-        )
-
-        formatted_price = number_format(total_value, use_l10n=True)
-        total_value = f"{formatted_price}{currency}"
-
+        user = self.request.user
+        cellar = getattr(self.request, "cellar", None)
+        wines_qs = visible_wines(user, cellar)
+        stock = visible_stock(user, cellar).filter(deleted=False)
+        vintages = Vintage.objects.filter(wine__in=wines_qs, year__isnull=False)
+        years = vintages.aggregate(oldest=Min("year"), youngest=Max("year"))
+        totals = {
+            row["storage__cellar__currency"]: row["total"]
+            for row in stock.exclude(price=None)
+            .order_by()
+            .values("storage__cellar__currency")
+            .annotate(total=Sum("price"))
+        }
+        if not totals:
+            currency = cellar.currency if cellar else get_user_settings(user).currency
+            totals = {currency: Decimal("0")}
         context.update(
             {
-                "wines": wines,
-                "wines_in_stock": wines_in_stock,
-                "bottles_in_stock": bottles_in_stock,
-                "countries": countries,
-                "oldest": oldest,
-                "youngest": youngest,
-                "total_value": total_value,
+                "wines": wines_qs.count(),
+                "wines_in_stock": wines_qs.filter(
+                    Exists(stock.filter(vintage__wine=OuterRef("pk")))
+                ).count(),
+                "bottles_in_stock": stock.count(),
+                "countries": wines_qs.values_list("country")
+                .order_by()
+                .distinct()
+                .count(),
+                "oldest": years["oldest"] or "-",
+                "youngest": years["youngest"] or "-",
+                "total_value": format_totals(totals, places="0"),
             }
         )
         return context
@@ -154,37 +156,54 @@ class WineChooseActionView(TemplateView):
 
 
 WINE_FIELDS = ["category", "country", "name", "wine_type", "location"]
-VINTAGE_FIELDS = [
-    "abv",
-    "barcode",
-    "comment",
-    "tasting_notes",
-    "year",
-    "drink_by",
-    "price",
-    "rating",
-]
+VINTAGE_FIELDS = ["abv", "barcode", "year", "drink_by"]
 
 
-def latest_vintage_prefetch():
-    """Prefetch each wine's vintages (newest first) with their front image,
-    so wine.latest_vintage/.image_thumbnail resolve with no extra queries."""
+def latest_vintage_prefetch(user=None):
+    """Prefetch each wine's vintages (newest first) with their front image
+    and the viewer's own note, so wine.latest_vintage/.image_thumbnail and
+    vintage.my_rating resolve with no extra queries."""
+    lookups = [
+        Prefetch(
+            "wineimage_set",
+            queryset=WineImage.objects.filter(image_type=ImageType.FRONT),
+            to_attr="_prefetched_front_images",
+        )
+    ]
+    if user is not None:
+        lookups.append(
+            Prefetch(
+                "notes",
+                queryset=VintageNote.objects.filter(user=user),
+                to_attr="_my_notes",
+            )
+        )
     return Prefetch(
         "vintages",
-        queryset=Vintage.objects.order_by("-year").prefetch_related(
-            Prefetch(
-                "wineimage_set",
-                queryset=WineImage.objects.filter(image_type=ImageType.FRONT),
-                to_attr="_prefetched_front_images",
-            )
-        ),
+        queryset=Vintage.objects.order_by("-year").prefetch_related(*lookups),
         to_attr="_prefetched_vintages",
     )
 
 
+def _stock_count(ids) -> Count:
+    return Count(
+        "vintages__storageitem",
+        filter=Q(
+            vintages__storageitem__deleted=False,
+            vintages__storageitem__storage__cellar_id__in=ids,
+        ),
+        distinct=True,
+    )
+
+
+def _scope_ids(request):
+    cellar = getattr(request, "cellar", None)
+    return [cellar.pk] if cellar else cellar_ids(request.user)
+
+
 class _DuplicateVintageYearError(IntegrityError):
     """Raised in place of a plain IntegrityError when the collision on
-    saving a wine's vintage is specifically the (wine, year, user) unique
+    saving a wine's vintage is specifically the (wine, year) unique
     constraint, so callers can show a vintage-specific message instead of
     the wine-level "already exists" one."""
 
@@ -203,6 +222,9 @@ class WineBaseView(OpenChoiceModelFormViewMixin, FormView):
     def get_vintage_instance(self, wine):
         raise NotImplementedError
 
+    def target_cellar(self, form):
+        return None
+
     def _duplicate_wine_match(self, form):
         cleaned_data = form.cleaned_data
         size = cleaned_data.get("size")
@@ -219,21 +241,39 @@ class WineBaseView(OpenChoiceModelFormViewMixin, FormView):
             "size": size[0].pk,
             "country": cleaned_data.get("country"),
         }
-        return _find_matching_wine(initial, self.request.user)
+        match = find_matching_wine(initial, self.request.user, case_insensitive=True)
+        current = self.get_wine_instance()
+        if match and current.pk and match.pk == current.pk:
+            return None
+        return match
 
     def _add_duplicate_wine_error(self, form, match):
-        form.add_error(
-            None,
-            format_html(
+        cellar = self.target_cellar(form)
+        link = format_html(
+            '<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>.',
+            match.get_absolute_url(),
+            match.name,
+        )
+        if cellar is None or match.cellar_links.filter(cellar=cellar).exists():
+            message = format_html(
                 "{} {}",
                 _("A wine with these details already exists in your cellar:"),
-                format_html(
-                    '<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>.',
-                    match.get_absolute_url(),
-                    match.name,
+                link,
+            )
+        else:
+            link_url = reverse("wine-link", kwargs={"pk": match.pk})
+            message = format_html(
+                '{} {} <a href="{}?cellar={}">{}</a>',
+                _(
+                    "A wine with these details already exists in another of your"
+                    " cellars:"
                 ),
-            ),
-        )
+                link,
+                link_url,
+                cellar.pk,
+                _("Add it to %(cellar)s instead.") % {"cellar": cellar.name},
+            )
+        form.add_error(None, message)
 
     def update_wine_from_cleaned_data(self, form, wine=None):
         cleaned_data = form.cleaned_data
@@ -248,8 +288,9 @@ class WineBaseView(OpenChoiceModelFormViewMixin, FormView):
         wine.appellation = (
             cleaned_data["appellation"][0] if cleaned_data["appellation"] else None
         )
-        wine.user = user
         is_new = wine.pk is None
+        if is_new:
+            wine.created_by = user
         wine.save()
 
         for field in ["vineyard", "grapes", "food_pairings", "attributes", "source"]:
@@ -267,29 +308,48 @@ class WineBaseView(OpenChoiceModelFormViewMixin, FormView):
         for field in VINTAGE_FIELDS:
             if field in form.fields:
                 setattr(vintage, field, cleaned_data.get(field))
-        vintage.user = user
+        if vintage.pk is None:
+            vintage.created_by = user
         try:
             vintage.save()
         except IntegrityError as exc:
             raise _DuplicateVintageYearError from exc
+        if any(field in form.fields for field in NOTE_FIELDS):
+            current = note_initial(vintage, user)
+            save_note(
+                vintage,
+                user,
+                {
+                    field: (
+                        cleaned_data.get(field)
+                        if field in form.fields
+                        else current.get(field)
+                    )
+                    for field in NOTE_FIELDS
+                },
+            )
 
-        for form_field, image_type in image_fields_map.items():
-            image = cleaned_data.get(form_field)
-            if image is False or (image and not hasattr(image, "instance")):
-                old = WineImage.objects.filter(
-                    vintage=vintage, user=user, image_type=image_type
-                ).first()
-                if old:
-                    # save=False: the row is deleted right below anyway, so
-                    # the model re-save that save=True would trigger is waste.
-                    old.image.delete(save=False)
-                    old.thumbnail.delete(save=False)
-                    old.delete()
-            if image and not hasattr(image, "instance"):
-                WineImage.objects.get_or_create(
-                    image=image, vintage=vintage, user=user, image_type=image_type
-                )
+        _save_images(vintage, user, cleaned_data)
         return wine
+
+
+def _save_images(vintage, user, cleaned_data):
+    for form_field, image_type in image_fields_map.items():
+        image = cleaned_data.get(form_field)
+        if image is False or (image and not hasattr(image, "instance")):
+            old = WineImage.objects.filter(
+                vintage=vintage, image_type=image_type
+            ).first()
+            if old:
+                # save=False: the row is deleted right below anyway, so
+                # the model re-save that save=True would trigger is waste.
+                old.image.delete(save=False)
+                old.thumbnail.delete(save=False)
+                old.delete()
+        if image and not hasattr(image, "instance"):
+            WineImage.objects.get_or_create(
+                image=image, vintage=vintage, created_by=user, image_type=image_type
+            )
 
 
 class AiPrefillMixin:
@@ -372,10 +432,24 @@ class WineCreateView(AiPrefillMixin, WineBaseView):
         return initial
 
     def get_wine_instance(self):
-        return Wine()
+        if not hasattr(self, "_new_wine"):
+            self._new_wine = Wine()
+        return self._new_wine
 
     def get_vintage_instance(self, wine):
         return Vintage(wine=wine)
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs.setdefault("cellars", list(user_cellars(self.request.user)))
+        kwargs.setdefault(
+            "default_cellar",
+            getattr(self.request, "cellar", None) or default_cellar(self.request.user),
+        )
+        return kwargs
+
+    def target_cellar(self, form):
+        return form.cleaned_data.get("cellar")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -404,11 +478,8 @@ class WineCreateView(AiPrefillMixin, WineBaseView):
                     wine = self.update_wine_from_cleaned_data(
                         form=form, wine=self.get_wine_instance()
                     )
-                    StorageItemEvent.objects.create(
-                        wine=wine,
-                        wine_name=wine.name,
-                        user=self.request.user,
-                        event_type=StorageItemEventType.WINE_ADDED,
+                    add_wine_to_cellar(
+                        wine, form.cleaned_data["cellar"], self.request.user
                     )
             except _DuplicateVintageYearError:
                 form.add_error(
@@ -447,23 +518,21 @@ class WineUpdateView(WineBaseView):
     template_name = "wine_edit.html"
 
     def get_initial(self):
-        self._wine = get_object_or_404(
-            Wine, pk=self.kwargs["pk"], user=self.request.user
-        )
-        initial = {**super().get_initial(), **model_to_dict(self._wine)}
-        vintage = self._wine.latest_vintage
+        wine = self.get_wine_instance()
+        initial = {**super().get_initial(), **model_to_dict(wine)}
+        initial.pop("cellars", None)
+        vintage = wine.latest_vintage
         if vintage:
             initial["vintage_id"] = vintage.pk
             for field in VINTAGE_FIELDS:
                 initial[field] = getattr(vintage, field)
+            initial.update(note_initial(vintage, self.request.user))
         return initial
 
     def get_wine_instance(self):
-        # get_initial() runs earlier in the same request (get_form_kwargs()
-        # always calls it) and already fetched this exact row.
         if not hasattr(self, "_wine"):
             self._wine = get_object_or_404(
-                Wine, pk=self.kwargs["pk"], user=self.request.user
+                visible_wines(self.request.user), pk=self.kwargs["pk"]
             )
         return self._wine
 
@@ -478,11 +547,17 @@ class WineUpdateView(WineBaseView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["wine"] = self.get_wine_instance()
+        wine = self.get_wine_instance()
+        context["wine"] = wine
+        context["listed_elsewhere"] = wine.cellar_links.count() > 1
         return context
 
     def form_valid(self, form):
         wine = self.get_wine_instance()
+        match = self._duplicate_wine_match(form)
+        if match:
+            self._add_duplicate_wine_error(form, match)
+            return super().form_invalid(form)
         try:
             with transaction.atomic():
                 self.update_wine_from_cleaned_data(form=form, wine=wine)
@@ -512,35 +587,51 @@ class WineDetailView(DetailView):
     model = Wine
 
     def get_queryset(self):
-        qs = (
-            super()
-            .get_queryset()
-            .select_related(
-                "region", "appellation", "size", "user", "user__user_settings"
-            )
-            .annotate(total_stock_count=_total_stock_count())
+        return (
+            visible_wines(self.request.user)
+            .select_related("region", "appellation", "size")
+            .annotate(total_stock_count=_stock_count(cellar_ids(self.request.user)))
         )
-        return qs.filter(user=self.request.user)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["vintages"] = self.object.vintages.order_by("-year").prefetch_related(
-            Prefetch(
-                "wineimage_set",
-                queryset=WineImage.objects.filter(image_type=ImageType.FRONT),
-                to_attr="_prefetched_front_images",
-            )
+        user = self.request.user
+        wine = self.object
+        vintages = attach_notes(
+            user,
+            wine.vintages.order_by("-year").prefetch_related(
+                Prefetch(
+                    "wineimage_set",
+                    queryset=WineImage.objects.filter(image_type=ImageType.FRONT),
+                    to_attr="_prefetched_front_images",
+                )
+            ),
         )
-        context["ai_enabled"] = ai_enabled()
+        stock = visible_stock(user).filter(vintage__wine=wine)
+        prices = list(
+            stock.values_list("vintage_id", "price", "storage__cellar__currency")
+        )
+        for vintage in vintages:
+            vintage.average_price = average_price(
+                row for row in prices if row[0] == vintage.pk
+            )
+        listed_in = list(wine_cellars_for(user, wine))
+        context.update(
+            {
+                "vintages": vintages,
+                "ratings": wine_ratings(user, vintages),
+                "average_price": average_price(prices),
+                "stock": stock.filter(deleted=False)
+                .select_related("storage__cellar", "vintage")
+                .order_by("storage__cellar__name", "storage", "row", "column"),
+                "listed_in": listed_in,
+                "not_listed_in": [
+                    c for c in self.request.cellars if c not in listed_in
+                ],
+                "ai_enabled": ai_enabled(),
+            }
+        )
         return context
-
-
-def _total_stock_count() -> Count:
-    return Count(
-        "vintages__storageitem",
-        filter=Q(vintages__storageitem__deleted=False),
-        distinct=True,
-    )
 
 
 class WineListView(FilterView):
@@ -565,7 +656,11 @@ class WineListView(FilterView):
         return context
 
     def get_queryset(self):
-        qs = super().get_queryset().order_by("-created")
+        user = self.request.user
+        ids = _scope_ids(self.request)
+        qs = visible_wines(user, getattr(self.request, "cellar", None)).order_by(
+            "-created"
+        )
         # effective_price's two Avg()s each average a different relation
         # (storageitem vs. vintages directly) - combined into one annotate()
         # they'd share the "vintages" join with total_stock_count's Count(),
@@ -576,25 +671,36 @@ class WineListView(FilterView):
         # into each other or into the Count() below, so each average stays
         # correct in isolation.
         storage_avg_price = (
-            StorageItem.objects.filter(vintage__wine=OuterRef("pk"))
+            StorageItem.objects.filter(
+                vintage__wine=OuterRef("pk"), storage__cellar_id__in=ids
+            )
             .order_by()
             .values("vintage__wine")
             .annotate(avg_price=Avg("price"))
             .values("avg_price")
         )
-        vintage_avg_price = (
-            Vintage.objects.filter(wine=OuterRef("pk"))
+        my_rating = (
+            VintageNote.objects.filter(
+                vintage__wine=OuterRef("pk"), user=user, rating__isnull=False
+            )
             .order_by()
-            .values("wine")
-            .annotate(avg_price=Avg("price"))
-            .values("avg_price")
+            .values("vintage__wine")
+            .annotate(avg=Avg("rating"))
+            .values("avg")
+        )
+        avg_rating = (
+            visible_notes(user)
+            .filter(vintage__wine=OuterRef("pk"), rating__isnull=False)
+            .order_by()
+            .values("vintage__wine")
+            .annotate(avg=Avg("rating"))
+            .values("avg")
         )
         qs = qs.annotate(
-            effective_price=Coalesce(
-                Subquery(storage_avg_price),
-                Subquery(vintage_avg_price),
-            ),
-            total_stock_count=_total_stock_count(),
+            effective_price=Subquery(storage_avg_price),
+            my_rating=Subquery(my_rating),
+            avg_rating=Subquery(avg_rating),
+            total_stock_count=_stock_count(ids),
             # Max/Min are unaffected by join fan-out (repeating a value
             # doesn't change its max/min), so these are safe to keep as
             # ordinary annotations sharing the "vintages" join above.
@@ -608,8 +714,7 @@ class WineListView(FilterView):
             # the most urgent vintage is the one that matters for sorting.
             next_drink_by=Min("vintages__drink_by"),
         )
-        qs = qs.prefetch_related("grapes", latest_vintage_prefetch())
-        return qs.filter(user=self.request.user)
+        return qs.prefetch_related("grapes", latest_vintage_prefetch(user))
 
 
 class WineScanView(TemplateView):
@@ -624,9 +729,9 @@ class WineScannedView(TemplateView):
         # A 2-row slice distinguishes "exactly one match" from "more than
         # one" in a single query, instead of a separate count() + first().
         vintages = list(
-            Vintage.objects.filter(
-                barcode=barcode, wine__user=self.request.user
-            ).select_related("wine")[:2]
+            visible_vintages(self.request.user)
+            .filter(barcode=barcode)
+            .select_related("wine")[:2]
         )
         if len(vintages) == 1:
             url = reverse("wine-detail", kwargs={"pk": vintages[0].wine.pk})
@@ -644,10 +749,15 @@ class WineScanMultipleView(TemplateView):
         context = super().get_context_data(**kwargs)
         barcode = self.kwargs["barcode"]
         vintages = list(
-            Vintage.objects.filter(
-                barcode=barcode, wine__user=self.request.user
-            ).select_related("wine")
+            visible_vintages(self.request.user)
+            .filter(barcode=barcode)
+            .select_related("wine")
         )
+        if len(self.request.cellars) > 1:
+            for vintage in vintages:
+                vintage.cellar_names = ", ".join(
+                    c.name for c in wine_cellars_for(self.request.user, vintage.wine)
+                )
         context.update(
             {
                 "barcode": barcode,
@@ -659,46 +769,56 @@ class WineScanMultipleView(TemplateView):
 
 
 class WineDeleteView(DeleteView):
+    """Removes the wine from the user's cellars (or the one given as
+    ``?cellar=``), with their bottles. The record itself is only deleted
+    once no cellar lists it any more."""
+
     model = Wine
     template_name = "wine_confirm_delete.html"
     success_url = reverse_lazy("wine-list")
 
     def get_queryset(self):
-        qs = super().get_queryset()
-        return qs.filter(user=self.request.user)
+        return visible_wines(self.request.user)
+
+    def get_cellars(self):
+        cellars = wine_cellars_for(self.request.user, self.object)
+        cellar_id = self.request.POST.get("cellar") or self.request.GET.get("cellar")
+        if cellar_id:
+            cellars = cellars.filter(pk=cellar_id)
+        return list(cellars)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        cellars = self.get_cellars()
+        context["cellars"] = cellars
+        context["single_cellar"] = self.request.GET.get("cellar") and cellars
+        context["survives"] = self.object.cellar_links.exclude(
+            cellar__in=cellars
+        ).exists()
+        return context
 
     def form_valid(self, form):
         self.object = self.get_object()
-        success_url = self.get_success_url()
+        cellars = self.get_cellars()
+        if not cellars:
+            raise Http404
+        deleted = False
         with transaction.atomic():
-            # Log before the cascade delete removes the StorageItems, so any
-            # still-active bottle gets its own REMOVED event first.
-            active_items = list(
-                StorageItem.objects.filter(
-                    vintage__wine=self.object, deleted=False
-                ).select_related("vintage")
-            )
-            StorageItemEvent.objects.bulk_create(
-                StorageItemEvent(
-                    storage_item=item,
-                    wine=self.object,
-                    wine_name=self.object.name,
-                    vintage=item.vintage,
-                    vintage_year=item.vintage.year,
-                    user=self.request.user,
-                    event_type=StorageItemEventType.REMOVED,
+            for cellar in cellars:
+                deleted = remove_wine_from_cellar(
+                    self.object,
+                    cellar,
+                    self.request.user,
                     note=_("Removed automatically because the wine was deleted."),
                 )
-                for item in active_items
-            )
-            StorageItemEvent.objects.create(
-                wine=self.object,
-                wine_name=self.object.name,
-                user=self.request.user,
-                event_type=StorageItemEventType.WINE_REMOVED,
-            )
-            self.object.delete()
-        return redirect(success_url)
+        if (
+            not deleted
+            and self.object.cellar_links.filter(
+                cellar_id__in=cellar_ids(self.request.user)
+            ).exists()
+        ):
+            return redirect("wine-detail", pk=self.object.pk)
+        return redirect(self.get_success_url())
 
 
 class VintageCreateView(AiPrefillMixin, FormView):
@@ -714,7 +834,7 @@ class VintageCreateView(AiPrefillMixin, FormView):
     def get_wine(self):
         if not hasattr(self, "_wine"):
             self._wine = get_object_or_404(
-                Wine, pk=self.kwargs["wine_pk"], user=self.request.user
+                visible_wines(self.request.user), pk=self.kwargs["wine_pk"]
             )
         return self._wine
 
@@ -725,7 +845,7 @@ class VintageCreateView(AiPrefillMixin, FormView):
         # The only VINTAGE_FIELDS the AI flow ever populates - a deliberately
         # narrower whitelist than VINTAGE_FIELDS so a careless future change to
         # WineAiSerializer.serialize_ai_payload can't silently start prefilling
-        # comment/drink_by/price/rating here too.
+        # notes or drink_by here too.
         for field in ("year", "abv", "barcode"):
             if field in ai_initial:
                 initial[field] = ai_initial[field]
@@ -748,19 +868,20 @@ class VintageCreateView(AiPrefillMixin, FormView):
         if prefill_data.get("images"):
             _apply_pending_ai_images(form, prefill_data["images"])
             cleaned_data = form.cleaned_data
-        vintage = Vintage(wine=wine, user=user)
+        vintage = Vintage(wine=wine, created_by=user)
         for field in VINTAGE_FIELDS:
             setattr(vintage, field, cleaned_data.get(field))
         try:
             with transaction.atomic():
                 vintage.save()
+                save_note(vintage, user, cleaned_data)
                 for form_field, image_type in image_fields_map.items():
                     image = cleaned_data.get(form_field)
                     if image and not hasattr(image, "instance"):
                         WineImage.objects.get_or_create(
                             image=image,
                             vintage=vintage,
-                            user=user,
+                            created_by=user,
                             image_type=image_type,
                         )
         except IntegrityError:
@@ -791,10 +912,9 @@ class VintageUpdateView(FormView):
     def get_vintage(self):
         if not hasattr(self, "_vintage"):
             self._vintage = get_object_or_404(
-                Vintage,
+                visible_vintages(self.request.user),
                 pk=self.kwargs["pk"],
                 wine__pk=self.kwargs["wine_pk"],
-                wine__user=self.request.user,
             )
         return self._vintage
 
@@ -804,6 +924,7 @@ class VintageUpdateView(FormView):
         initial["vintage_id"] = vintage.pk
         for field in VINTAGE_FIELDS:
             initial[field] = getattr(vintage, field)
+        initial.update(note_initial(vintage, self.request.user))
         return initial
 
     def get_context_data(self, **kwargs):
@@ -828,21 +949,8 @@ class VintageUpdateView(FormView):
                 "year", _("A vintage with this year already exists for this wine.")
             )
             return self.form_invalid(form)
-        for form_field, image_type in image_fields_map.items():
-            image = cleaned_data.get(form_field)
-            existing = WineImage.objects.filter(
-                vintage=vintage, user=user, image_type=image_type
-            )
-            if image is False or (image and not hasattr(image, "instance")):
-                old = existing.first()
-                if old:
-                    old.image.delete(save=False)
-                    old.thumbnail.delete(save=False)
-                    old.delete()
-            if image and not hasattr(image, "instance"):
-                WineImage.objects.get_or_create(
-                    image=image, vintage=vintage, user=user, image_type=image_type
-                )
+        save_note(vintage, user, cleaned_data)
+        _save_images(vintage, user, cleaned_data)
         self.success_url = reverse_lazy("wine-detail", kwargs={"pk": vintage.wine.pk})
         return super().form_valid(form)
 
@@ -912,10 +1020,9 @@ class AiJobPollView(AiJobMixin, View):
 class VintageAiTastingNotesMixin(AiJobMixin):
     def get_ai_target(self):
         return get_object_or_404(
-            Vintage.objects.select_related("wine"),
+            visible_vintages(self.request.user).select_related("wine"),
             pk=self.kwargs["pk"],
             wine__pk=self.kwargs["wine_pk"],
-            wine__user=self.request.user,
         )
 
     def get_cache_key(self):
@@ -966,7 +1073,7 @@ class VintageAiTastingNotesDeleteView(VintageAiTastingNotesMixin, View):
 
 class WineAiFoodPairingsMixin(AiJobMixin):
     def get_ai_target(self):
-        return get_object_or_404(Wine, pk=self.kwargs["pk"], user=self.request.user)
+        return get_object_or_404(visible_wines(self.request.user), pk=self.kwargs["pk"])
 
     def get_cache_key(self):
         return ai_food_pairings_cache_key(self.target.pk)
@@ -997,16 +1104,18 @@ class VintageDeleteView(DeleteView):
     template_name = "vintage_confirm_delete.html"
 
     def get_queryset(self):
-        return Vintage.objects.filter(
-            wine__pk=self.kwargs["wine_pk"], wine__user=self.request.user
+        return visible_vintages(self.request.user).filter(
+            wine__pk=self.kwargs["wine_pk"]
         )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["wine"] = self.object.wine
-        context["active_stock_count"] = StorageItem.objects.filter(
-            vintage=self.object, deleted=False
-        ).count()
+        context["active_stock_count"] = (
+            visible_stock(self.request.user)
+            .filter(vintage=self.object, deleted=False)
+            .count()
+        )
         return context
 
     def get_success_url(self):
@@ -1015,6 +1124,7 @@ class VintageDeleteView(DeleteView):
     def form_valid(self, form):
         vintage = self.object
         wine = vintage.wine
+        user = self.request.user
         if wine.vintages.count() <= 1:
             form.add_error(
                 None,
@@ -1024,37 +1134,55 @@ class VintageDeleteView(DeleteView):
                 ),
             )
             return self.form_invalid(form)
+        if (
+            StorageItem.objects.filter(vintage=vintage, deleted=False)
+            .exclude(storage__cellar_id__in=cellar_ids(user))
+            .exists()
+        ):
+            form.add_error(
+                None,
+                _(
+                    "Bottles of this vintage are stored in a cellar you are not"
+                    " a member of, so it cannot be deleted."
+                ),
+            )
+            return self.form_invalid(form)
         success_url = self.get_success_url()
         with transaction.atomic():
             # Log before the cascade delete removes the StorageItems, so any
-            # still-active bottle gets its own REMOVED event first - same
-            # pattern as WineDeleteView.form_valid.
+            # still-active bottle gets its own REMOVED event first.
             active_items = list(
                 StorageItem.objects.filter(
                     vintage=vintage, deleted=False
-                ).select_related("vintage")
+                ).select_related("storage")
             )
-            StorageItemEvent.objects.bulk_create(
+            events = [
                 StorageItemEvent(
+                    cellar_id=item.storage.cellar_id,
                     storage_item=item,
                     wine=wine,
                     wine_name=wine.name,
                     vintage=vintage,
                     vintage_year=vintage.year,
-                    user=self.request.user,
+                    created_by=user,
                     event_type=StorageItemEventType.REMOVED,
                     note=_("Removed automatically because the vintage was deleted."),
                 )
                 for item in active_items
+            ]
+            events.extend(
+                StorageItemEvent(
+                    cellar=cellar,
+                    wine=wine,
+                    wine_name=wine.name,
+                    vintage=vintage,
+                    vintage_year=vintage.year,
+                    created_by=user,
+                    event_type=StorageItemEventType.VINTAGE_REMOVED,
+                )
+                for cellar in wine_cellars_for(user, wine)
             )
-            StorageItemEvent.objects.create(
-                wine=wine,
-                wine_name=wine.name,
-                vintage=vintage,
-                vintage_year=vintage.year,
-                user=self.request.user,
-                event_type=StorageItemEventType.VINTAGE_REMOVED,
-            )
+            StorageItemEvent.objects.bulk_create(events)
             self.object.delete()
         return redirect(success_url)
 
@@ -1070,9 +1198,9 @@ class WineMapView(FilterView):
 class WineMapDataView(View):
     def get(self, request):
         qs = (
-            Wine.objects.filter(user=request.user)
+            visible_wines(request.user, getattr(request, "cellar", None))
             .prefetch_related(latest_vintage_prefetch())
-            .annotate(total_stock_count=_total_stock_count())
+            .annotate(total_stock_count=_stock_count(_scope_ids(request)))
         )
         wines_qs = WineMapFilter(request.GET, queryset=qs, request=request).qs
 
@@ -1088,38 +1216,8 @@ def _get_owned_prefill_entry(token, user):
     return data
 
 
-def _unique_wine_constraint_fields():
-    """Derive the match fields from Wine.Meta's "unique wine" constraint
-    itself (minus "user", which _find_matching_wine filters by separately)
-    instead of hand-duplicating the field list, so the two can't drift."""
-    for constraint in Wine._meta.constraints:
-        if isinstance(constraint, models.UniqueConstraint) and (
-            constraint.name == "unique wine"
-        ):
-            return tuple(f for f in constraint.fields if f != "user")
-    raise LookupError('Wine model is missing its "unique wine" UniqueConstraint')
-
-
-_WINE_MATCH_FIELDS = _unique_wine_constraint_fields()
-
-
 def _find_matching_wine(initial, user, case_insensitive=False):
-    """Return the existing Wine matching the AI-extracted ``initial`` payload's
-    unique-constraint fields, or None if AI didn't extract all of them or no
-    match exists. Exact match mirroring Wine.Meta's "unique wine" constraint
-    - not fuzzy, by design - except ``name`` is matched case-insensitively
-    when ``case_insensitive`` is set, since the AI extraction isn't guaranteed
-    to return the same casing for the same label on repeat scans."""
-    if not all(field in initial for field in _WINE_MATCH_FIELDS):
-        return None
-    name_lookup = {"name__iexact" if case_insensitive else "name": initial["name"]}
-    return Wine.objects.filter(
-        user=user,
-        wine_type=initial["wine_type"],
-        size_id=initial["size"],
-        country=initial["country"],
-        **name_lookup,
-    ).first()
+    return find_matching_wine(initial, user, case_insensitive=case_insensitive)
 
 
 class WineUploadAIView(FormView):
@@ -1237,17 +1335,16 @@ class WineAiExistingMatchView(View):
             # Stale/tampered token, or the matching wine was deleted/edited
             # since the poll redirect was computed - fall back gracefully.
             return redirect(fallback)
-        context = {"wine": match, "prefill_token": token}
+        context = {
+            "wine": match,
+            "prefill_token": token,
+            "listed_in": list(wine_cellars_for(request.user, match)),
+        }
         ai_name = ai_initial.get("name")
         if ai_name is not None and ai_name != match.name:
             context["name_case_differs"] = True
         year = ai_initial.get("year")
-        if (
-            year is not None
-            and Vintage.objects.filter(
-                wine=match, user=request.user, year=year
-            ).exists()
-        ):
+        if year is not None and Vintage.objects.filter(wine=match, year=year).exists():
             context["existing_vintage_year"] = year
         return render(request, self.template_name, context)
 

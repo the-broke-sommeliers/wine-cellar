@@ -3,508 +3,532 @@
     "model": "storage.storageitem",
     "pk": 1,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.563Z",
       "modified": "2025-10-11T14:58:17.563Z",
       "storage": 1,
       "vintage": 1,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 15.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 2,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.600Z",
       "modified": "2025-10-11T14:58:17.600Z",
       "storage": 1,
       "vintage": 1,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 15.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 3,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.650Z",
       "modified": "2025-10-11T14:58:17.650Z",
       "storage": 1,
       "vintage": 2,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 45.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 4,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.700Z",
       "modified": "2025-10-11T14:58:17.700Z",
       "storage": 1,
       "vintage": 3,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 39.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 5,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.750Z",
       "modified": "2025-10-11T14:58:17.750Z",
       "storage": 1,
       "vintage": 3,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 39.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 6,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.800Z",
       "modified": "2025-10-11T14:58:17.800Z",
       "storage": 1,
       "vintage": 5,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 32.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 7,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.850Z",
       "modified": "2025-10-11T14:58:17.850Z",
       "storage": 1,
       "vintage": 6,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 24.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 8,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.900Z",
       "modified": "2025-10-11T14:58:17.900Z",
       "storage": 1,
       "vintage": 6,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 24.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 9,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:17.950Z",
       "modified": "2025-10-11T14:58:17.950Z",
       "storage": 1,
       "vintage": 8,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 22.5
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 10,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.000Z",
       "modified": "2025-10-11T14:58:18.000Z",
       "storage": 1,
       "vintage": 9,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 19.5
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 11,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.050Z",
       "modified": "2025-10-11T14:58:18.050Z",
       "storage": 1,
       "vintage": 9,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 19.5
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 12,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.100Z",
       "modified": "2025-10-11T14:58:18.100Z",
       "storage": 1,
       "vintage": 12,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 65.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 13,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.150Z",
       "modified": "2025-10-11T14:58:18.150Z",
       "storage": 1,
       "vintage": 15,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 22.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 14,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.200Z",
       "modified": "2025-10-11T14:58:18.200Z",
       "storage": 1,
       "vintage": 15,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 22.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 15,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.250Z",
       "modified": "2025-10-11T14:58:18.250Z",
       "storage": 1,
       "vintage": 16,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 85.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 16,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.300Z",
       "modified": "2025-10-11T14:58:18.300Z",
       "storage": 1,
       "vintage": 18,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 13.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 17,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.350Z",
       "modified": "2025-10-11T14:58:18.350Z",
       "storage": 1,
       "vintage": 18,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 13.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 18,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T14:58:18.400Z",
       "modified": "2025-10-11T14:58:18.400Z",
       "storage": 1,
       "vintage": 20,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 16.5
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 19,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:00.000Z",
       "modified": "2025-10-11T15:00:00.000Z",
       "storage": 1,
       "vintage": 25,
       "row": null,
       "column": null,
-      "price": 52.0
+      "price": 52.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 20,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:01.000Z",
       "modified": "2025-10-11T15:00:01.000Z",
       "storage": 1,
       "vintage": 29,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 38.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 21,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:02.000Z",
       "modified": "2025-10-11T15:00:02.000Z",
       "storage": 1,
       "vintage": 29,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 38.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 22,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:03.000Z",
       "modified": "2025-10-11T15:00:03.000Z",
       "storage": 1,
       "vintage": 32,
       "row": null,
       "column": null,
-      "price": 30.0
+      "price": 30.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 23,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:04.000Z",
       "modified": "2025-10-11T15:00:04.000Z",
       "storage": 1,
       "vintage": 32,
       "row": null,
       "column": null,
-      "price": 30.0
+      "price": 30.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 24,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:05.000Z",
       "modified": "2025-10-11T15:00:05.000Z",
       "storage": 1,
       "vintage": 32,
       "row": null,
       "column": null,
-      "price": 30.0
+      "price": 30.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 25,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:06.000Z",
       "modified": "2025-10-11T15:00:06.000Z",
       "storage": 1,
       "vintage": 34,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 40.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 26,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:07.000Z",
       "modified": "2025-10-11T15:00:07.000Z",
       "storage": 1,
       "vintage": 37,
       "row": null,
       "column": null,
-      "price": 39.0
+      "price": 39.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 27,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:08.000Z",
       "modified": "2025-10-11T15:00:08.000Z",
       "storage": 1,
       "vintage": 37,
       "row": null,
       "column": null,
-      "price": 39.0
+      "price": 39.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 28,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:09.000Z",
       "modified": "2025-10-11T15:00:09.000Z",
       "storage": 1,
       "vintage": 41,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 24.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 29,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:10.000Z",
       "modified": "2025-10-11T15:00:10.000Z",
       "storage": 1,
       "vintage": 47,
       "row": null,
       "column": null,
-      "price": 55.0
+      "price": 55.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 30,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:11.000Z",
       "modified": "2025-10-11T15:00:11.000Z",
       "storage": 1,
       "vintage": 47,
       "row": null,
       "column": null,
-      "price": 55.0
+      "price": 55.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 31,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:12.000Z",
       "modified": "2025-10-11T15:00:12.000Z",
       "storage": 1,
       "vintage": 49,
       "row": null,
       "column": null,
-      "price": 75.0
+      "price": 75.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 32,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:13.000Z",
       "modified": "2025-10-11T15:00:13.000Z",
       "storage": 1,
       "vintage": 51,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 65.0
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 33,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:14.000Z",
       "modified": "2025-10-11T15:00:14.000Z",
       "storage": 1,
       "vintage": 52,
       "row": null,
       "column": null,
-      "price": 95.0
+      "price": 95.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 34,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:15.000Z",
       "modified": "2025-10-11T15:00:15.000Z",
       "storage": 1,
       "vintage": 55,
       "row": null,
       "column": null,
-      "price": 14.0
+      "price": 14.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 35,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:16.000Z",
       "modified": "2025-10-11T15:00:16.000Z",
       "storage": 1,
       "vintage": 55,
       "row": null,
       "column": null,
-      "price": 14.0
+      "price": 14.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 36,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:17.000Z",
       "modified": "2025-10-11T15:00:17.000Z",
       "storage": 1,
       "vintage": 55,
       "row": null,
       "column": null,
-      "price": 14.0
+      "price": 14.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 37,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:18.000Z",
       "modified": "2025-10-11T15:00:18.000Z",
       "storage": 1,
       "vintage": 55,
       "row": null,
       "column": null,
-      "price": 14.0
+      "price": 14.0,
+      "created_by": 1
     }
   },
   {
     "model": "storage.storageitem",
     "pk": 38,
     "fields": {
-      "user": 1,
       "created": "2025-10-11T15:00:19.000Z",
       "modified": "2025-10-11T15:00:19.000Z",
       "storage": 1,
       "vintage": 57,
       "row": null,
-      "column": null
+      "column": null,
+      "created_by": 1,
+      "price": 13.5
     }
   }
 ]

@@ -1,15 +1,12 @@
 import datetime
-from decimal import Decimal
 from pathlib import Path
 
 import pytest
 from django.conf import settings
-from django.db.models import FETCH_RAISE
 from django.db.models.signals import post_save
 from django.templatetags.static import static
-from django.utils.formats import number_format
 
-from wine_cellar.apps.user.models import UserSettings
+from wine_cellar.apps.storage.models import Storage
 from wine_cellar.apps.wine.models import ImageType, WineImage
 from wine_cellar.apps.wine.signals import generate_thumbnail
 
@@ -112,101 +109,8 @@ def test_wine_image(
     with django_assert_num_queries(1):
         assert wine.image == wine_image.image.url
     assert wine_image.image.path == str(
-        settings.MEDIA_ROOT / Path("user_" + str(user.pk) + "/example.jpg")
+        settings.MEDIA_ROOT / Path(f"wines/{wine.pk}/example.jpg")
     )
-
-
-@pytest.mark.django_db
-def test_get_average_price_with_currency(user, wine_factory, storage_item_factory):
-    wine = wine_factory(user=user)
-    vintage = wine.latest_vintage
-    storage_item_factory(vintage=vintage, price=10.00)
-    storage_item_factory(vintage=vintage, price=20.00)
-
-    avg = Decimal("15.00")
-    currency = settings.CURRENCY_SYMBOLS.get("EUR")
-    expected = f"{number_format(avg, use_l10n=True)}{currency}"
-
-    assert vintage.get_average_price_with_currency == expected
-
-
-@pytest.mark.django_db
-def test_get_average_price_no_items_returns_none(user, wine_factory):
-    vintage = wine_factory(user=user).latest_vintage
-    assert vintage.get_average_price_with_currency is None
-
-
-@pytest.mark.django_db
-def test_get_average_ignores_null_prices(user, wine_factory, storage_item_factory):
-    wine = wine_factory(user=user)
-    vintage = wine.latest_vintage
-    # create one item with null price and one with a price
-    storage_item_factory(vintage=vintage)  # price is None by default
-    storage_item_factory(vintage=vintage, price=Decimal("20.00"))
-
-    avg = Decimal("20.00")
-    currency = settings.CURRENCY_SYMBOLS.get("EUR")
-    expected = f"{number_format(avg, use_l10n=True)}{currency}"
-    assert vintage.get_average_price_with_currency == expected
-
-
-@pytest.mark.django_db
-def test_get_average_all_null_prices_returns_none(
-    user, wine_factory, storage_item_factory
-):
-    wine = wine_factory(user=user)
-    vintage = wine.latest_vintage
-    storage_item_factory(vintage=vintage)
-    storage_item_factory(vintage=vintage)
-    assert vintage.get_average_price_with_currency is None
-
-
-@pytest.mark.django_db
-def test_get_average_respects_user_currency(user, wine_factory, storage_item_factory):
-    wine = wine_factory(user=user)
-    vintage = wine.latest_vintage
-    storage_item_factory(vintage=vintage, price=Decimal("10.00"))
-    storage_item_factory(vintage=vintage, price=Decimal("20.00"))
-
-    # set user preference to USD
-    us = UserSettings.objects.create(user=user, currency="USD")
-    avg = Decimal("15.00")
-    currency = settings.CURRENCY_SYMBOLS.get(us.currency)
-    expected = f"{number_format(avg, use_l10n=True)}{currency}"
-    assert vintage.get_average_price_with_currency == expected
-
-
-@pytest.mark.django_db
-def test_get_average_price_includes_vintage_reference_price(
-    user, wine_factory, storage_item_factory
-):
-    """The vintage's own reference price counts as a known price alongside
-    what was actually paid for stocked bottles - not restricted to stock."""
-    wine = wine_factory(user=user)
-    vintage = wine.latest_vintage
-    vintage.price = Decimal("30.00")
-    vintage.save()
-    storage_item_factory(vintage=vintage, price=Decimal("10.00"))
-    storage_item_factory(vintage=vintage, price=Decimal("20.00"))
-
-    avg = Decimal("20.00")  # (30 + 10 + 20) / 3
-    currency = settings.CURRENCY_SYMBOLS.get("EUR")
-    expected = f"{number_format(avg, use_l10n=True)}{currency}"
-    assert vintage.get_average_price_with_currency == expected
-
-
-@pytest.mark.django_db
-def test_get_average_price_from_reference_price_with_no_stock(user, wine_factory):
-    """A vintage with no stock at all still contributes its own reference
-    price - averages aren't limited to currently-stocked bottles."""
-    wine = wine_factory(user=user)
-    vintage = wine.latest_vintage
-    vintage.price = Decimal("25.00")
-    vintage.save()
-
-    currency = settings.CURRENCY_SYMBOLS.get("EUR")
-    expected = f"{number_format(Decimal('25.00'), use_l10n=True)}{currency}"
-    assert vintage.get_average_price_with_currency == expected
 
 
 # ---------------------------------------------------------------------------
@@ -264,36 +168,10 @@ def test_country_icon(user, wine_factory):
 def test_total_stock_excludes_deleted(user, wine_factory, storage_item_factory):
     wine = wine_factory(user=user)
     vintage = wine.latest_vintage
-    storage = user.storage_set.first()
+    storage = Storage.objects.filter(created_by=user).first()
     storage_item_factory(vintage=vintage, storage=storage)
     storage_item_factory(vintage=vintage, storage=storage, deleted=True)
     assert wine.total_stock == 1
-
-
-@pytest.mark.django_db
-def test_get_stock_ordering(user, wine_factory, storage_factory, storage_item_factory):
-    wine = wine_factory(user=user)
-    vintage = wine.latest_vintage
-    storage = storage_factory(user=user, rows=3, columns=3)
-    item_b = storage_item_factory(vintage=vintage, storage=storage, row=2, column=1)
-    item_a = storage_item_factory(vintage=vintage, storage=storage, row=1, column=1)
-    stock = list(wine.get_stock)
-    assert stock[0] == item_a
-    assert stock[1] == item_b
-
-
-@pytest.mark.django_db
-def test_get_stock_prefetches_storage(
-    user, wine_factory, storage_factory, storage_item_factory
-):
-    """Regression guard: wine_detail.html accesses `item.storage` per row,
-    so get_stock must select_related it - fetch_mode(FETCH_RAISE) fails loudly
-    if that's ever dropped instead of silently reintroducing an N+1."""
-    wine = wine_factory(user=user)
-    storage = storage_factory(user=user, rows=1, columns=1)
-    storage_item_factory(vintage=wine.latest_vintage, storage=storage, row=1, column=1)
-    stock = list(wine.get_stock.fetch_mode(FETCH_RAISE))
-    assert [str(item.storage) for item in stock] == [str(storage)]
 
 
 @pytest.mark.django_db
@@ -341,15 +219,6 @@ def test_get_sources(user, wine_factory, source_factory):
 
 
 @pytest.mark.django_db
-def test_get_price_with_currency(user, vintage_factory):
-    vintage = vintage_factory(wine__user=user, price=Decimal("14.99"))
-    currency = settings.CURRENCY_SYMBOLS.get("EUR")
-    result = vintage.get_price_with_currency
-    assert "14" in result
-    assert currency in result
-
-
-@pytest.mark.django_db
 def test_drink_by_warning_date(user, vintage_factory):
     vintage = vintage_factory(wine__user=user)
     expected = datetime.date.today() + datetime.timedelta(days=30)
@@ -382,51 +251,3 @@ def test_wine_get_abv_range_none_when_unset(user, wine_factory, vintage_factory)
     wine = wine_factory(user=user, _create_default_vintage=False)
     vintage_factory(wine=wine, abv=None)
     assert wine.get_abv_range is None
-
-
-@pytest.mark.django_db
-def test_wine_get_average_rating(user, wine_factory, vintage_factory):
-    wine = wine_factory(user=user, _create_default_vintage=False)
-    vintage_factory(wine=wine, rating=8)
-    vintage_factory(wine=wine, rating=9)
-    vintage_factory(wine=wine, rating=None)  # excluded, not counted as 0
-    assert wine.get_average_rating == "8.5/10"
-
-
-@pytest.mark.django_db
-def test_wine_get_average_rating_none_when_unset(user, wine_factory):
-    wine = wine_factory(user=user)
-    assert wine.get_average_rating is None
-
-
-@pytest.mark.django_db
-def test_wine_get_average_price_combines_vintages_and_reference_prices(
-    user,
-    wine_factory,
-    vintage_factory,
-    storage_item_factory,
-):
-    """Unweighted average, across vintages, of each vintage's own average
-    price (purchase prices plus its reference price) - a vintage with many
-    bottles doesn't outweigh one with few, and one with no stock at all
-    still counts via its reference price."""
-    wine = wine_factory(user=user, _create_default_vintage=False)
-    v1 = vintage_factory(wine=wine, price=Decimal("30.00"))
-    storage_item_factory(vintage=v1, price=Decimal("10.00"))
-    storage_item_factory(vintage=v1, price=Decimal("20.00"))
-    # v1 average: (30 + 10 + 20) / 3 = 20.00
-
-    vintage_factory(wine=wine, price=Decimal("50.00"))
-    # v2 average: 50.00 (reference price only, no stock)
-
-    avg = Decimal("35.00")  # (20 + 50) / 2
-    currency = settings.CURRENCY_SYMBOLS.get("EUR")
-    expected = f"{number_format(avg, use_l10n=True)}{currency}"
-    assert wine.get_average_price_with_currency == expected
-
-
-@pytest.mark.django_db
-def test_wine_get_average_price_none_when_unset(user, wine_factory, vintage_factory):
-    wine = wine_factory(user=user, _create_default_vintage=False)
-    vintage_factory(wine=wine)
-    assert wine.get_average_price_with_currency is None

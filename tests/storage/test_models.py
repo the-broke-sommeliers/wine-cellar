@@ -184,7 +184,7 @@ def test_unique_active_slot_constraint_ignores_unlimited_storages(
 ):
     """Unlimited storages store row=column=None for every item - multiple
     NULLs in those columns must not collide under the constraint."""
-    storage = Storage.objects.filter(user=user).first()
+    storage = Storage.objects.filter(created_by=user).first()
     assert storage.is_unlimited
     wine = wine_factory(user=user)
     # Should not raise, even though both items share (storage, None, None).

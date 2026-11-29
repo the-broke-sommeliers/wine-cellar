@@ -37,6 +37,7 @@
                             <h2 class="form-subhead">{% translate "Details" %}</h2>
                         </legend>
                         <div class="form__fields">
+                            {% include 'forms/form_field.html' with field=form.cellar %}
                             {% include 'forms/form_field.html' with field=form.name %}
                             {% include 'forms/form_field.html' with field=form.wine_type %}
                             {% include 'forms/form_field.html' with field=form.country %}
@@ -72,7 +73,6 @@
                         </legend>
                         <div class="form__fields">
                             {% include 'forms/form_field.html' with field=form.source %}
-                            {% include 'forms/form_field.html' with field=form.price %}
                             {% include 'forms/form_field.html' with field=form.barcode %}
                         </div>
                         <div id="scanner"
@@ -86,6 +86,7 @@
                         <div class="form__fields">
                             {% include 'forms/form_field.html' with field=form.drink_by %}
                             {% include 'forms/form_field.html' with field=form.food_pairings %}
+                            <p class="form-hint">{% translate "Rating, tasting notes and comment are yours only. The price is entered per bottle when adding it to a storage." %}</p>
                             {% include 'forms/form_field.html' with field=form.rating %}
                             {% include 'forms/form_field.html' with field=form.tasting_notes %}
                             {% include 'forms/form_field.html' with field=form.comment %}

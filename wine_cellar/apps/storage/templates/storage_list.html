@@ -19,6 +19,7 @@
                         <thead>
                             <tr>
                                 <th>{% translate "Name" %}</th>
+                                {% if user_cellars|length > 1 %}<th>{% translate "Cellar" %}</th>{% endif %}
                                 <th>{% translate "Location" %}</th>
                                 <th>{% translate "Slots" %}</th>
                                 <th></th>
@@ -29,6 +30,7 @@
                                 <td>
                                     <a href="{% url 'storage-detail' item.pk %}">{{ item.name }}</a>
                                 </td>
+                                {% if user_cellars|length > 1 %}<td>{{ item.cellar.name }}</td>{% endif %}
                                 <td>{{ item.location|default_if_none:"—" }}</td>
                                 <td>
                                     {% if item.total_slots %}

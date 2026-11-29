@@ -70,6 +70,9 @@
                                     <li class="pure-menu-item">
                                         <a href="{% url 'storage-list' %}" class="pure-menu-link">{% translate "Storage" %}</a>
                                     </li>
+                                    <li class="pure-menu-item">
+                                        <a href="{% url 'cellar-list' %}" class="pure-menu-link">{% translate "Cellars" %}</a>
+                                    </li>
                                     {% if user.is_staff %}
                                         <li class="pure-menu-item">
                                             <a href="{% url 'admin:index' %}" class="pure-menu-link">{% translate "Django Admin" %}</a>
@@ -113,6 +116,9 @@
                                     <li class="pure-menu-item">
                                         <a href="{% url 'storage-list' %}" class="pure-menu-link">{% translate "Storage" %}</a>
                                     </li>
+                                    <li class="pure-menu-item">
+                                        <a href="{% url 'cellar-list' %}" class="pure-menu-link">{% translate "Cellars" %}</a>
+                                    </li>
                                     {% if user.is_staff %}
                                         <li class="pure-menu-item">
                                             <a href="{% url 'admin:index' %}" class="pure-menu-link">{% translate "Django Admin" %}</a>
@@ -139,6 +145,30 @@
             {% endspaceless %}
         {% endblock menu %}
         <main class="main">
+            {% if user.is_authenticated and user_cellars|length > 1 %}
+                <form method="post"
+                      action="{% url 'cellar-switch' %}"
+                      class="cellar-switcher">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <label for="cellar-switcher-select">{% translate "Cellar" %}</label>
+                    <select name="cellar" id="cellar-switcher-select">
+                        <option value="all" {% if not active_cellar %}selected{% endif %}>{% translate "All my cellars" %}</option>
+                        {% for cellar in user_cellars %}
+                            <option value="{{ cellar.pk }}"
+                                    {% if active_cellar.pk == cellar.pk %}selected{% endif %}>{{ cellar.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="pure-button button__neutral">{% translate "Switch" %}</button>
+                </form>
+            {% endif %}
+            {% if messages %}
+                <ul class="messages" aria-live="polite">
+                    {% for message in messages %}
+                        <li class="messages__item messages__item--{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
             {% block header %}
             {% endblock header %}
             {% block allauth_wrapper %}

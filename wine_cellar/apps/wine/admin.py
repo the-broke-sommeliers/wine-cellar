@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+from wine_cellar.apps.cellar.models import CellarWine
 from wine_cellar.apps.wine.models import (
     Attribute,
     FoodPairing,
@@ -8,8 +9,18 @@ from wine_cellar.apps.wine.models import (
     Source,
     Vineyard,
     Vintage,
+    VintageNote,
     Wine,
 )
+
+VINTAGE_FIELDS = [
+    "year",
+    "abv",
+    "barcode",
+    "drink_by",
+    "ai_tasting_notes",
+    "created_by",
+]
 
 
 class VintageInline(admin.TabularInline):
@@ -20,29 +31,23 @@ class VintageInline(admin.TabularInline):
     # delete the inline down to zero.
     min_num = 1
     validate_min = True
-    fields = [
-        "year",
-        "abv",
-        "barcode",
-        "price",
-        "drink_by",
-        "rating",
-        "tasting_notes",
-        "ai_tasting_notes",
-        "comment",
-        "user",
-    ]
-    # Always matches the parent wine's user - not meant to be reassigned
-    # independently from the admin.
-    readonly_fields = ["user"]
+    fields = VINTAGE_FIELDS
+    readonly_fields = ["created_by"]
+
+
+class CellarWineInline(admin.TabularInline):
+    model = CellarWine
+    extra = 0
+    fields = ["cellar", "added_by", "added"]
+    readonly_fields = ["added"]
 
 
 @admin.register(Wine)
 class WineAdmin(admin.ModelAdmin):
-    list_display = ["name", "user"]
+    list_display = ["name", "created_by"]
     fields = [
         "name",
-        "user",
+        "created_by",
         "location",
         "region",
         "appellation",
@@ -51,59 +56,34 @@ class WineAdmin(admin.ModelAdmin):
         "grapes",
         "attributes",
     ]
-    inlines = [VintageInline]
+    inlines = [CellarWineInline, VintageInline]
+
+
+class VintageNoteInline(admin.TabularInline):
+    model = VintageNote
+    extra = 0
+    fields = ["user", "rating", "comment", "tasting_notes"]
 
 
 @admin.register(Vintage)
 class VintageAdmin(admin.ModelAdmin):
-    list_display = ["wine", "year", "barcode", "user"]
+    list_display = ["wine", "year", "barcode", "created_by"]
     search_fields = ["wine__name", "barcode"]
-    fields = [
-        "wine",
-        "year",
-        "abv",
-        "barcode",
-        "price",
-        "drink_by",
-        "rating",
-        "tasting_notes",
-        "ai_tasting_notes",
-        "comment",
-        "user",
-    ]
+    fields = ["wine", *VINTAGE_FIELDS]
+    inlines = [VintageNoteInline]
 
 
-@admin.register(Size)
-class SizeAdmin(admin.ModelAdmin):
-    list_display = ["name", "user"]
-    fields = ["name", "user"]
+class VocabAdmin(admin.ModelAdmin):
+    list_display = ["name", "created_by"]
+    fields = ["name", "created_by"]
+    search_fields = ["name"]
 
 
-@admin.register(Grape)
-class GrapeAdmin(admin.ModelAdmin):
-    list_display = ["name", "user"]
-    fields = ["name", "user"]
+for model in (Size, Grape, FoodPairing, Source, Attribute):
+    admin.site.register(model, VocabAdmin)
 
 
 @admin.register(Vineyard)
-class VineyardAdmin(admin.ModelAdmin):
-    list_display = ["name", "country", "user"]
-    fields = ["name", "website", "country", "region", "user"]
-
-
-@admin.register(FoodPairing)
-class FoodPairingAdmin(admin.ModelAdmin):
-    list_display = ["name", "user"]
-    fields = ["name", "user"]
-
-
-@admin.register(Source)
-class SourceAdmin(admin.ModelAdmin):
-    list_display = ["name", "user"]
-    fields = ["name", "user"]
-
-
-@admin.register(Attribute)
-class AttributeAdmin(admin.ModelAdmin):
-    list_display = ["name", "user"]
-    fields = ["name", "user"]
+class VineyardAdmin(VocabAdmin):
+    list_display = ["name", "country", "created_by"]
+    fields = ["name", "website", "country", "region", "created_by"]

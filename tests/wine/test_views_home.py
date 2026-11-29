@@ -8,6 +8,8 @@ from pytest_django.asserts import (
     assertTemplateUsed,
 )
 
+from wine_cellar.apps.storage.models import Storage
+
 
 @pytest.mark.django_db
 def test_homepage_unauthenticated(client):
@@ -57,9 +59,9 @@ def test_homepage_stats(
 ):
     wine = wine_factory(user=user, _create_default_vintage=False)
     vintage = vintage_factory(wine=wine, year=2020)
-    storage = user.storage_set.first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine_2 = wine_factory(user=user, country="DE", _create_default_vintage=False)
-    vintage_2 = vintage_factory(wine=wine_2, year=2023, price=15.00)
+    vintage_2 = vintage_factory(wine=wine_2, year=2023)
     wine_3 = wine_factory(user=user, country="ES", _create_default_vintage=False)
     vintage_factory(wine=wine_3, year=2024)
     storage_item_factory(vintage=vintage, storage=storage, price=10.50)
@@ -80,4 +82,4 @@ def test_homepage_stats(
     assert r.context_data["wines_in_stock"] == 2
     assert r.context_data["wines"] == 3
     assert r.context_data["countries"] == 2
-    assert r.context_data["total_value"] == "43€"
+    assert r.context_data["total_value"] == "28€"

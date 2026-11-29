@@ -10,6 +10,7 @@ from django.urls import reverse
 from pytest_django.asserts import assertRedirects, assertTemplateUsed
 
 from tests.helpers import random_png
+from wine_cellar.apps.cellar.scoping import default_cellar
 from wine_cellar.apps.storage.models import StorageItemEvent, StorageItemEventType
 from wine_cellar.apps.wine.models import ImageType, Size, Wine, WineImage
 
@@ -282,9 +283,12 @@ def test_wine_create_post_with_steps(client, user, region_factory, appellation_f
     assert wine.region == region
     assert wine.appellation == appellation
     assert wine.latest_vintage.year == data["year"]
-    assert wine.latest_vintage.comment == data["comment"]
-    assert wine.latest_vintage.tasting_notes == data["tasting_notes"]
-    assert wine.latest_vintage.rating == data["rating"]
+    note = wine.latest_vintage.notes.get()
+    assert note.user == user
+    assert note.comment == data["comment"]
+    assert note.tasting_notes == data["tasting_notes"]
+    assert note.rating == data["rating"]
+    assert list(wine.cellars.all()) == [default_cellar(user)]
 
 
 @pytest.mark.django_db
@@ -397,7 +401,7 @@ def test_wine_create_step0_duplicate_shows_linked_error_and_blocks_advancing(
     assert (
         f'<a href="{existing.get_absolute_url()}" target="_blank"' in r.content.decode()
     )
-    assert Wine.objects.filter(user=user).count() == 1
+    assert Wine.objects.filter(created_by=user).count() == 1
 
 
 @pytest.mark.django_db
@@ -426,7 +430,7 @@ def test_wine_create_save_finish_step0_duplicate_shows_linked_error(
     assert (
         f'<a href="{existing.get_absolute_url()}" target="_blank"' in r.content.decode()
     )
-    assert Wine.objects.filter(user=user).count() == 1
+    assert Wine.objects.filter(created_by=user).count() == 1
 
 
 @pytest.mark.django_db

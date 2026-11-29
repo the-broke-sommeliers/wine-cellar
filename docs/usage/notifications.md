@@ -23,4 +23,6 @@ A drink-by date can be set in two ways:
 Notifications require:
 
 1. **Email configured** — SMTP settings must be set in your environment (see [Deployment](../setup/deployment.md#email-setup))
-2. **Notifications enabled** — each user can toggle notifications on or off in their account settings (`/user/settings/`)
+2. **Notifications enabled** — each user can toggle notifications on or off in their account settings (`/user/settings/`), and per cellar on the cellar's page
+
+Reminders cover the bottles in every cellar you belong to; members of a shared cellar each get their own email.

@@ -172,8 +172,8 @@ def test_open_confirmation_shows_the_specific_vintage_being_opened(
     client.force_login(user)
     storage = storage_factory(user=user)
     wine = wine_factory(user=user, _create_default_vintage=False)
-    older_vintage = vintage_factory(wine=wine, user=user, year=2015, rating=6)
-    vintage_factory(wine=wine, user=user, year=2021, rating=9)
+    older_vintage = vintage_factory(wine=wine, user=user, year=2015)
+    vintage_factory(wine=wine, user=user, year=2021)
     assert wine.latest_vintage.year == 2021
     item = storage_item_factory(storage=storage, vintage=older_vintage, user=user)
     r = client.get(reverse("stock-open", kwargs={"pk": item.pk}))

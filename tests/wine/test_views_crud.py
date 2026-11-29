@@ -23,7 +23,7 @@ def test_wine_detail_authenticated(
 ):
     wine = wine_factory(user=user)
     client.force_login(user)
-    with django_assert_num_queries(22):
+    with django_assert_num_queries(21):
         r = client.get(reverse("wine-detail", kwargs={"pk": wine.pk}))
     assert r.status_code == HTTPStatus.OK
     assertTemplateUsed(response=r, template_name="wine_detail.html")
@@ -291,7 +291,7 @@ def test_wine_delete_logs_removed_event_for_active_bottles(
         storage_item=already_consumed,
         wine=wine,
         wine_name=wine.name,
-        user=user,
+        created_by=user,
         event_type=StorageItemEventType.CONSUMED,
     )
     client.force_login(user)
@@ -779,7 +779,7 @@ def test_vintage_update_without_touching_image_preserves_it(
     """Editing unrelated fields while leaving the image inputs untouched must
     not be misread as a "clear" - the existing WineImage should survive."""
     wine = wine_factory(user=user, _create_default_vintage=False)
-    vintage = vintage_factory(wine=wine, year=2020, comment="")
+    vintage = vintage_factory(wine=wine, year=2020)
     image = wine_image_factory(
         vintage=vintage,
         user=user,
@@ -794,16 +794,17 @@ def test_vintage_update_without_touching_image_preserves_it(
     )
     assert r.status_code == HTTPStatus.OK
     vintage.refresh_from_db()
-    assert vintage.comment == "updated"
+    assert vintage.notes.get(user=user).comment == "updated"
     assert WineImage.objects.filter(pk=image.pk).exists()
 
 
 @pytest.mark.django_db
 def test_vintage_update_with_invalid_image_shows_form_error(
-    client, user, wine_factory, vintage_factory
+    client, user, wine_factory, vintage_factory, vintage_note_factory
 ):
     wine = wine_factory(user=user, _create_default_vintage=False)
-    vintage = vintage_factory(wine=wine, year=2020, comment="original")
+    vintage = vintage_factory(wine=wine, year=2020)
+    vintage_note_factory(vintage=vintage, user=user, comment="original")
     client.force_login(user)
     r = client.post(
         reverse("vintage-edit", kwargs={"wine_pk": wine.pk, "pk": vintage.pk}),
@@ -812,7 +813,7 @@ def test_vintage_update_with_invalid_image_shows_form_error(
     assert r.status_code == HTTPStatus.OK
     assert r.context["form"].errors["image_front"]
     vintage.refresh_from_db()
-    assert vintage.comment == "original"
+    assert vintage.notes.get(user=user).comment == "original"
 
 
 @pytest.mark.django_db
@@ -857,7 +858,7 @@ def test_vintage_update_keeping_its_own_year_is_allowed(
     """Editing a vintage without changing its year must not false-positive
     against itself."""
     wine = wine_factory(user=user, _create_default_vintage=False)
-    vintage = vintage_factory(wine=wine, year=2020, comment="")
+    vintage = vintage_factory(wine=wine, year=2020)
     client.force_login(user)
     r = client.post(
         reverse("vintage-edit", kwargs={"wine_pk": wine.pk, "pk": vintage.pk}),
@@ -866,7 +867,7 @@ def test_vintage_update_keeping_its_own_year_is_allowed(
     )
     assert r.status_code == HTTPStatus.OK
     vintage.refresh_from_db()
-    assert vintage.comment == "updated"
+    assert vintage.notes.get(user=user).comment == "updated"
 
 
 @pytest.mark.django_db
@@ -918,6 +919,7 @@ def test_vintage_update_saves_tasting_notes_and_keeps_ai_notes(
     )
     assert r.status_code == HTTPStatus.FOUND
     vintage.refresh_from_db()
-    assert vintage.tasting_notes == "Plum, oak"
-    assert vintage.comment == "x" * 500
+    note = vintage.notes.get(user=user)
+    assert note.tasting_notes == "Plum, oak"
+    assert note.comment == "x" * 500
     assert vintage.ai_tasting_notes == "AI text"

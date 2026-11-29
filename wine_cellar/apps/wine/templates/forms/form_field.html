@@ -1,4 +1,7 @@
 {% load i18n form_extras %}
+{% if field.is_hidden %}
+    {{ field }}
+{% else %}
 <div class="form-container" id="field-{{ field.name }}">
     <label for="{{ field.id_for_label }}">
         {{ field.label }}
@@ -16,3 +19,4 @@
         </ul>
     {% endif %}
 </div>
+{% endif %}

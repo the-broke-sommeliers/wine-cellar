@@ -50,6 +50,7 @@ def test_generate_adds_new_and_reuses_existing_pairings(
 ):
     own = food_pairing_factory(name="Roast Lamb", user=user)
     shared = food_pairing_factory(name="Truffle risotto", user=None)
+    # Lookup vocab is instance-wide, so another user's row is reused too.
     foreign = food_pairing_factory(name="Ossobuco", user=user_factory())
     mock_completion.return_value = _mock_response(
         '```json\n{"food_pairings": ["roast lamb", "Truffle risotto",'
@@ -63,10 +64,9 @@ def test_generate_adds_new_and_reuses_existing_pairings(
     assert r.json()["poll_url"] == poll_url
 
     pairings = set(wine.food_pairings.all())
-    new_ossobuco = FoodPairing.objects.get(name="Ossobuco", user=user)
-    parmesan = FoodPairing.objects.get(name="Aged Parmesan", user=user)
-    assert pairings == {own, shared, new_ossobuco, parmesan}
-    assert foreign not in pairings
+    parmesan = FoodPairing.objects.get(name="Aged Parmesan", created_by=user)
+    assert pairings == {own, shared, foreign, parmesan}
+    assert FoodPairing.objects.filter(name__iexact="ossobuco").count() == 1
 
     data = client.get(poll_url).json()
     assert data["status"] == "done"
@@ -82,7 +82,7 @@ def test_generate_adds_new_and_reuses_existing_pairings(
         assert expected in prompt
     assert '"Roast Lamb"' in prompt
     assert '"Truffle risotto"' in prompt
-    assert "Ossobuco" not in prompt
+    assert '"Ossobuco"' in prompt
 
 
 @pytest.mark.django_db
@@ -106,7 +106,7 @@ def test_generate_invalid_response_is_error(mock_completion, client, user, wine)
 def test_other_users_wine_returns_404(
     mock_completion, client, user_factory, wine, food_pairing_factory
 ):
-    wine.food_pairings.add(food_pairing_factory(name="Lamb", user=wine.user))
+    wine.food_pairings.add(food_pairing_factory(name="Lamb", user=wine.created_by))
     client.force_login(user_factory())
     generate_url, poll_url, delete_url = _urls(wine)
 
@@ -216,7 +216,7 @@ def test_wine_edit_cancels_pending_job(client, user, wine):
 
 @pytest.mark.django_db
 def test_get_or_create_food_pairing_handles_concurrent_insert(user):
-    existing = FoodPairing.objects.create(name="Roast lamb", user=user)
+    existing = FoodPairing.objects.create(name="Roast lamb", created_by=user)
 
     pairing = _get_or_create_food_pairing(
         FoodPairing.objects.none(), "Roast lamb", user.pk

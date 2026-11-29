@@ -25,6 +25,7 @@ module.exports = {
         './wine_cellar/assets/css/button.css',
         './wine_cellar/assets/css/spinner.css',
         './wine_cellar/assets/css/whats-new.css',
+        './wine_cellar/assets/css/cellar.css',
       ],
     },
     tom_select: {

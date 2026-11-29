@@ -7,7 +7,7 @@ import datetime
 import pytest
 from django.urls import reverse
 
-from wine_cellar.apps.wine.models import ImageType
+from wine_cellar.apps.wine.models import ImageType, VintageNote
 
 pytestmark = pytest.mark.e2e
 
@@ -32,7 +32,8 @@ def test_detail_page_shows_populated_fields(
         region=region,
         _create_default_vintage=False,
     )
-    vintage_factory(wine=wine, price=25, rating=9)
+    vintage = vintage_factory(wine=wine)
+    VintageNote.objects.create(vintage=vintage, user=user, rating=9)
     login(user)
     page.goto(f"{live_server.url}{reverse('wine-detail', kwargs={'pk': wine.pk})}")
 

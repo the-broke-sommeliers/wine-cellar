@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}
+    {% translate "Merge Wines" %}
+{% endblock title %}
+{% block header %}
+    <h1 class="header__title">{% translate "Merge Wines" %}</h1>
+{% endblock header %}
+{% block content %}
+    <div class="pure-g">
+        <div class="pure-u-1 pure-u-lg-2-3 m-auto">
+            <div class="card">
+                {% if not allowed %}
+                    <p>
+                        {% translate "One of these wines is listed in a cellar you are not a member of, so you cannot merge them. Ask a member of that cellar to do it." %}
+                    </p>
+                {% else %}
+                    <p class="text--gray">
+                        {% translate "The wines become one record. Pick which value each field keeps. Grapes, vineyards, food pairings, attributes and sources are combined; vintages with the same year are merged with their bottles, images and notes." %}
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {% for wine in wines %}<input type="hidden" name="wines" value="{{ wine.pk }}">{% endfor %}
+                        <table class="card__table merge-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    {% for wine in wines %}
+                                        <th>
+                                            <a href="{% url 'wine-detail' wine.pk %}" target="_blank" rel="noopener noreferrer">#{{ wine.pk }}</a>
+                                        </th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tr>
+                                <th>{% translate "Keep record" %}</th>
+                                {% for wine in wines %}
+                                    <td>
+                                        <label>
+                                            <input type="radio"
+                                                   name="keep"
+                                                   value="{{ wine.pk }}"
+                                                   {% if forloop.first %}checked{% endif %}>
+                                            {% translate "Keep" %}
+                                        </label>
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                            {% for row in rows %}
+                                <tr {% if row.conflict %}class="merge-table__conflict"{% endif %}>
+                                    <th>{{ row.label|capfirst }}</th>
+                                    {% for wine, value in row.values %}
+                                        <td>
+                                            {% if row.conflict %}
+                                                <label>
+                                                    <input type="radio"
+                                                           name="field_{{ row.field }}"
+                                                           value="{{ wine.pk }}"
+                                                           {% if forloop.first %}checked{% endif %}>
+                                                    {{ value|default:"—" }}
+                                                </label>
+                                            {% else %}
+                                                {{ value|default:"—" }}
+                                            {% endif %}
+                                        </td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                            <tr>
+                                <th>{% translate "Vintages" %}</th>
+                                {% for wine in wines %}
+                                    <td>{{ wine.vintage_years_display|default:"—" }}</td>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <th>{% translate "Cellars" %}</th>
+                                {% for wine in wines %}
+                                    <td>{{ wine.listed_in_names }}</td>
+                                {% endfor %}
+                            </tr>
+                        </table>
+                        <button type="submit" class="pure-button button__primary">{% translate "Merge" %}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock content %}

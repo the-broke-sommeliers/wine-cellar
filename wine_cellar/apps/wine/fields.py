@@ -1,4 +1,5 @@
 from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
 from django.forms import ModelMultipleChoiceField
 from django.utils.formats import sanitize_separators
 from django.utils.translation import gettext_lazy as _
@@ -86,10 +87,31 @@ class OpenChoiceModelFormViewMixin:
 
             new_objs = []
             for val in set(field.new_values):
-                obj, _ = field.queryset.get_or_create(
-                    **{field.field_name: val, "user": getattr(field, "user", None)}
+                new_objs.append(
+                    get_or_create_vocab(
+                        field.queryset.model,
+                        field.field_name,
+                        val,
+                        getattr(field, "user", None),
+                    )
                 )
-                new_objs.append(obj)
-            cleaned[name] = list(qs) + new_objs
+            cleaned[name] = list({obj.pk: obj for obj in [*qs, *new_objs]}.values())
 
         return cleaned
+
+
+def get_or_create_vocab(model, field_name, value, user=None):
+    """Instance-wide lookup vocab: reuse a row matching case-insensitively."""
+    lookup = (
+        {f"{field_name}__iexact": value}
+        if isinstance(value, str)
+        else {field_name: value}
+    )
+    obj = model.objects.filter(**lookup).order_by("pk").first()
+    if obj:
+        return obj
+    try:
+        with transaction.atomic():
+            return model.objects.create(**{field_name: value, "created_by": user})
+    except IntegrityError:
+        return model.objects.filter(**lookup).order_by("pk").first()

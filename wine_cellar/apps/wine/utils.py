@@ -35,8 +35,12 @@ def ai_food_pairings_cache_key(wine_id):
 
 
 def user_directory_path(instance, filename):
-    # file will be uploaded to MEDIA_ROOT/user_<id>/<filename>
+    # Referenced by old migrations only.
     return "user_{0}/{1}".format(instance.user.pk, filename)
+
+
+def wine_directory_path(instance, filename):
+    return "wines/{0}/{1}".format(instance.vintage.wine_id, filename)
 
 
 def make_thumbnail(instance, height=225):

@@ -1,14 +1,48 @@
 import json
 
 from django import forms
-from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
+from wine_cellar.apps.cellar.models import Cellar
+from wine_cellar.apps.cellar.scoping import user_cellars, visible_storages
 from wine_cellar.apps.storage.models import Storage
-from wine_cellar.apps.user.views import get_user_settings
+
+
+class StorageChoiceField(forms.ModelChoiceField):
+    show_cellar = False
+
+    def label_from_instance(self, obj):
+        if self.show_cellar:
+            return f"{obj.cellar.name} / {obj.name}"
+        return obj.name
 
 
 class StorageForm(forms.Form):
+    def __init__(self, *args, user=None, default_cellar=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if user is None:
+            del self.fields["cellar"]
+            return
+        cellars = list(user_cellars(user))
+        self.fields["cellar"].queryset = Cellar.objects.filter(
+            pk__in=[c.pk for c in cellars]
+        )
+        self.default_cellar = default_cellar
+        if default_cellar is not None:
+            self.initial.setdefault("cellar", default_cellar.pk)
+        if len(cellars) <= 1:
+            self.fields["cellar"].widget = forms.HiddenInput()
+
+    def clean_cellar(self):
+        return self.cleaned_data.get("cellar") or self.default_cellar
+
+    cellar = forms.ModelChoiceField(
+        queryset=Cellar.objects.none(),
+        required=False,
+        empty_label=None,
+        label=_("Cellar"),
+        help_text=_("The cellar this storage belongs to."),
+    )
     name = forms.CharField(
         max_length=100,
         label=_("Storage Name"),
@@ -63,18 +97,27 @@ class StockForm(forms.Form):
         self.user = kwargs.pop("user")
         self.storage_item = kwargs.pop("storage_item", None)
         super().__init__(*args, **kwargs)
-        user_fields = ["storage"]
-        for user_field in user_fields:
-            self.fields[user_field].queryset = self.fields[
-                user_field
-            ].queryset.model.objects.filter(user=self.user)
-            self.fields[user_field].user = self.user
-        user_settings = get_user_settings(self.user)
-        self.fields["price"].help_text = _(
-            "Enter the price of the bottle in %(currency)s."
-        ) % {"currency": settings.CURRENCY_SYMBOLS[user_settings.currency]}
+        storages = (
+            visible_storages(self.user)
+            .select_related("cellar")
+            .order_by("cellar__name", "cellar_id", "name")
+        )
+        field = self.fields["storage"]
+        field.queryset = storages
+        cellars = {s.cellar_id: s.cellar for s in storages}
+        field.show_cellar = len(cellars) > 1
+        currencies = {c.currency_symbol for c in cellars.values()}
+        if len(currencies) == 1:
+            self.fields["price"].help_text = _(
+                "Enter the price of the bottle in %(currency)s."
+            ) % {"currency": currencies.pop()}
+        else:
+            self.fields["price"].help_text = _(
+                "Enter the price of the bottle in the currency of the"
+                " storage's cellar."
+            )
 
-    storage = forms.ModelChoiceField(
+    storage = StorageChoiceField(
         queryset=Storage.objects.none(),
         help_text=_("Enter the name of the storage."),
     )

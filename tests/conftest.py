@@ -24,6 +24,7 @@ from wine_cellar.apps.wine.tests.factories import (
     SourceFactory,
     VineyardFactory,
     VintageFactory,
+    VintageNoteFactory,
     WineFactory,
     WineImageFactory,
 )
@@ -32,6 +33,7 @@ register(UserFactory)
 register(UserSettingsFactory)
 register(WineFactory)
 register(VintageFactory)
+register(VintageNoteFactory)
 register(GrapeFactory)
 register(WineImageFactory)
 register(VineyardFactory)

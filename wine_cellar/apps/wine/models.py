@@ -1,23 +1,30 @@
 from datetime import date, timedelta
-from decimal import Decimal
 
 import pycountry
-from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models.functions import Lower
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.formats import number_format
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
-from wine_cellar.apps.user.views import get_user_settings
-from wine_cellar.apps.wine.utils import user_directory_path
+from wine_cellar.apps.wine.utils import (  # noqa: F401
+    user_directory_path,
+    wine_directory_path,
+)
 
 
-class UserContentModel(models.Model):
-    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, null=True)
+class TimestampedModel(models.Model):
+    created_by = models.ForeignKey(
+        get_user_model(),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
 
@@ -52,13 +59,13 @@ class ImageType(models.TextChoices):
     LABEL_BACK = "LB", _("Label Back")
 
 
-class Size(UserContentModel):
+class Size(TimestampedModel):
     name = models.FloatField(verbose_name=_("Size"))
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "user"],
+                fields=["name"],
                 name="unique size",
             )
         ]
@@ -67,13 +74,13 @@ class Size(UserContentModel):
         return str(number_format(self.name, use_l10n=True))
 
 
-class Grape(UserContentModel):
+class Grape(TimestampedModel):
     name = models.CharField(max_length=100, verbose_name=_("Grape"))
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "user"],
+                Lower("name"),
                 name="unique grape",
             )
         ]
@@ -84,13 +91,13 @@ class Grape(UserContentModel):
         return ""
 
 
-class Region(UserContentModel):
+class Region(TimestampedModel):
     name = models.CharField(max_length=100, verbose_name=_("Region"))
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "user"],
+                Lower("name"),
                 name="unique region",
             )
         ]
@@ -99,13 +106,13 @@ class Region(UserContentModel):
         return self.name
 
 
-class Appellation(UserContentModel):
+class Appellation(TimestampedModel):
     name = models.CharField(max_length=100, verbose_name=_("Appellation"))
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "user"],
+                Lower("name"),
                 name="unique appellation",
             )
         ]
@@ -114,7 +121,7 @@ class Appellation(UserContentModel):
         return self.name
 
 
-class Vineyard(UserContentModel):
+class Vineyard(TimestampedModel):
     name = models.CharField(max_length=100)
     website = models.CharField(max_length=100, null=True)
     region = models.CharField(max_length=250, null=True)
@@ -127,7 +134,9 @@ class Vineyard(UserContentModel):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "country", "region", "user"],
+                Lower("name"),
+                "country",
+                "region",
                 name="unique vineyard",
             )
         ]
@@ -136,13 +145,13 @@ class Vineyard(UserContentModel):
         return self.name
 
 
-class FoodPairing(UserContentModel):
+class FoodPairing(TimestampedModel):
     name = models.CharField(max_length=100, verbose_name=_("Food"))
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "user"],
+                Lower("name"),
                 name="unique food pairing",
             )
         ]
@@ -151,13 +160,13 @@ class FoodPairing(UserContentModel):
         return self.name
 
 
-class Attribute(UserContentModel):
+class Attribute(TimestampedModel):
     name = models.CharField(max_length=100)
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "user"],
+                Lower("name"),
                 name="unique attributes",
             )
         ]
@@ -166,13 +175,13 @@ class Attribute(UserContentModel):
         return self.name
 
 
-class Source(UserContentModel):
+class Source(TimestampedModel):
     name = models.CharField(max_length=250)
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["name", "user"],
+                Lower("name"),
                 name="unique source",
             )
         ]
@@ -181,8 +190,7 @@ class Source(UserContentModel):
         return self.name
 
 
-class Wine(UserContentModel):
-    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE, null=True)
+class Wine(TimestampedModel):
     name = models.CharField(max_length=100)
     wine_type = models.CharField(max_length=2, choices=WineType)
     category = models.CharField(max_length=2, choices=Category, null=True)
@@ -199,6 +207,9 @@ class Wine(UserContentModel):
     location = models.JSONField(max_length=500, null=True, blank=True)
     vineyard = models.ManyToManyField(Vineyard)
     source = models.ManyToManyField(Source)
+    cellars = models.ManyToManyField(
+        "cellar.Cellar", through="cellar.CellarWine", related_name="wines"
+    )
 
     def get_absolute_url(self):
         return reverse("wine-detail", kwargs={"pk": self.pk})
@@ -297,50 +308,6 @@ class Wine(UserContentModel):
         )
 
     @cached_property
-    def get_average_rating(self):
-        avg_rating = self.vintages.exclude(rating__isnull=True).aggregate(
-            avg_rating=models.Avg("rating")
-        )["avg_rating"]
-        if avg_rating is None:
-            return None
-        return f"{avg_rating:.1f}/10"
-
-    @cached_property
-    def get_average_price_with_currency(self):
-        # Unweighted average, across vintages, of each vintage's own average
-        # price (Vintage.get_average_price_with_currency: every bottle's
-        # purchase price plus the vintage's own reference price, all known
-        # prices rather than just currently-stocked bottles) - not one
-        # average over every stock row, so a vintage with many bottles
-        # doesn't outweigh one with few.
-        user_settings = get_user_settings(self.user)
-        currency = settings.CURRENCY_SYMBOLS.get(
-            getattr(user_settings, "currency", "EUR"), "€"
-        )
-        rows = self.vintages.annotate(
-            price_sum=models.Sum("storageitem__price"),
-            price_count=models.Count("storageitem__price"),
-        ).values_list("price_sum", "price_count", "price")
-
-        per_vintage_avgs = []
-        for price_sum, price_count, vintage_price in rows:
-            total = price_sum or Decimal("0")
-            count = price_count or 0
-            if vintage_price is not None:
-                total += vintage_price
-                count += 1
-            if count:
-                per_vintage_avgs.append(total / count)
-
-        if not per_vintage_avgs:
-            return None
-        avg_price = (sum(per_vintage_avgs) / len(per_vintage_avgs)).quantize(
-            Decimal("0.00")
-        )
-        formatted_price = number_format(avg_price, use_l10n=True)
-        return f"{formatted_price}{currency}"
-
-    @cached_property
     def total_stock(self):
         annotated = getattr(self, "total_stock_count", None)
         if annotated is not None:
@@ -348,16 +315,6 @@ class Wine(UserContentModel):
         from wine_cellar.apps.storage.models import StorageItem
 
         return StorageItem.objects.filter(vintage__wine=self, deleted=False).count()
-
-    @property
-    def get_stock(self):
-        from wine_cellar.apps.storage.models import StorageItem
-
-        return (
-            StorageItem.objects.filter(vintage__wine=self, deleted=False)
-            .select_related("storage", "vintage")
-            .order_by("storage", "row", "column")
-        )
 
     @property
     def image(self):
@@ -395,16 +352,8 @@ class Wine(UserContentModel):
     def country_icon(self):
         return pycountry.countries.get(alpha_2=self.country).flag
 
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["name", "wine_type", "size", "country", "user"],
-                name="unique wine",
-            )
-        ]
 
-
-class Vintage(UserContentModel):
+class Vintage(TimestampedModel):
     wine = models.ForeignKey(Wine, on_delete=models.CASCADE, related_name="vintages")
     year = models.PositiveIntegerField(
         validators=[MinValueValidator(1900)],
@@ -413,16 +362,8 @@ class Vintage(UserContentModel):
     )
     abv = models.FloatField(null=True, blank=True)
     barcode = models.CharField(max_length=100, null=True, blank=True)
-    price = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
     drink_by = models.DateField(blank=True, null=True)
-    comment = models.TextField(blank=True)
-    tasting_notes = models.TextField(blank=True)
     ai_tasting_notes = models.TextField(blank=True)
-    rating = models.PositiveIntegerField(
-        null=True,
-        blank=True,
-        validators=[MinValueValidator(0), MaxValueValidator(10)],
-    )
 
     def __str__(self):
         return f"{self.wine.name} {self.year or _('N/V')}"
@@ -432,38 +373,11 @@ class Vintage(UserContentModel):
         return date.today() + timedelta(days=30)
 
     @property
-    def get_price_with_currency(self):
-        user_settings = get_user_settings(self.user)
-        currency = settings.CURRENCY_SYMBOLS.get(
-            getattr(user_settings, "currency", "EUR"), "€"
-        )
-        formatted_price = number_format(self.price, use_l10n=True)
-        return f"{formatted_price}{currency}"
-
-    @cached_property
-    def get_average_price_with_currency(self):
-        # Every bottle's purchase price plus the vintage's own reference
-        # price (`self.price`), not just bottles currently in stock - a
-        # vintage with no stock left (or none yet) but a known price still
-        # contributes.
-        user_settings = get_user_settings(self.user)
-        currency = settings.CURRENCY_SYMBOLS.get(
-            getattr(user_settings, "currency", "EUR"), "€"
-        )
-        aggregate = self.storageitem_set.aggregate(
-            price_sum=models.Sum("price"), price_count=models.Count("price")
-        )
-        total = aggregate["price_sum"] or Decimal("0")
-        count = aggregate["price_count"] or 0
-        if self.price is not None:
-            total += self.price
-            count += 1
-
-        if not count:
-            return None
-        avg_price = (total / count).quantize(Decimal("0.00"))
-        formatted_price = number_format(avg_price, use_l10n=True)
-        return f"{formatted_price}{currency}"
+    def my_rating(self):
+        """The viewer's rating, from the ``_my_notes`` prefetch (see
+        latest_vintage_prefetch); None when not prefetched."""
+        notes = getattr(self, "_my_notes", None)
+        return notes[0].rating if notes else None
 
     @property
     def image(self):
@@ -531,17 +445,57 @@ class Vintage(UserContentModel):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["wine", "year", "user"],
+                fields=["wine", "year"],
                 name="unique vintage",
             )
         ]
 
 
+class VintageNote(models.Model):
+    """One user's opinion of a vintage - kept off the shared record."""
+
+    vintage = models.ForeignKey(Vintage, on_delete=models.CASCADE, related_name="notes")
+    user = models.ForeignKey(
+        get_user_model(), on_delete=models.CASCADE, related_name="vintage_notes"
+    )
+    rating = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(10)],
+    )
+    comment = models.TextField(blank=True)
+    tasting_notes = models.TextField(blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+    modified = models.DateTimeField(auto_now=True)
+
+    FIELDS = ("rating", "comment", "tasting_notes")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["vintage", "user"], name="unique vintage note"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.vintage} by {self.user}"
+
+    @property
+    def is_empty(self):
+        return self.rating is None and not self.comment and not self.tasting_notes
+
+
 class WineImage(models.Model):
-    image = models.ImageField(upload_to=user_directory_path)
-    thumbnail = models.ImageField(upload_to=user_directory_path, blank=True, null=True)
+    image = models.ImageField(upload_to=wine_directory_path)
+    thumbnail = models.ImageField(upload_to=wine_directory_path, blank=True, null=True)
     vintage = models.ForeignKey(Vintage, on_delete=models.CASCADE)
-    user = models.ForeignKey(get_user_model(), on_delete=models.SET_NULL, null=True)
+    created_by = models.ForeignKey(
+        get_user_model(),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
     image_type = models.CharField(
         max_length=3, choices=ImageType, default=ImageType.FRONT
     )

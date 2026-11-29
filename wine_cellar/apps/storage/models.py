@@ -2,7 +2,8 @@ from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
-from wine_cellar.apps.wine.models import UserContentModel, Vintage, Wine
+from wine_cellar.apps.cellar.models import Cellar
+from wine_cellar.apps.wine.models import TimestampedModel, Vintage, Wine
 
 
 class StorageLabelAxis(models.TextChoices):
@@ -10,7 +11,10 @@ class StorageLabelAxis(models.TextChoices):
     COLUMN = "column", _("Column")
 
 
-class Storage(UserContentModel):
+class Storage(TimestampedModel):
+    cellar = models.ForeignKey(
+        Cellar, on_delete=models.CASCADE, related_name="storages"
+    )
     name = models.CharField(max_length=100, verbose_name="Storage Name")
     description = models.TextField(
         verbose_name="Storage Description", null=True, blank=True
@@ -123,7 +127,7 @@ class Storage(UserContentModel):
         return self._labels(StorageLabelAxis.COLUMN)
 
 
-class StorageItem(UserContentModel):
+class StorageItem(TimestampedModel):
     storage = models.ForeignKey(Storage, on_delete=models.CASCADE, related_name="items")
     vintage = models.ForeignKey(Vintage, on_delete=models.CASCADE)
     row = models.PositiveIntegerField(null=True, blank=True)
@@ -158,10 +162,13 @@ class StorageItemEventType(models.TextChoices):
     VINTAGE_REMOVED = "vintage_removed", _("Vintage Removed")
 
 
-class StorageItemEvent(UserContentModel):
+class StorageItemEvent(TimestampedModel):
     """Immutable per-action history row. `wine_name` is snapshotted so the
     trail survives a hard-deleted wine/bottle."""
 
+    cellar = models.ForeignKey(
+        Cellar, on_delete=models.CASCADE, null=True, related_name="events"
+    )
     storage_item = models.ForeignKey(
         StorageItem,
         on_delete=models.SET_NULL,
@@ -212,7 +219,7 @@ class StorageItemEvent(UserContentModel):
         return self.event_type.replace("_", "-")
 
 
-class StorageLabel(UserContentModel):
+class StorageLabel(TimestampedModel):
     storage = models.ForeignKey(
         Storage, on_delete=models.CASCADE, related_name="labels"
     )

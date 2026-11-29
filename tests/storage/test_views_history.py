@@ -149,12 +149,12 @@ def test_history_pagination(
     for _ in range(11):
         storage_item_event_factory(storage_item=item, user=user)
 
-    with django_assert_num_queries(4):
+    with django_assert_num_queries(5):
         r = client.get(reverse("stock-history"))
     assert r.status_code == HTTPStatus.OK
     assert len(r.context["events"]) == 10
 
-    with django_assert_num_queries(4):
+    with django_assert_num_queries(5):
         r = client.get(reverse("stock-history") + "?page=2")
     assert r.status_code == HTTPStatus.OK
     assert len(r.context["events"]) == 1

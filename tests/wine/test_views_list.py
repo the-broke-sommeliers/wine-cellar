@@ -7,6 +7,8 @@ from django.urls import reverse
 from django.utils import timezone
 from pytest_django.asserts import assertRedirects, assertTemplateUsed
 
+from wine_cellar.apps.storage.models import Storage
+
 
 @pytest.mark.django_db
 def test_wine_scanned_existing(
@@ -92,7 +94,7 @@ def test_wine_filter_in_stock(
     vintage_factory,
     storage_item_factory,
 ):
-    storage = user.storage_set.first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine_in_stock = wine_factory(user=user, _create_default_vintage=False)
     vintage_in_stock = vintage_factory(wine=wine_in_stock, year=2020)
     wine_was_in_stock = wine_factory(user=user, _create_default_vintage=False)
@@ -140,7 +142,7 @@ def test_wine_filter_price(
     vintage_factory,
     storage_item_factory,
 ):
-    storage = user.storage_set.first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine_in_stock_cheap = wine_factory(user=user, _create_default_vintage=False)
     vintage_cheap = vintage_factory(wine=wine_in_stock_cheap, year=2020)
     wine_in_stock_expensive = wine_factory(user=user, _create_default_vintage=False)
@@ -151,8 +153,6 @@ def test_wine_filter_price(
     vintage_was_in_stock = vintage_factory(wine=wine_was_in_stock, year=2019)
     wine_no_price = wine_factory(user=user, _create_default_vintage=False)
     vintage_factory(wine=wine_no_price, year=2019)
-    wine_not_in_stock = wine_factory(user=user, _create_default_vintage=False)
-    vintage_factory(wine=wine_not_in_stock, year=2021, price=7.00)
     storage_item_factory(storage=storage, vintage=vintage_cheap, price=5.00)
     storage_item_factory(storage=storage, vintage=vintage_middle, price=15.00)
     storage_item_factory(storage=storage, vintage=vintage_expensive, price=50.00)
@@ -171,7 +171,6 @@ def test_wine_filter_price(
         wine_in_stock_expensive,
         wine_in_stock_middle,
         wine_was_in_stock,
-        wine_not_in_stock,
         wine_in_stock_cheap,
         wine_no_price,
     ]
@@ -181,7 +180,6 @@ def test_wine_filter_price(
     assertTemplateUsed(response=r, template_name="wine_list.html")
     assert list(r.context_data["wines"]) == [
         wine_in_stock_cheap,
-        wine_not_in_stock,
         wine_was_in_stock,
         wine_in_stock_middle,
         wine_in_stock_expensive,
@@ -198,23 +196,20 @@ def test_wine_list_effective_price_not_skewed_by_fan_out(
     storage_item_factory,
     django_assert_num_queries,
 ):
-    """Regression test: `effective_price` falls back to averaging the
-    vintages' own price when no stock item has a price set. Combining that
-    average with the storageitem-count annotation in one annotate() used to
-    fan-out-multiply vintage rows by their (priceless) stock item count
-    before averaging, over-weighting whichever vintage has more bottles."""
-    storage = user.storage_set.first()
+    """Regression test: `effective_price` (average bottle price) must not be
+    skewed by being combined with the stock-count and rating annotations,
+    which join the same multi-valued relations."""
+    storage = Storage.objects.filter(created_by=user).first()
     wine = wine_factory(user=user, _create_default_vintage=False)
-    # 3 (priceless) bottles of the 100-priced vintage, 1 of the 200-priced
-    # one - a naive fan-out would skew the average toward 100.
-    vintage_a = vintage_factory(wine=wine, year=2019, price=Decimal("100.00"))
-    vintage_b = vintage_factory(wine=wine, year=2021, price=Decimal("200.00"))
+    vintage_a = vintage_factory(wine=wine, year=2019)
+    vintage_b = vintage_factory(wine=wine, year=2021)
+    storage_item_factory(storage=storage, vintage=vintage_a, price=Decimal("100"))
+    storage_item_factory(storage=storage, vintage=vintage_a, price=Decimal("100"))
     storage_item_factory(storage=storage, vintage=vintage_a, price=None)
-    storage_item_factory(storage=storage, vintage=vintage_a, price=None)
-    storage_item_factory(storage=storage, vintage=vintage_a, price=None)
-    storage_item_factory(storage=storage, vintage=vintage_b, price=None)
+    storage_item_factory(storage=storage, vintage=vintage_b, price=Decimal("250"))
     client.force_login(user)
-    with django_assert_num_queries(15):
+    # +1 for the viewer's own notes prefetched for the rating badge.
+    with django_assert_num_queries(17):
         r = client.get(reverse("wine-list"))
     assert r.status_code == HTTPStatus.OK
     result = next(w for w in r.context_data["wines"] if w.pk == wine.pk)

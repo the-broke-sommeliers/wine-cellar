@@ -10,9 +10,9 @@ from wine_cellar.apps.storage.models import (
 
 @admin.register(Storage)
 class StorageAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "location", "created")
-    search_fields = ("name", "location")
-    list_filter = ("created",)
+    list_display = ("id", "name", "cellar", "location", "created")
+    search_fields = ("name", "location", "cellar__name")
+    list_filter = ("cellar", "created")
 
 
 @admin.register(StorageItem)
@@ -30,6 +30,8 @@ class StorageItemEventAdmin(admin.ModelAdmin):
         "vintage_year",
         "storage_item",
         "event_type",
+        "cellar",
+        "created_by",
         "created",
     )
     search_fields = ("wine_name", "storage_item__storage__name")

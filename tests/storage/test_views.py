@@ -75,7 +75,7 @@ def test_storage_create_post(client, user):
     assertTemplateUsed(response=r, template_name="storage_list.html")
     assert Storage.objects.count() == 2
     storage = Storage.objects.last()
-    assert storage.user == user
+    assert storage.created_by == user
     assert storage.name == data["name"]
     assert storage.location == data["location"]
     assert storage.rows == data["rows"]
@@ -180,7 +180,7 @@ def test_storage_update_post(client, user):
     assertTemplateUsed(response=r, template_name="base.html")
     assertTemplateUsed(response=r, template_name="storage_detail.html")
     storage.refresh_from_db()
-    assert storage.user == user
+    assert storage.created_by == user
     assert storage.rows == data["rows"]
     assert storage.columns == data["columns"]
 
@@ -310,7 +310,7 @@ def test_storage_can_delete_multiple(client, user, storage_factory):
 @pytest.mark.django_db
 def test_storage_list_view(client, user, django_assert_num_queries):
     client.force_login(user)
-    with django_assert_num_queries(5):
+    with django_assert_num_queries(6):
         r = client.get(reverse("storage-list"))
     assert r.status_code == HTTPStatus.OK
     assertTemplateUsed(response=r, template_name="storage_list.html")
@@ -335,11 +335,11 @@ def test_storage_list_unauthenticated(client, user):
 def test_storage_detail_view(
     client, user, wine_factory, storage_item_factory, django_assert_num_queries
 ):
-    storage = Storage.objects.filter(user=user).first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine = wine_factory(user=user)
     storage_item_factory(storage=storage, vintage=wine.latest_vintage)
     client.force_login(user)
-    with django_assert_num_queries(8):
+    with django_assert_num_queries(9):
         r = client.get(reverse("storage-detail", kwargs={"pk": storage.pk}))
     assert r.status_code == HTTPStatus.OK
     assertTemplateUsed(response=r, template_name="storage_detail.html")
@@ -350,7 +350,7 @@ def test_storage_detail_other_user_returns_404(
     client, user, user_factory, storage_factory
 ):
     other_user = user_factory()
-    other_storage = Storage.objects.filter(user=other_user).first()
+    other_storage = Storage.objects.filter(created_by=other_user).first()
     client.force_login(user)
     r = client.get(reverse("storage-detail", kwargs={"pk": other_storage.pk}))
     assert r.status_code == HTTPStatus.NOT_FOUND

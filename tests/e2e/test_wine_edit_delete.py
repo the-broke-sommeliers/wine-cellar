@@ -20,13 +20,13 @@ def test_edit_wine_persists_changes(
     page.goto(f"{live_server.url}{reverse('wine-edit', kwargs={'pk': wine.pk})}")
 
     page.locator("#id_name").fill("New Name")
-    page.locator("#id_price").fill("19.99")
+    page.locator("#id_abv").fill("13.5")
     page.get_by_role("button", name="Save").click()
 
     page.wait_for_url(f"**{reverse('wine-detail', kwargs={'pk': wine.pk})}")
     detail_text = page.locator("main").inner_text()
     assert "New Name" in detail_text
-    assert "19.99" in detail_text or "19,99" in detail_text
+    assert "13.5%" in detail_text or "13,5%" in detail_text
 
 
 @pytest.mark.django_db

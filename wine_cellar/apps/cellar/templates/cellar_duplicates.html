@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}
+    {{ cellar.name }}
+{% endblock title %}
+{% block header %}
+    <h1 class="header__title">{% blocktranslate with name=cellar.name %}Your wines and {{ name }}{% endblocktranslate %}</h1>
+{% endblock header %}
+{% block content %}
+    <div class="pure-g">
+        <div class="pure-u-1 pure-u-lg-2-3 m-auto">
+            <div class="card">
+                <div class="card__header">
+                    <h3>{% translate "Possible duplicates" %}</h3>
+                </div>
+                {% if pairs %}
+                    <p class="text--gray">
+                        {% translate "These wines from your other cellars look like wines this cellar already lists. Merge them into one record so ratings, vintages and bottles end up together." %}
+                    </p>
+                    <table class="card__table">
+                        <thead>
+                            <tr>
+                                <th>{% translate "Yours" %}</th>
+                                <th>{% blocktranslate with name=cellar.name %}In {{ name }}{% endblocktranslate %}</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        {% for mine, theirs in pairs %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'wine-detail' mine.pk %}">{{ mine.name }}</a>
+                                </td>
+                                <td>
+                                    <a href="{% url 'wine-detail' theirs.pk %}">{{ theirs.name }}</a>
+                                </td>
+                                <td>
+                                    <a href="{% url 'wine-merge' %}?wines={{ theirs.pk }}&wines={{ mine.pk }}"
+                                       class="pure-button button__neutral">{% translate "Merge" %}</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p class="text--gray">{% translate "No duplicates found." %}</p>
+                {% endif %}
+            </div>
+            <div class="card">
+                <div class="card__header">
+                    <h3>{% blocktranslate with name=cellar.name %}Add your wines to {{ name }}{% endblocktranslate %}</h3>
+                </div>
+                {% if unmatched %}
+                    <p class="text--gray">
+                        {% translate "Optional. Selected wines are listed in this cellar too - one shared record, not a copy. Your bottles stay where they are." %}
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <ul class="list--plain">
+                            {% for wine in unmatched %}
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="wines" value="{{ wine.pk }}">
+                                        {{ wine.name }}
+                                        {% if wine.vintage_years_display %}<span class="text--gray">({{ wine.vintage_years_display }})</span>{% endif %}
+                                    </label>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <button type="submit" class="pure-button button__primary">{% translate "Add selected" %}</button>
+                    </form>
+                {% else %}
+                    <p class="text--gray">{% translate "All your wines are already listed here." %}</p>
+                {% endif %}
+            </div>
+            <p>
+                <a href="{% url 'cellar-detail' cellar.pk %}" class="pure-button button__neutral">{% translate "Done" %}</a>
+            </p>
+        </div>
+    </div>
+{% endblock content %}

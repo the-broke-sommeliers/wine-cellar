@@ -47,7 +47,7 @@ def test_full_wizard_create_flow_reaches_wine_list(
     page.get_by_role("button", name="Continue").click()
     page.wait_for_selector("#create__fs_3:not(.hidden)")
 
-    page.locator("#id_price").fill("12.50")
+    page.locator("#id_barcode").fill("4006381333931")
     page.get_by_role("button", name="Continue").click()
     page.wait_for_selector("#create__fs_4:not(.hidden)")
 
@@ -134,7 +134,7 @@ def test_duplicate_wine_error_is_shown_to_the_user(
     page.wait_for_selector(".form-errorlist")
 
     # The duplicate is correctly rejected before ever attempting to save...
-    assert Wine.objects.filter(user=user, name="Twin Wine").count() == 1
+    assert Wine.objects.filter(created_by=user, name="Twin Wine").count() == 1
     # ...the wizard stays on step 0 instead of advancing...
     assert page.locator("#create__fs_0:not(.hidden)").count() == 1
     # ...and the user is told, with a link to the existing wine so they can

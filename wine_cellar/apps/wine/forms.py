@@ -3,14 +3,13 @@ from datetime import datetime
 
 import pycountry
 from django import forms
-from django.conf import settings
 from django.core import validators
 from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db.models import Q, QuerySet
+from django.db.models import QuerySet
 from django.forms import DateField, ImageField
 from django.utils.translation import gettext_lazy as _
 
-from wine_cellar.apps.user.views import get_user_settings
+from wine_cellar.apps.cellar.models import Cellar
 from wine_cellar.apps.wine.fields import OpenMultipleChoiceField
 from wine_cellar.apps.wine.models import (
     Appellation,
@@ -169,18 +168,33 @@ class WineForm(
     TomSelectMixin, WineFormPostCleanMixin, PrefillTokenFormMixin, forms.Form
 ):
 
-    def __init__(self, *args, user=None, **kwargs):
+    def __init__(self, *args, user=None, cellars=None, default_cellar=None, **kwargs):
         super().__init__(*args, **kwargs)
 
         self.initial["form_step"] = 0
         if user:
-            self._limit_user_querysets(user)
-            self._set_currency_help(user)
+            self._init_vocab_querysets(user)
+        self._init_cellar(cellars, default_cellar)
 
         self._init_tomselect()
         self._init_existing_images()
 
-    def _limit_user_querysets(self, user):
+    def _init_cellar(self, cellars, default_cellar):
+        if cellars is None:
+            del self.fields["cellar"]
+            return
+        field = self.fields["cellar"]
+        field.queryset = Cellar.objects.filter(pk__in=[c.pk for c in cellars])
+        self.default_cellar = default_cellar
+        if default_cellar is not None:
+            self.initial.setdefault("cellar", default_cellar.pk)
+        if len(cellars) <= 1:
+            field.widget = forms.HiddenInput()
+
+    def clean_cellar(self):
+        return self.cleaned_data.get("cellar") or self.default_cellar
+
+    def _init_vocab_querysets(self, user):
 
         fields = [
             "vineyard",
@@ -197,17 +211,9 @@ class WineForm(
             field = self.fields[name]
             model = field.queryset.model
 
-            field.queryset = model.objects.filter(Q(user=None) | Q(user=user))
+            field.queryset = model.objects.all()
 
             field.user = user
-
-    def _set_currency_help(self, user):
-
-        settings_obj = get_user_settings(user)
-
-        self.fields["price"].help_text = _(
-            "Enter the price of the bottle in %(currency)s."
-        ) % {"currency": settings.CURRENCY_SYMBOLS[settings_obj.currency]}
 
     def _init_tomselect(self):
         for name, config in TOM_FIELDS.items():
@@ -249,6 +255,13 @@ class WineForm(
                     "data-existing-url"
                 ] = image.thumbnail.url
 
+    cellar = forms.ModelChoiceField(
+        queryset=Cellar.objects.none(),
+        required=False,
+        label=_("Cellar"),
+        empty_label=None,
+        help_text=_("The cellar this wine is added to."),
+    )
     name = forms.CharField(
         max_length=100,
         help_text=_("Enter the name of the wine as indicated on the label."),
@@ -385,20 +398,6 @@ class WineForm(
         field_name="name",
         help_text=_("Where did you get the wine from?"),
     )
-    price = forms.DecimalField(
-        required=False,
-        max_digits=6,
-        decimal_places=2,
-        localize=True,
-        # Force number input on mobile devices
-        widget=forms.NumberInput(
-            attrs={
-                "step": "0.01",
-                "inputmode": "decimal",
-                "pattern": r"\d+(\.\d+)?",
-            }
-        ),
-    )
     barcode = forms.CharField(
         max_length=100,
         required=False,
@@ -422,8 +421,12 @@ class WineForm(
     )
     rating = forms.IntegerField(
         required=False,
+        label=_("My Rating"),
         validators=[MinValueValidator(0), MaxValueValidator(10)],
-        help_text=_("Rate this wine on a scale from 0 to 10."),
+        help_text=_(
+            "Rate this wine on a scale from 0 to 10. Only your own rating -"
+            " other members of a shared cellar rate separately."
+        ),
     )
     image_front = ImageField(
         widget=NoFilenameClearableFileInput(attrs={"accept": "image/*"}),
@@ -463,8 +466,6 @@ class VintageForm(PrefillTokenFormMixin, forms.Form):
         self.user = user
         self.wine = wine
         self.instance = instance
-        if user:
-            self._set_currency_help(user)
         self._init_existing_images()
 
     def clean_year(self):
@@ -474,7 +475,7 @@ class VintageForm(PrefillTokenFormMixin, forms.Form):
         # allowed - nothing to check for those.
         if year is None or self.wine is None:
             return year
-        existing = Vintage.objects.filter(wine=self.wine, year=year, user=self.user)
+        existing = Vintage.objects.filter(wine=self.wine, year=year)
         if self.instance is not None:
             existing = existing.exclude(pk=self.instance.pk)
         if existing.exists():
@@ -482,12 +483,6 @@ class VintageForm(PrefillTokenFormMixin, forms.Form):
                 _("A vintage with this year already exists for this wine.")
             )
         return year
-
-    def _set_currency_help(self, user):
-        settings_obj = get_user_settings(user)
-        self.fields["price"].help_text = _(
-            "Enter the price of the bottle in %(currency)s."
-        ) % {"currency": settings.CURRENCY_SYMBOLS[settings_obj.currency]}
 
     def _init_existing_images(self):
         vintage_id = self.initial.get("vintage_id")
@@ -548,19 +543,6 @@ class VintageForm(PrefillTokenFormMixin, forms.Form):
             " on the label or scan using the button below."
         ),
     )
-    price = forms.DecimalField(
-        required=False,
-        max_digits=6,
-        decimal_places=2,
-        localize=True,
-        widget=forms.NumberInput(
-            attrs={
-                "step": "0.01",
-                "inputmode": "decimal",
-                "pattern": r"\d+(\.\d+)?",
-            }
-        ),
-    )
     drink_by = DateField(
         required=False,
         help_text=_("Select the date this wine should be drunk by."),
@@ -569,8 +551,12 @@ class VintageForm(PrefillTokenFormMixin, forms.Form):
     )
     rating = forms.IntegerField(
         required=False,
+        label=_("My Rating"),
         validators=[MinValueValidator(0), MaxValueValidator(10)],
-        help_text=_("Rate this wine on a scale from 0 to 10."),
+        help_text=_(
+            "Rate this wine on a scale from 0 to 10. Only your own rating -"
+            " other members of a shared cellar rate separately."
+        ),
     )
     tasting_notes = forms.CharField(
         required=False,

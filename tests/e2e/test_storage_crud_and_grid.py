@@ -65,7 +65,7 @@ def test_cannot_delete_the_last_storage(live_server, page, login, user):
     # that's already the user's only storage, no need to create another.
     from wine_cellar.apps.storage.models import Storage
 
-    only = Storage.objects.get(user=user)
+    only = Storage.objects.get(created_by=user)
     login(user)
     page.goto(f"{live_server.url}{reverse('storage-delete', kwargs={'pk': only.pk})}")
 

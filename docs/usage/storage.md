@@ -65,7 +65,7 @@ From a wine's detail page, click **Add to storage** to place a bottle into a sto
 
 - Choose the target storage location
 - For structured (grid) storages, pick a row and column from the available slots
-- Optionally set a **per-bottle purchase price** that overrides the wine's default price for that individual bottle
+- Optionally set a **per-bottle purchase price**, in the currency of the storage's cellar
 
 ### Bottle States
 

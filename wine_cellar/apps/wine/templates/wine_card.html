@@ -32,10 +32,10 @@
                     {% endif %}
                 </p>
             {% endif %}
-            {% if resolved_vintage.rating %}
-                <p class="wine-card__rating" aria-label="{% blocktranslate with rating=resolved_vintage.rating %}Rating: {{ rating }} out of 10{% endblocktranslate %}">
+            {% if resolved_vintage.my_rating is not None %}
+                <p class="wine-card__rating" aria-label="{% blocktranslate with rating=resolved_vintage.my_rating %}My rating: {{ rating }} out of 10{% endblocktranslate %}">
                     <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    <span>{{ resolved_vintage.rating }}/10</span>
+                    <span>{{ resolved_vintage.my_rating }}/10</span>
                 </p>
             {% endif %}
         </div>

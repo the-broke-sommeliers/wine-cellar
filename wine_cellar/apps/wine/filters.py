@@ -1,9 +1,10 @@
 import django_filters
-from django.db.models import Exists, F, OuterRef, Q
+from django.db.models import Exists, F, OuterRef
 from django.db.models.expressions import OrderBy
 from django.utils.translation import gettext_lazy as _
 from django_filters import ChoiceFilter, OrderingFilter
 
+from wine_cellar.apps.cellar.scoping import cellar_ids, visible_storages
 from wine_cellar.apps.storage.models import Storage, StorageItem
 from wine_cellar.apps.wine.forms import WineFilterForm
 from wine_cellar.apps.wine.models import Vintage, Wine
@@ -58,6 +59,8 @@ class WineFilter(django_filters.FilterSet):
             ("next_drink_by", _("Drink By")),
             ("-effective_price", _("Highest Price (Avg)")),
             ("effective_price", _("Lowest Price (Avg)")),
+            ("-my_rating", _("My Rating")),
+            ("-avg_rating", _("Average Rating")),
         ),
         label=_("Sorting"),
         empty_label=None,
@@ -74,7 +77,9 @@ class WineFilter(django_filters.FilterSet):
             return queryset.filter(
                 Exists(
                     StorageItem.objects.filter(
-                        vintage__wine=OuterRef("pk"), deleted=False
+                        vintage__wine=OuterRef("pk"),
+                        deleted=False,
+                        storage__cellar_id__in=self._scope_ids(),
                     )
                 )
             )
@@ -122,22 +127,14 @@ class WineFilter(django_filters.FilterSet):
             "storage": _("Storage"),
         }
 
+    def _scope_ids(self):
+        cellar = getattr(self.request, "cellar", None)
+        return [cellar.pk] if cellar else cellar_ids(self.request.user)
+
     def __init__(self, data=None, queryset=None, *, request=None, prefix=None):
         super().__init__(data, queryset, request=request, prefix=prefix)
-        user_filters = [
-            "vineyard",
-            "grapes",
-            "food_pairings",
-            "source",
-            "attributes",
-        ]
-        for user_filter in user_filters:
-            self.filters[user_filter].queryset = self.filters[
-                user_filter
-            ].queryset.filter(Q(user=None) | Q(user=request.user))
-
-        self.filters["storage"].queryset = Storage.objects.filter(
-            user=request.user
+        self.filters["storage"].queryset = visible_storages(
+            request.user, getattr(request, "cellar", None)
         ).order_by("name")
 
         for key, fil in self.filters.items():

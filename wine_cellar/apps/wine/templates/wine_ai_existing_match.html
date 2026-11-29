@@ -20,6 +20,15 @@
                 <ul class="wine-card__list">
                     {% include 'wine_card.html' with wine=wine %}
                 </ul>
+                {% if user_cellars|length > 1 %}
+                    <p class="text--gray">
+                        {% translate "Listed in:" %}
+                        {% for cellar in listed_in %}{{ cellar.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        {% if active_cellar and active_cellar not in listed_in %}
+                            – <a href="{% url 'wine-link' wine.pk %}?cellar={{ active_cellar.pk }}">{% blocktranslate with name=active_cellar.name %}Add it to {{ name }}{% endblocktranslate %}</a>
+                        {% endif %}
+                    </p>
+                {% endif %}
                 <p class="text--gray">{% translate "Is this the same wine?" %}</p>
                 {% if existing_vintage_year %}
                     <p class="form-warning">

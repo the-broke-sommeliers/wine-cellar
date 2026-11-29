@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}
+    {% translate "Merge Wines" %}
+{% endblock title %}
+{% block header %}
+    <h1 class="header__title">{% translate "Merge Wines" %}</h1>
+{% endblock header %}
+{% block content %}
+    <div class="pure-g">
+        <div class="pure-u-1 pure-u-lg-1-3 m-auto">
+            <form method="get" action="{% url 'wine-merge' %}" class="form">
+                <input type="hidden" name="wines" value="{{ wine.pk }}">
+                <p>
+                    {% blocktranslate with name=wine.name %}Which wine is a duplicate of "{{ name }}"? You can review the details before anything is merged.{% endblocktranslate %}
+                </p>
+                <div class="form-container">
+                    <label for="id_wines">{% translate "Duplicate" %}</label>
+                    <select name="wines" id="id_wines">
+                        {% if suggestions %}
+                            <optgroup label="{% translate 'Likely duplicates' %}">
+                                {% for other in suggestions %}<option value="{{ other.pk }}">{{ other.name }}</option>{% endfor %}
+                            </optgroup>
+                        {% endif %}
+                        <optgroup label="{% translate 'All wines' %}">
+                            {% for other in others %}<option value="{{ other.pk }}">{{ other.name }}</option>{% endfor %}
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="pure-controls">
+                    <div class="pure-g">
+                        <div class="pure-u-1 pure-u-sm-1-2">
+                            <a href="{% url 'wine-detail' wine.pk %}"
+                               class="pure-button button__neutral">{% translate "Cancel" %}</a>
+                        </div>
+                        <div class="pure-u-1 pure-u-sm-1-2">
+                            <button type="submit" class="pure-button button__primary">{% translate "Compare" %}</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock content %}

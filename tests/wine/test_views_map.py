@@ -5,6 +5,7 @@ import pytest
 from django.urls import reverse
 from pytest_django.asserts import assertTemplateUsed
 
+from wine_cellar.apps.storage.models import Storage
 from wine_cellar.apps.wine.filters import WineMapFilter
 
 
@@ -47,14 +48,14 @@ def test_wine_map_data_view_query_count_does_not_scale_with_wine_count(
 ):
     wine_factory(user=user)
     client.force_login(user)
-    with django_assert_num_queries(5):
+    with django_assert_num_queries(6):
         r = client.get(reverse("wine-map-data"))
     assert r.status_code == HTTPStatus.OK
     assert len(json.loads(r.content)["wines"]) == 1
 
     wine_factory(user=user)
     wine_factory(user=user)
-    with django_assert_num_queries(5):
+    with django_assert_num_queries(6):
         r = client.get(reverse("wine-map-data"))
     assert r.status_code == HTTPStatus.OK
     assert len(json.loads(r.content)["wines"]) == 3
@@ -64,7 +65,7 @@ def test_wine_map_data_view_query_count_does_not_scale_with_wine_count(
 def test_wine_map_data_view_includes_total_stock(
     client, user, wine_factory, vintage_factory, storage_item_factory
 ):
-    storage = user.storage_set.first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine = wine_factory(user=user, name="Stocked Wine", _create_default_vintage=False)
     vintage = vintage_factory(wine=wine, year=2020)
     storage_item_factory(storage=storage, vintage=vintage)
@@ -83,7 +84,7 @@ def test_wine_map_data_view_includes_total_stock(
 def test_wine_map_data_view_filter_in_stock(
     client, user, wine_factory, vintage_factory, storage_item_factory
 ):
-    storage = user.storage_set.first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine_in_stock = wine_factory(
         user=user, name="In Stock", _create_default_vintage=False
     )

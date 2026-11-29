@@ -7,10 +7,12 @@ from celery import shared_task
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
-from django.db.models import FETCH_RAISE, Q
+from django.db.models import FETCH_RAISE
 from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
 
+from wine_cellar.apps.cellar.models import CellarMembership
+from wine_cellar.apps.cellar.scoping import visible_vintages, visible_wines
 from wine_cellar.apps.user.views import get_user_settings
 from wine_cellar.apps.wine.emails import (
     send_drink_by_reminder,
@@ -20,7 +22,6 @@ from wine_cellar.apps.wine.models import (
     Category,
     FoodPairing,
     Vintage,
-    Wine,
     WineType,
 )
 from wine_cellar.apps.wine.serializers import WineAiSerializer
@@ -114,20 +115,37 @@ def build_model_instructions(source="bottle", hint=None):
     return intro + spec
 
 
+def _reminder_recipients():
+    """Memberships whose user wants reminders for that cellar."""
+    return (
+        CellarMembership.objects.filter(notifications=True)
+        .exclude(user__email__isnull=True)
+        .exclude(user__email__exact="")
+        .exclude(user__user_settings__notifications=False)
+        .select_related("user")
+    )
+
+
+def _cellars_by_user():
+    by_user = {}
+    for membership in _reminder_recipients():
+        by_user.setdefault(membership.user, []).append(membership.cellar_id)
+    return by_user
+
+
 @shared_task(name="drink_by_reminder")
 def drink_by_reminder():
-    User = get_user_model()
-    users = (
-        User.objects.exclude(email__isnull=True)
-        .exclude(email__exact="")
-        .exclude(user_settings__notifications=False)
-    )
+    from wine_cellar.apps.storage.models import StorageItem
+
     date = timezone.localdate() + timedelta(days=14)
-    for user in users:
+    for user, cellar_ids in _cellars_by_user().items():
         vintages = Vintage.objects.filter(
-            wine__user=user, drink_by=date, storageitem__isnull=False
-        ).distinct()
-        if vintages.count() > 0:
+            drink_by=date,
+            pk__in=StorageItem.objects.filter(storage__cellar_id__in=cellar_ids).values(
+                "vintage"
+            ),
+        )
+        if vintages.exists():
             send_drink_by_reminder(user, vintages)
 
 
@@ -135,17 +153,14 @@ def drink_by_reminder():
 def opened_bottle_reminder():
     from wine_cellar.apps.storage.models import StorageItem
 
-    User = get_user_model()
-    users = (
-        User.objects.exclude(email__isnull=True)
-        .exclude(email__exact="")
-        .exclude(user_settings__notifications=False)
-    )
     today = timezone.localdate()
-    for user in users:
+    for user, cellar_ids in _cellars_by_user().items():
         items = (
             StorageItem.objects.filter(
-                user=user, opened=True, deleted=False, drink_by=today
+                storage__cellar_id__in=cellar_ids,
+                opened=True,
+                deleted=False,
+                drink_by=today,
             )
             .select_related("vintage__wine")
             .fetch_mode(FETCH_RAISE)
@@ -494,14 +509,14 @@ def _wine_details(wine, vintage=None):
         return "\n".join(f"- {key}: {value}" for key, value in details.items() if value)
 
 
-def build_tasting_notes_prompt(vintage):
+def build_tasting_notes_prompt(vintage, user):
     return TASTING_NOTES_PROMPT.format(
-        language=_language_name(vintage.wine.user),
+        language=_language_name(user),
         details=_wine_details(vintage.wine, vintage),
     )
 
 
-def build_food_pairings_prompt(wine, existing_names):
+def build_food_pairings_prompt(wine, existing_names, user):
     existing = ""
     if existing_names:
         existing = FOOD_PAIRINGS_EXISTING.format(
@@ -509,7 +524,7 @@ def build_food_pairings_prompt(wine, existing_names):
         )
     return FOOD_PAIRINGS_PROMPT.format(
         existing=existing,
-        language=_language_name(wine.user),
+        language=_language_name(user),
         details=_wine_details(wine, wine.latest_vintage),
     )
 
@@ -569,10 +584,14 @@ def generate_ai_tasting_notes(vintage_id, user_id, job_id):
 
 
 def _generate_ai_tasting_notes(cache_key, user_id, job_id, vintage_id):
+    user = get_user_model().objects.filter(pk=user_id).first()
     vintage = (
-        Vintage.objects.filter(pk=vintage_id, wine__user_id=user_id)
-        .select_related("wine__region", "wine__appellation", "wine__user")
+        visible_vintages(user)
+        .filter(pk=vintage_id)
+        .select_related("wine__region", "wine__appellation")
         .first()
+        if user
+        else None
     )
     if not vintage:
         _set_ai_job_status(
@@ -580,7 +599,7 @@ def _generate_ai_tasting_notes(cache_key, user_id, job_id, vintage_id):
         )
         return
 
-    text, error = _ai_complete(build_tasting_notes_prompt(vintage))
+    text, error = _ai_complete(build_tasting_notes_prompt(vintage, user))
     if error:
         _set_ai_job_status(cache_key, user_id, job_id, "error", error)
         return
@@ -611,14 +630,14 @@ def _clean_food_pairing_names(value):
 
 
 def _get_or_create_food_pairing(available, name, user_id):
-    pairing = available.filter(name__iexact=name).order_by("user_id").first()
+    pairing = available.filter(name__iexact=name).order_by("pk").first()
     if pairing:
         return pairing
     try:
         with transaction.atomic():
-            return FoodPairing.objects.create(name=name, user_id=user_id)
+            return FoodPairing.objects.create(name=name, created_by_id=user_id)
     except IntegrityError:
-        return FoodPairing.objects.get(name=name, user_id=user_id)
+        return FoodPairing.objects.get(name__iexact=name)
 
 
 @shared_task(name="generate_ai_food_pairings")
@@ -633,10 +652,14 @@ def generate_ai_food_pairings(wine_id, user_id, job_id):
 
 
 def _generate_ai_food_pairings(cache_key, user_id, job_id, wine_id):
+    user = get_user_model().objects.filter(pk=user_id).first()
     wine = (
-        Wine.objects.filter(pk=wine_id, user_id=user_id)
-        .select_related("region", "appellation", "user")
+        visible_wines(user)
+        .filter(pk=wine_id)
+        .select_related("region", "appellation")
         .first()
+        if user
+        else None
     )
     if not wine:
         _set_ai_job_status(
@@ -644,11 +667,11 @@ def _generate_ai_food_pairings(cache_key, user_id, job_id, wine_id):
         )
         return
 
-    available = FoodPairing.objects.filter(Q(user=None) | Q(user_id=user_id))
+    available = FoodPairing.objects.all()
     existing_names = sorted(set(available.values_list("name", flat=True)))[
         :MAX_EXISTING_FOOD_PAIRINGS
     ]
-    text, error = _ai_complete(build_food_pairings_prompt(wine, existing_names))
+    text, error = _ai_complete(build_food_pairings_prompt(wine, existing_names, user))
     if error:
         _set_ai_job_status(cache_key, user_id, job_id, "error", error)
         return

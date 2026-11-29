@@ -147,7 +147,9 @@ def test_choosing_add_as_new_wine_prefills_and_can_save_after_changing_a_field(
     page.get_by_role("button", name="Save and Finish").click()
     page.wait_for_url(f"**{reverse('wine-list')}")
 
-    assert Wine.objects.filter(user=user, name="Chateau Test - Second Bottle").exists()
+    assert Wine.objects.filter(
+        created_by=user, name="Chateau Test - Second Bottle"
+    ).exists()
 
 
 @pytest.mark.django_db

@@ -173,6 +173,7 @@ urlpatterns = [
     path("wines/map/data", WineMapDataView.as_view(), name="wine-map-data"),
     path("storage/history", StorageItemHistoryView.as_view(), name="stock-history"),
     path("health/", health_check, name="health_check"),
+    path("", include("wine_cellar.apps.cellar.urls")),
     path("", HomePageView.as_view(), name="homepage"),
     path("jsi18n/", JavaScriptCatalog.as_view(), name="javascript-catalog"),
 ]

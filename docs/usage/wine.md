@@ -39,7 +39,7 @@ Wines can be added in two ways from the **Add Wine** page:
 
 ## Browsing and Filtering
 
-The wine list supports filtering by type, country, vintage range, rating, and more. Results can be sorted by name, vintage, drink-by date, or price.
+The wine list supports filtering by type, country, vintage range, rating, and more. Results can be sorted by name, vintage, drink-by date, price, your own rating or the average rating.
 
 On wide screens the list fits as many wines next to each other as there is room for. To cap that, set **Wines per Row** under **Settings** (1–5, or Automatic). Enable **Compact Wine List** to keep the cards at a compact size and center the list instead of using the full width.
 
@@ -47,11 +47,13 @@ Wines with a geographic location set can also be viewed on an interactive **map*
 
 ## Ratings and Tasting Notes
 
-Each vintage can store:
+For each vintage you can store:
 
 - A numeric **rating** from 0 to 10
 - Your own **tasting notes**: how the wine looks, smells and tastes
 - A free-text **comment** for any other remarks
+
+These are personal: in a shared cellar every member keeps their own rating and notes, and sees the others' next to theirs (see [Cellars and Sharing](cellars.md#what-others-can-see)). Purchase prices are entered per bottle when adding it to a storage.
 
 The vintage section on the wine's detail page also has an **AI Tasting Notes** box, kept separate from your own notes. Use **Edit** to write or paste notes from an AI tool of your choice. If AI is configured (see [Deployment](../setup/deployment.md#ai-setup)), **Generate** lets the AI describe how the wine probably tastes, based on its details (grapes, region, vintage and so on); without AI configuration the button is disabled. Once notes exist, **Remove** deletes them so you can generate new ones.
 

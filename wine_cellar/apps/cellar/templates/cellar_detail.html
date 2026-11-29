@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}
+    {{ cellar.name }}
+{% endblock title %}
+{% block header %}
+    <h1 class="header__title">{{ cellar.name }}</h1>
+{% endblock header %}
+{% block content %}
+    <div class="pure-g">
+        <div class="pure-u-1 pure-u-lg-2-3 m-auto">
+            <div class="card">
+                <div class="card__header">
+                    <h3>{% translate "Details" %}</h3>
+                    {% if is_owner %}
+                        {% url 'cellar-edit' cellar.pk as edit_url %}
+                        {% url 'cellar-delete' cellar.pk as delete_url %}
+                        {% include "includes/edit_delete_buttons.html" with edit_url=edit_url delete_url=delete_url %}
+                    {% endif %}
+                </div>
+                <div class="card__fields">
+                    <div class="card__field">
+                        <span class="card__field-label">{% translate "Wines" %}</span>
+                        <span class="card__field-value">{{ wine_count }}</span>
+                    </div>
+                    <div class="card__field">
+                        <span class="card__field-label">{% translate "Currency" %}</span>
+                        <span class="card__field-value">{{ cellar.get_currency_display }}</span>
+                    </div>
+                    <div class="card__field">
+                        <span class="card__field-label">{% translate "Storages" %}</span>
+                        <span class="card__field-value">
+                            {% for storage in storages %}
+                                <a href="{% url 'storage-detail' storage.pk %}">{{ storage.name }}</a>
+                                {% if not forloop.last %},{% endif %}
+                            {% empty %}
+                                {% translate "None – members keep their bottles in their own cellars." %}
+                            {% endfor %}
+                        </span>
+                    </div>
+                </div>
+                <form method="post"
+                      action="{% url 'cellar-membership-settings' cellar.pk %}"
+                      class="form">
+                    {% csrf_token %}
+                    {% include 'forms/form_field.html' with field=settings_form.notifications %}
+                    <button type="submit" class="pure-button button__neutral">{% translate "Save" %}</button>
+                </form>
+                <p>
+                    <a href="{% url 'cellar-duplicates' cellar.pk %}">{% translate "Find duplicates and add your wines to this cellar" %}</a>
+                </p>
+                {% if can_leave %}
+                    <p>
+                        <a href="{% url 'cellar-leave' cellar.pk %}" class="text--gray">{% translate "Leave this cellar" %}</a>
+                    </p>
+                {% endif %}
+            </div>
+            <div class="card">
+                <div class="card__header">
+                    <h3>{% translate "Members" %}</h3>
+                </div>
+                <table class="card__table">
+                    <thead>
+                        <tr>
+                            <th>{% translate "Name" %}</th>
+                            <th>{% translate "Role" %}</th>
+                            <th>{% translate "Joined" %}</th>
+                            {% if is_owner %}<th></th>{% endif %}
+                        </tr>
+                    </thead>
+                    {% for member in members %}
+                        <tr>
+                            <td>{{ member.user.get_username }}</td>
+                            <td>{{ member.get_role_display }}</td>
+                            <td>{{ member.joined|date }}</td>
+                            {% if is_owner %}
+                                <td class="card__table-actions">
+                                    <form method="post" action="{% url 'cellar-member' cellar.pk member.pk %}">
+                                        {% csrf_token %}
+                                        {% if member.role == "member" %}
+                                            <button type="submit"
+                                                    name="action"
+                                                    value="make_owner"
+                                                    class="pure-button button__neutral">{% translate "Make owner" %}</button>
+                                        {% elif owner_count > 1 %}
+                                            <button type="submit"
+                                                    name="action"
+                                                    value="make_member"
+                                                    class="pure-button button__neutral">{% translate "Make member" %}</button>
+                                        {% endif %}
+                                        {% if member.user != request.user %}
+                                            <button type="submit"
+                                                    name="action"
+                                                    value="remove"
+                                                    class="pure-button button__secondary">{% translate "Remove" %}</button>
+                                        {% endif %}
+                                    </form>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% if is_owner %}
+                <div class="card">
+                    <div class="card__header">
+                        <h3>{% translate "Invitations" %}</h3>
+                    </div>
+                    <p class="text--gray">
+                        {% translate "Create an invitation and share its link. Anyone with the link can join until it expires or is used, unless you restrict it to an email address." %}
+                    </p>
+                    <form method="post" action="{% url 'cellar-invite' cellar.pk %}" class="form">
+                        {% csrf_token %}
+                        {% include 'forms/form_field.html' with field=invitation_form.email %}
+                        <button type="submit" class="pure-button button__primary">{% translate "Create Invitation" %}</button>
+                    </form>
+                    {% if invitations %}
+                        <table class="card__table">
+                            <thead>
+                                <tr>
+                                    <th>{% translate "Link" %}</th>
+                                    <th>{% translate "Email" %}</th>
+                                    <th>{% translate "Expires" %}</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            {% for invitation in invitations %}
+                                <tr>
+                                    <td class="invite-link">
+                                        {{ request.scheme }}://{{ request.get_host }}{% url 'cellar-invitation' invitation.token %}
+                                    </td>
+                                    <td>{{ invitation.email|default:"—" }}</td>
+                                    <td>{{ invitation.expires_at|date }}</td>
+                                    <td>
+                                        <form method="post" action="{% url 'cellar-invitation-revoke' invitation.pk %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="pure-button button__secondary">{% translate "Revoke" %}</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </table>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock content %}

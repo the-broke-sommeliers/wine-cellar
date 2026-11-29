@@ -91,9 +91,9 @@ def test_user_can_add_multiple_bottles_to_unlimited_shelf(client, user, wine_fac
 def test_user_cant_add_stock_to_other_users_storage(
     client, user, user_factory, wine_factory
 ):
-    storage = Storage.objects.filter(user=user).first()
+    storage = Storage.objects.filter(created_by=user).first()
     other_user = user_factory()
-    other_storage = Storage.objects.filter(user=other_user).first()
+    other_storage = Storage.objects.filter(created_by=other_user).first()
     client.force_login(user)
     wine = wine_factory(user=user)
     vintage = wine.latest_vintage
@@ -113,8 +113,7 @@ def test_user_cant_add_stock_to_other_users_storage(
         data=data,
         follow=True,
     )
-    assert r.status_code == HTTPStatus.OK
-    assert r.context["form"].errors
+    assert r.status_code == HTTPStatus.NOT_FOUND
     assert other_storage.used_slots == 0
     assert StorageItem.objects.count() == 0
     data = {
@@ -160,7 +159,7 @@ def test_user_cant_delete_other_users_stock(
 ):
     client.force_login(user)
     user2 = user_factory()
-    storage = Storage.objects.filter(user=user2).first()
+    storage = Storage.objects.filter(created_by=user2).first()
     wine = wine_factory(user=user2)
     item = storage_item_factory(
         storage=storage, vintage=wine.latest_vintage, user=user2
@@ -418,7 +417,7 @@ def test_form_context_has_grid_cells(
     client.force_login(user)
     wine = wine_factory(user=user)
     vintage = wine.latest_vintage
-    with django_assert_num_queries(8):
+    with django_assert_num_queries(9):
         r = client.get(reverse("stock-add", kwargs={"pk": vintage.pk}))
     assert r.status_code == HTTPStatus.OK
     payload = r.context["storage_cells_data"][storage.pk]
@@ -431,7 +430,7 @@ def test_form_context_has_grid_cells(
     }
     storage_item_factory(storage=storage, vintage=vintage, row=1, column=1, user=user)
     storage_item_factory(storage=storage, vintage=vintage, row=2, column=2, user=user)
-    with django_assert_num_queries(8):
+    with django_assert_num_queries(9):
         r = client.get(reverse("stock-add", kwargs={"pk": vintage.pk}))
     assert r.status_code == HTTPStatus.OK
     payload = r.context["storage_cells_data"][storage.pk]
@@ -446,7 +445,7 @@ def test_form_context_has_grid_cells(
 @pytest.mark.django_db
 def test_form_context_marks_unlimited_shelf(client, user, wine_factory):
     client.force_login(user)
-    storage = Storage.objects.filter(user=user).first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine = wine_factory(user=user)
     vintage = wine.latest_vintage
     r = client.get(reverse("stock-add", kwargs={"pk": vintage.pk}))
@@ -779,7 +778,7 @@ def test_user_can_edit_item_to_unlimited_shelf(
     storage_item_factory,
 ):
     storage = storage_factory(user=user, rows=2, columns=2)
-    unlimited_storage = Storage.objects.filter(user=user).first()
+    unlimited_storage = Storage.objects.filter(created_by=user).first()
     client.force_login(user)
     wine = wine_factory(user=user)
     item = storage_item_factory(
@@ -811,7 +810,7 @@ def test_user_cant_edit_item_to_unlimited_shelf_with_stale_slot(
     storage_item_factory,
 ):
     storage = storage_factory(user=user, rows=2, columns=2)
-    unlimited_storage = Storage.objects.filter(user=user).first()
+    unlimited_storage = Storage.objects.filter(created_by=user).first()
     client.force_login(user)
     wine = wine_factory(user=user)
     item = storage_item_factory(
@@ -840,7 +839,7 @@ def test_user_cant_edit_to_other_users_storage(
     storage_item_factory,
 ):
     other_user = user_factory()
-    other_storage = Storage.objects.filter(user=other_user).first()
+    other_storage = Storage.objects.filter(created_by=other_user).first()
     storage = storage_factory(user=user, rows=2, columns=2)
     client.force_login(user)
     wine = wine_factory(user=user)
@@ -860,7 +859,7 @@ def test_user_cant_edit_to_other_users_storage(
 @pytest.mark.django_db
 def test_user_can_add_stock_with_price(client, user, wine_factory):
     client.force_login(user)
-    storage = Storage.objects.filter(user=user).first()
+    storage = Storage.objects.filter(created_by=user).first()
     wine = wine_factory(user=user)
     vintage = wine.latest_vintage
     data = {

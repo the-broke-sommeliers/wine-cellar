@@ -20,6 +20,7 @@
                            class="pure-button button__neutral">
                             {{ vintage.wine.name }}
                             {% if vintage.year %}({{ vintage.year }}){% endif %}
+                            {% if vintage.cellar_names %}<span class="text--gray">– {{ vintage.cellar_names }}</span>{% endif %}
                         </a>
                     {% endfor %}
                 </div>

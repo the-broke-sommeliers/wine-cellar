@@ -7,7 +7,7 @@ import pytest
 from django.test import override_settings
 from django.urls import reverse
 
-from wine_cellar.apps.wine.models import Category
+from wine_cellar.apps.wine.models import Category, VintageNote
 from wine_cellar.apps.wine.tasks import generate_ai_tasting_notes
 from wine_cellar.apps.wine.utils import ai_tasting_notes_cache_key, wine_prefill_cache
 
@@ -206,8 +206,10 @@ def test_detail_page_ai_box_buttons(client, user, vintage, food_pairing_factory)
 
     # Notes exist: no Generate, Edit and Remove shown.
     vintage.ai_tasting_notes = "Saved AI text"
-    vintage.tasting_notes = "My own notes"
     vintage.save()
+    VintageNote.objects.create(
+        vintage=vintage, user=vintage.wine.created_by, tasting_notes="My own notes"
+    )
     for enabled in (False, True):
         with override_settings(AI_MODEL="m" if enabled else None, AI_API_KEY="k"):
             content = client.get(url).content.decode()

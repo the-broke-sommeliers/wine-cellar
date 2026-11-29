@@ -5,7 +5,6 @@
     "fields": {
       "created": "2025-10-11T14:42:05.922Z",
       "modified": "2025-10-11T14:42:05.922Z",
-      "user": 1,
       "name": "Loire Valley Sauvignon Blanc",
       "wine_type": "WH",
       "category": "DR",
@@ -19,7 +18,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -28,7 +28,6 @@
     "fields": {
       "created": "2025-10-10T10:00:00.000Z",
       "modified": "2025-10-10T10:00:00.000Z",
-      "user": 1,
       "name": "Napa Valley Cabernet Sauvignon",
       "wine_type": "RE",
       "category": "DR",
@@ -45,7 +44,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -54,7 +54,6 @@
     "fields": {
       "created": "2025-10-09T09:30:00.000Z",
       "modified": "2025-10-09T09:30:00.000Z",
-      "user": 1,
       "name": "Burgundy Pinot Noir",
       "wine_type": "RE",
       "category": "DR",
@@ -68,7 +67,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -77,7 +77,6 @@
     "fields": {
       "created": "2025-10-08T08:45:00.000Z",
       "modified": "2025-10-08T08:45:00.000Z",
-      "user": 1,
       "name": "Alsace Riesling Feinherb",
       "wine_type": "WH",
       "category": "FH",
@@ -91,7 +90,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -100,7 +100,6 @@
     "fields": {
       "created": "2025-10-07T07:00:00.000Z",
       "modified": "2025-10-07T07:00:00.000Z",
-      "user": 1,
       "name": "Barossa Valley Shiraz",
       "wine_type": "RE",
       "category": "DR",
@@ -114,7 +113,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -123,7 +123,6 @@
     "fields": {
       "created": "2025-10-06T06:30:00.000Z",
       "modified": "2025-10-06T06:30:00.000Z",
-      "user": 1,
       "name": "Bordeaux Merlot",
       "wine_type": "RE",
       "category": "DR",
@@ -139,7 +138,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -148,7 +148,6 @@
     "fields": {
       "created": "2025-10-06T06:31:00.000Z",
       "modified": "2025-10-06T06:31:00.000Z",
-      "user": 1,
       "name": "Sonoma Chardonnay",
       "wine_type": "WH",
       "category": "DR",
@@ -161,7 +160,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -170,7 +170,6 @@
     "fields": {
       "created": "2025-10-05T06:32:00.000Z",
       "modified": "2025-10-05T06:32:00.000Z",
-      "user": 1,
       "name": "Mendoza Malbec",
       "wine_type": "RE",
       "category": "DR",
@@ -182,7 +181,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -191,7 +191,6 @@
     "fields": {
       "created": "2025-10-04T06:33:00.000Z",
       "modified": "2025-10-04T06:33:00.000Z",
-      "user": 1,
       "name": "Rioja Tempranillo Crianza",
       "wine_type": "RE",
       "category": "DR",
@@ -206,7 +205,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -215,7 +215,6 @@
     "fields": {
       "created": "2025-10-03T06:34:00.000Z",
       "modified": "2025-10-03T06:34:00.000Z",
-      "user": 1,
       "name": "Piedmont Moscato d’Asti",
       "wine_type": "DE",
       "category": "MS",
@@ -229,7 +228,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -238,7 +238,6 @@
     "fields": {
       "created": "2025-10-03T08:00:00.000Z",
       "modified": "2025-10-03T08:00:00.000Z",
-      "user": 1,
       "name": "Champagne Brut",
       "wine_type": "SP",
       "category": "DR",
@@ -254,7 +253,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -263,7 +263,6 @@
     "fields": {
       "created": "2025-10-02T08:00:00.000Z",
       "modified": "2025-10-02T08:00:00.000Z",
-      "user": 1,
       "name": "Douro Vintage Port",
       "wine_type": "FO",
       "category": "SW",
@@ -279,7 +278,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -288,7 +288,6 @@
     "fields": {
       "created": "2025-09-30T08:00:00.000Z",
       "modified": "2025-09-30T08:00:00.000Z",
-      "user": 1,
       "name": "Tokaji Aszú 5 Puttonyos",
       "wine_type": "DE",
       "category": "SW",
@@ -303,7 +302,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -312,7 +312,6 @@
     "fields": {
       "created": "2025-09-28T08:00:00.000Z",
       "modified": "2025-09-28T08:00:00.000Z",
-      "user": 1,
       "name": "Rosé d’Anjou",
       "wine_type": "RO",
       "category": "MS",
@@ -326,7 +325,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -335,7 +335,6 @@
     "fields": {
       "created": "2025-09-25T08:00:00.000Z",
       "modified": "2025-09-25T08:00:00.000Z",
-      "user": 1,
       "name": "Chianti Classico",
       "wine_type": "RE",
       "category": "DR",
@@ -350,7 +349,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -359,7 +359,6 @@
     "fields": {
       "created": "2025-09-20T08:00:00.000Z",
       "modified": "2025-09-20T08:00:00.000Z",
-      "user": 1,
       "name": "Sauternes Château Suduiraut",
       "wine_type": "DE",
       "category": "SW",
@@ -374,7 +373,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -383,7 +383,6 @@
     "fields": {
       "created": "2025-09-15T08:00:00.000Z",
       "modified": "2025-09-15T08:00:00.000Z",
-      "user": 1,
       "name": "Cava Brut Nature",
       "wine_type": "SP",
       "category": "DR",
@@ -399,7 +398,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -408,7 +408,6 @@
     "fields": {
       "created": "2025-09-12T08:00:00.000Z",
       "modified": "2025-09-12T08:00:00.000Z",
-      "user": 1,
       "name": "Provence Rosé",
       "wine_type": "RO",
       "category": "SD",
@@ -425,7 +424,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -434,7 +434,6 @@
     "fields": {
       "created": "2025-09-10T08:00:00.000Z",
       "modified": "2025-09-10T08:00:00.000Z",
-      "user": 1,
       "name": "Madeira Bual 10 Years",
       "wine_type": "FO",
       "category": "SW",
@@ -448,7 +447,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -457,7 +457,6 @@
     "fields": {
       "created": "2025-09-08T08:00:00.000Z",
       "modified": "2025-09-08T08:00:00.000Z",
-      "user": 1,
       "name": "New Zealand Sauvignon Blanc",
       "wine_type": "WH",
       "category": "DR",
@@ -469,7 +468,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -478,7 +478,6 @@
     "fields": {
       "created": "2025-09-06T08:00:00.000Z",
       "modified": "2025-09-06T08:00:00.000Z",
-      "user": 1,
       "name": "Barolo",
       "wine_type": "RE",
       "category": "DR",
@@ -492,7 +491,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -501,7 +501,6 @@
     "fields": {
       "created": "2025-09-04T08:00:00.000Z",
       "modified": "2025-09-04T08:00:00.000Z",
-      "user": 1,
       "name": "Châteauneuf-du-Pape Magnum",
       "wine_type": "RE",
       "category": "DR",
@@ -518,7 +517,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -527,7 +527,6 @@
     "fields": {
       "created": "2025-09-02T08:00:00.000Z",
       "modified": "2025-09-02T08:00:00.000Z",
-      "user": 1,
       "name": "Condrieu Viognier",
       "wine_type": "WH",
       "category": "DR",
@@ -541,7 +540,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -550,7 +550,6 @@
     "fields": {
       "created": "2025-08-31T08:00:00.000Z",
       "modified": "2025-08-31T08:00:00.000Z",
-      "user": 1,
       "name": "Alsace Gewürztraminer",
       "wine_type": "WH",
       "category": "MS",
@@ -564,7 +563,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -573,7 +573,6 @@
     "fields": {
       "created": "2025-08-29T08:00:00.000Z",
       "modified": "2025-08-29T08:00:00.000Z",
-      "user": 1,
       "name": "Mosel Riesling Kabinett",
       "wine_type": "WH",
       "category": "SD",
@@ -586,7 +585,8 @@
       "attributes": [],
       "food_pairings": [],
       "vineyard": [],
-      "source": []
+      "source": [],
+      "created_by": 1
     }
   },
   {
@@ -595,15 +595,12 @@
     "fields": {
       "created": "2025-10-11T14:42:05.922Z",
       "modified": "2025-10-11T14:42:05.922Z",
-      "user": 1,
       "wine": 1,
       "year": 2023,
       "abv": 12.5,
       "barcode": "5901234123457",
-      "price": 15.0,
       "drink_by": "2026-10-11",
-      "comment": "Bright and zesty with citrus and green apple notes.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -612,15 +609,12 @@
     "fields": {
       "created": "2025-10-10T10:00:00.000Z",
       "modified": "2025-10-10T10:00:00.000Z",
-      "user": 1,
       "wine": 2,
       "year": 2020,
       "abv": 14.5,
       "barcode": "4006381333931",
-      "price": 45.0,
       "drink_by": "2032-12-31",
-      "comment": "Full-bodied with blackcurrant, oak, and spice notes.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -629,15 +623,12 @@
     "fields": {
       "created": "2025-10-09T09:30:00.000Z",
       "modified": "2025-10-09T09:30:00.000Z",
-      "user": 1,
       "wine": 3,
       "year": 2021,
       "abv": 13.0,
       "barcode": "4006381333931",
-      "price": 39.0,
       "drink_by": "2029-06-01",
-      "comment": "Elegant and silky with cherry and earthy undertones.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -646,15 +637,12 @@
     "fields": {
       "created": "2025-10-08T08:45:00.000Z",
       "modified": "2025-10-08T08:45:00.000Z",
-      "user": 1,
       "wine": 4,
       "year": 2022,
       "abv": 11.0,
       "barcode": "",
-      "price": 18.5,
       "drink_by": "2028-06-01",
-      "comment": "Delicate sweetness balanced with vibrant acidity.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -663,15 +651,12 @@
     "fields": {
       "created": "2025-10-07T07:00:00.000Z",
       "modified": "2025-10-07T07:00:00.000Z",
-      "user": 1,
       "wine": 5,
       "year": 2020,
       "abv": 15.0,
       "barcode": "",
-      "price": 32.0,
       "drink_by": "2035-01-01",
-      "comment": "Bold and peppery with dark fruit concentration.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -680,15 +665,12 @@
     "fields": {
       "created": "2025-10-06T06:30:00.000Z",
       "modified": "2025-10-06T06:30:00.000Z",
-      "user": 1,
       "wine": 6,
       "year": 2021,
       "abv": 13.5,
       "barcode": "",
-      "price": 24.0,
       "drink_by": "2030-01-01",
-      "comment": "Soft tannins with plum and black cherry notes.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -697,15 +679,12 @@
     "fields": {
       "created": "2025-10-06T06:31:00.000Z",
       "modified": "2025-10-06T06:31:00.000Z",
-      "user": 1,
       "wine": 7,
       "year": 2022,
       "abv": 13.5,
       "barcode": "",
-      "price": 21.0,
       "drink_by": "2028-05-01",
-      "comment": "Creamy and round with notes of vanilla and pear.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -714,15 +693,12 @@
     "fields": {
       "created": "2025-10-05T06:32:00.000Z",
       "modified": "2025-10-05T06:32:00.000Z",
-      "user": 1,
       "wine": 8,
       "year": 2021,
       "abv": 14.0,
       "barcode": "",
-      "price": 22.5,
       "drink_by": "2032-01-01",
-      "comment": "Juicy and ripe with plum and chocolate flavors.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -731,15 +707,12 @@
     "fields": {
       "created": "2025-10-04T06:33:00.000Z",
       "modified": "2025-10-04T06:33:00.000Z",
-      "user": 1,
       "wine": 9,
       "year": 2019,
       "abv": 13.5,
       "barcode": "",
-      "price": 19.5,
       "drink_by": "2030-12-01",
-      "comment": "Classic Spanish red with red fruit and vanilla oak.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -748,15 +721,12 @@
     "fields": {
       "created": "2025-10-03T06:34:00.000Z",
       "modified": "2025-10-03T06:34:00.000Z",
-      "user": 1,
       "wine": 10,
       "year": 2024,
       "abv": 5.5,
       "barcode": "",
-      "price": 17.0,
       "drink_by": "2027-10-05",
-      "comment": "Lightly sparkling dessert wine with floral and peach aromas.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -765,15 +735,12 @@
     "fields": {
       "created": "2025-10-03T08:00:00.000Z",
       "modified": "2025-10-03T08:00:00.000Z",
-      "user": 1,
       "wine": 11,
       "year": 2019,
       "abv": 12.0,
       "barcode": "",
-      "price": 55.0,
       "drink_by": "2030-12-31",
-      "comment": "Elegant sparkling wine with brioche and citrus aromas.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -782,15 +749,12 @@
     "fields": {
       "created": "2025-10-02T08:00:00.000Z",
       "modified": "2025-10-02T08:00:00.000Z",
-      "user": 1,
       "wine": 12,
       "year": 2005,
       "abv": 20.0,
       "barcode": "",
-      "price": 65.0,
       "drink_by": "2045-01-01",
-      "comment": "Sweet fortified wine with dried fruit, fig, and spice.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -799,15 +763,12 @@
     "fields": {
       "created": "2025-09-30T08:00:00.000Z",
       "modified": "2025-09-30T08:00:00.000Z",
-      "user": 1,
       "wine": 13,
       "year": 2017,
       "abv": 10.0,
       "barcode": "",
-      "price": 49.0,
       "drink_by": "2035-01-01",
-      "comment": "Hungarian dessert wine with apricot and honey flavors.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -816,15 +777,12 @@
     "fields": {
       "created": "2025-09-28T08:00:00.000Z",
       "modified": "2025-09-28T08:00:00.000Z",
-      "user": 1,
       "wine": 14,
       "year": 2024,
       "abv": 10.5,
       "barcode": "",
-      "price": 10.5,
       "drink_by": "2027-12-01",
-      "comment": "Lively rosé with soft red fruit and light sweetness.",
-      "rating": 3
+      "created_by": 1
     }
   },
   {
@@ -833,15 +791,12 @@
     "fields": {
       "created": "2025-09-25T08:00:00.000Z",
       "modified": "2025-09-25T08:00:00.000Z",
-      "user": 1,
       "wine": 15,
       "year": 2020,
       "abv": 13.0,
       "barcode": "",
-      "price": 22.0,
       "drink_by": "2030-01-01",
-      "comment": "Rustic and savory with cherry, herbs, and leather notes.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -850,15 +805,12 @@
     "fields": {
       "created": "2025-09-20T08:00:00.000Z",
       "modified": "2025-09-20T08:00:00.000Z",
-      "user": 1,
       "wine": 16,
       "year": 2016,
       "abv": 13.5,
       "barcode": "",
-      "price": 85.0,
       "drink_by": "2035-12-31",
-      "comment": "Lusciously sweet with honey, apricot, and saffron notes.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -867,15 +819,12 @@
     "fields": {
       "created": "2025-09-15T08:00:00.000Z",
       "modified": "2025-09-15T08:00:00.000Z",
-      "user": 1,
       "wine": 17,
       "year": 2022,
       "abv": 11.5,
       "barcode": "",
-      "price": 14.0,
       "drink_by": "2030-01-01",
-      "comment": "Crisp Spanish sparkling with green apple and almond.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -884,15 +833,12 @@
     "fields": {
       "created": "2025-09-12T08:00:00.000Z",
       "modified": "2025-09-12T08:00:00.000Z",
-      "user": 1,
       "wine": 18,
       "year": 2023,
       "abv": 12.0,
       "barcode": "",
-      "price": 13.0,
       "drink_by": "2026-10-08",
-      "comment": "Fresh and fruity with notes of strawberry and herbs.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -901,15 +847,12 @@
     "fields": {
       "created": "2025-09-10T08:00:00.000Z",
       "modified": "2025-09-10T08:00:00.000Z",
-      "user": 1,
       "wine": 19,
       "year": 2015,
       "abv": 19.0,
       "barcode": "",
-      "price": 48.0,
       "drink_by": "2050-01-01",
-      "comment": "Fortified wine with caramel, nuts, and dried citrus peel.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -918,15 +861,12 @@
     "fields": {
       "created": "2025-09-08T08:00:00.000Z",
       "modified": "2025-09-08T08:00:00.000Z",
-      "user": 1,
       "wine": 20,
       "year": 2024,
       "abv": 13.0,
       "barcode": "",
-      "price": 16.5,
       "drink_by": "2027-01-01",
-      "comment": "Tropical fruit, gooseberry, and grassy freshness.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -935,15 +875,12 @@
     "fields": {
       "created": "2025-10-11T14:42:05.922Z",
       "modified": "2025-10-11T14:42:05.922Z",
-      "user": 1,
       "wine": 1,
       "year": 2021,
       "abv": 12.0,
       "barcode": "5901234123457",
-      "price": 14.0,
       "drink_by": "2025-10-11",
-      "comment": "An earlier vintage of the same wine, sharing its barcode.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -952,15 +889,12 @@
     "fields": {
       "created": "2025-10-11T14:42:05.922Z",
       "modified": "2025-10-11T14:42:05.922Z",
-      "user": 1,
       "wine": 1,
       "year": 2022,
       "abv": 12.5,
       "barcode": "",
-      "price": 15.5,
       "drink_by": "2026-12-15",
-      "comment": "Flinty and crisp with lemon zest.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -969,15 +903,12 @@
     "fields": {
       "created": "2025-10-11T14:42:05.922Z",
       "modified": "2025-10-11T14:42:05.922Z",
-      "user": 1,
       "wine": 1,
       "year": 2019,
       "abv": 13.0,
       "barcode": "",
-      "price": 13.0,
       "drink_by": "2024-06-01",
-      "comment": "Past its best, fading fruit.",
-      "rating": 3
+      "created_by": 1
     }
   },
   {
@@ -986,15 +917,12 @@
     "fields": {
       "created": "2025-10-11T14:42:05.922Z",
       "modified": "2025-10-11T14:42:05.922Z",
-      "user": 1,
       "wine": 1,
       "year": 2018,
       "abv": 12.5,
       "barcode": "",
-      "price": 12.0,
       "drink_by": null,
-      "comment": "",
-      "rating": null
+      "created_by": 1
     }
   },
   {
@@ -1003,15 +931,12 @@
     "fields": {
       "created": "2025-10-10T10:00:00.000Z",
       "modified": "2025-10-10T10:00:00.000Z",
-      "user": 1,
       "wine": 2,
       "year": 2018,
       "abv": 14.5,
       "barcode": "",
-      "price": 52.0,
       "drink_by": "2034-12-31",
-      "comment": "Dense cassis and cedar, needs time.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1020,15 +945,12 @@
     "fields": {
       "created": "2025-10-10T10:00:00.000Z",
       "modified": "2025-10-10T10:00:00.000Z",
-      "user": 1,
       "wine": 2,
       "year": 2016,
       "abv": 14.0,
       "barcode": "",
-      "price": 60.0,
       "drink_by": "2030-01-01",
-      "comment": "Mature with tobacco and graphite.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1037,15 +959,12 @@
     "fields": {
       "created": "2025-10-09T09:30:00.000Z",
       "modified": "2025-10-09T09:30:00.000Z",
-      "user": 1,
       "wine": 3,
       "year": 2019,
       "abv": 13.0,
       "barcode": "",
-      "price": 42.0,
       "drink_by": "2028-01-01",
-      "comment": "Red berries and forest floor.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1054,15 +973,12 @@
     "fields": {
       "created": "2025-10-07T07:00:00.000Z",
       "modified": "2025-10-07T07:00:00.000Z",
-      "user": 1,
       "wine": 5,
       "year": 2018,
       "abv": 14.5,
       "barcode": "",
-      "price": 34.0,
       "drink_by": "2033-01-01",
-      "comment": "Blackberry, licorice, and smoke.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1071,15 +987,12 @@
     "fields": {
       "created": "2025-10-07T07:00:00.000Z",
       "modified": "2025-10-07T07:00:00.000Z",
-      "user": 1,
       "wine": 5,
       "year": 2015,
       "abv": 15.0,
       "barcode": "",
-      "price": 38.0,
       "drink_by": "2030-01-01",
-      "comment": "Leathery and opulent.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1088,15 +1001,12 @@
     "fields": {
       "created": "2025-10-07T07:00:00.000Z",
       "modified": "2025-10-07T07:00:00.000Z",
-      "user": 1,
       "wine": 5,
       "year": 2012,
       "abv": 14.5,
       "barcode": "",
-      "price": 45.0,
       "drink_by": "2027-01-01",
-      "comment": "Fully mature, savory finish.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1105,15 +1015,12 @@
     "fields": {
       "created": "2025-10-06T06:30:00.000Z",
       "modified": "2025-10-06T06:30:00.000Z",
-      "user": 1,
       "wine": 6,
       "year": 2019,
       "abv": 13.5,
       "barcode": "",
-      "price": 26.0,
       "drink_by": "2031-01-01",
-      "comment": "Plum and cedar, firm tannins.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1122,15 +1029,12 @@
     "fields": {
       "created": "2025-10-06T06:30:00.000Z",
       "modified": "2025-10-06T06:30:00.000Z",
-      "user": 1,
       "wine": 6,
       "year": 2016,
       "abv": 14.0,
       "barcode": "",
-      "price": 30.0,
       "drink_by": "2032-01-01",
-      "comment": "Structured, excellent vintage.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1139,15 +1043,12 @@
     "fields": {
       "created": "2025-10-06T06:30:00.000Z",
       "modified": "2025-10-06T06:30:00.000Z",
-      "user": 1,
       "wine": 6,
       "year": 2015,
       "abv": 13.5,
       "barcode": "",
-      "price": 28.0,
       "drink_by": "2028-01-01",
-      "comment": "Ripe and round.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1156,15 +1057,12 @@
     "fields": {
       "created": "2025-10-06T06:30:00.000Z",
       "modified": "2025-10-06T06:30:00.000Z",
-      "user": 1,
       "wine": 6,
       "year": 2010,
       "abv": 13.5,
       "barcode": "",
-      "price": 40.0,
       "drink_by": "2026-12-01",
-      "comment": "Tertiary notes, drink now.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1173,15 +1071,12 @@
     "fields": {
       "created": "2025-10-04T06:33:00.000Z",
       "modified": "2025-10-04T06:33:00.000Z",
-      "user": 1,
       "wine": 9,
       "year": 2017,
       "abv": 13.5,
       "barcode": "",
-      "price": 18.0,
       "drink_by": "2028-12-01",
-      "comment": "Strawberry and dill.",
-      "rating": 3
+      "created_by": 1
     }
   },
   {
@@ -1190,15 +1085,12 @@
     "fields": {
       "created": "2025-10-04T06:33:00.000Z",
       "modified": "2025-10-04T06:33:00.000Z",
-      "user": 1,
       "wine": 9,
       "year": 2015,
       "abv": 14.0,
       "barcode": "",
-      "price": 21.0,
       "drink_by": "2027-01-01",
-      "comment": "Soft and savory.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1207,15 +1099,12 @@
     "fields": {
       "created": "2025-10-03T08:00:00.000Z",
       "modified": "2025-10-03T08:00:00.000Z",
-      "user": 1,
       "wine": 11,
       "year": null,
       "abv": 12.0,
       "barcode": "3185370000335",
-      "price": 39.0,
       "drink_by": null,
-      "comment": "Non-vintage house blend.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1224,15 +1113,12 @@
     "fields": {
       "created": "2025-10-02T08:00:00.000Z",
       "modified": "2025-10-02T08:00:00.000Z",
-      "user": 1,
       "wine": 12,
       "year": 2011,
       "abv": 20.0,
       "barcode": "",
-      "price": 80.0,
       "drink_by": "2050-01-01",
-      "comment": "Powerful and inky, very young.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1241,15 +1127,12 @@
     "fields": {
       "created": "2025-10-02T08:00:00.000Z",
       "modified": "2025-10-02T08:00:00.000Z",
-      "user": 1,
       "wine": 12,
       "year": 2017,
       "abv": 19.5,
       "barcode": "",
-      "price": 70.0,
       "drink_by": "2055-01-01",
-      "comment": "Violets and blackberry jam.",
-      "rating": null
+      "created_by": 1
     }
   },
   {
@@ -1258,15 +1141,12 @@
     "fields": {
       "created": "2025-09-30T08:00:00.000Z",
       "modified": "2025-09-30T08:00:00.000Z",
-      "user": 1,
       "wine": 13,
       "year": 2013,
       "abv": 11.0,
       "barcode": "",
-      "price": 55.0,
       "drink_by": "2040-01-01",
-      "comment": "Marmalade and saffron.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1275,15 +1155,12 @@
     "fields": {
       "created": "2025-09-25T08:00:00.000Z",
       "modified": "2025-09-25T08:00:00.000Z",
-      "user": 1,
       "wine": 15,
       "year": 2019,
       "abv": 13.5,
       "barcode": "",
-      "price": 24.0,
       "drink_by": "2031-01-01",
-      "comment": "Sour cherry and violet.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1292,15 +1169,12 @@
     "fields": {
       "created": "2025-09-25T08:00:00.000Z",
       "modified": "2025-09-25T08:00:00.000Z",
-      "user": 1,
       "wine": 15,
       "year": 2018,
       "abv": 13.0,
       "barcode": "",
-      "price": 21.0,
       "drink_by": "2027-06-01",
-      "comment": "Lighter, herbal.",
-      "rating": 3
+      "created_by": 1
     }
   },
   {
@@ -1309,15 +1183,12 @@
     "fields": {
       "created": "2025-09-25T08:00:00.000Z",
       "modified": "2025-09-25T08:00:00.000Z",
-      "user": 1,
       "wine": 15,
       "year": 2016,
       "abv": 13.5,
       "barcode": "",
-      "price": 27.0,
       "drink_by": "2029-01-01",
-      "comment": "Classic and long.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1326,15 +1197,12 @@
     "fields": {
       "created": "2025-09-20T08:00:00.000Z",
       "modified": "2025-09-20T08:00:00.000Z",
-      "user": 1,
       "wine": 16,
       "year": 2009,
       "abv": 14.0,
       "barcode": "",
-      "price": 110.0,
       "drink_by": "2040-12-31",
-      "comment": "Rich botrytis, crème brûlée.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1343,15 +1211,12 @@
     "fields": {
       "created": "2025-08-31T08:00:00.000Z",
       "modified": "2025-08-31T08:00:00.000Z",
-      "user": 1,
       "wine": 24,
       "year": 2022,
       "abv": 13.0,
       "barcode": "",
-      "price": 19.0,
       "drink_by": "2027-01-01",
-      "comment": "Lychee and rose petal.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1360,15 +1225,12 @@
     "fields": {
       "created": "2025-08-31T08:00:00.000Z",
       "modified": "2025-08-31T08:00:00.000Z",
-      "user": 1,
       "wine": 24,
       "year": 2020,
       "abv": 13.5,
       "barcode": "",
-      "price": 17.0,
       "drink_by": "2026-12-01",
-      "comment": "Spicy, off-dry.",
-      "rating": 3
+      "created_by": 1
     }
   },
   {
@@ -1377,15 +1239,12 @@
     "fields": {
       "created": "2025-09-06T08:00:00.000Z",
       "modified": "2025-09-06T08:00:00.000Z",
-      "user": 1,
       "wine": 21,
       "year": 2019,
       "abv": 14.0,
       "barcode": "8001234567890",
-      "price": 55.0,
       "drink_by": "2040-01-01",
-      "comment": "Tar and roses, very tannic.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1394,15 +1253,12 @@
     "fields": {
       "created": "2025-09-06T08:00:00.000Z",
       "modified": "2025-09-06T08:00:00.000Z",
-      "user": 1,
       "wine": 21,
       "year": 2017,
       "abv": 14.0,
       "barcode": "",
-      "price": 48.0,
       "drink_by": "2032-01-01",
-      "comment": "Warm vintage, approachable.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1411,15 +1267,12 @@
     "fields": {
       "created": "2025-09-06T08:00:00.000Z",
       "modified": "2025-09-06T08:00:00.000Z",
-      "user": 1,
       "wine": 21,
       "year": 2016,
       "abv": 14.5,
       "barcode": "",
-      "price": 75.0,
       "drink_by": "2045-01-01",
-      "comment": "Benchmark vintage.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1428,15 +1281,12 @@
     "fields": {
       "created": "2025-09-06T08:00:00.000Z",
       "modified": "2025-09-06T08:00:00.000Z",
-      "user": 1,
       "wine": 21,
       "year": 2015,
       "abv": 14.5,
       "barcode": "",
-      "price": 60.0,
       "drink_by": "2035-01-01",
-      "comment": "Ripe and generous.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1445,15 +1295,12 @@
     "fields": {
       "created": "2025-09-06T08:00:00.000Z",
       "modified": "2025-09-06T08:00:00.000Z",
-      "user": 1,
       "wine": 21,
       "year": 2013,
       "abv": 14.0,
       "barcode": "",
-      "price": 65.0,
       "drink_by": "2033-01-01",
-      "comment": "Classic structure, opening up.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1462,15 +1309,12 @@
     "fields": {
       "created": "2025-09-04T08:00:00.000Z",
       "modified": "2025-09-04T08:00:00.000Z",
-      "user": 1,
       "wine": 22,
       "year": 2020,
       "abv": 15.0,
       "barcode": "",
-      "price": 95.0,
       "drink_by": "2038-01-01",
-      "comment": "Garrigue, kirsch, and spice.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1479,15 +1323,12 @@
     "fields": {
       "created": "2025-09-04T08:00:00.000Z",
       "modified": "2025-09-04T08:00:00.000Z",
-      "user": 1,
       "wine": 22,
       "year": 2017,
       "abv": 14.5,
       "barcode": "",
-      "price": 85.0,
       "drink_by": "2032-01-01",
-      "comment": "Concentrated and warm.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1496,15 +1337,12 @@
     "fields": {
       "created": "2025-09-02T08:00:00.000Z",
       "modified": "2025-09-02T08:00:00.000Z",
-      "user": 1,
       "wine": 23,
       "year": 2022,
       "abv": 14.0,
       "barcode": "",
-      "price": null,
       "drink_by": null,
-      "comment": "",
-      "rating": null
+      "created_by": 1
     }
   },
   {
@@ -1513,15 +1351,12 @@
     "fields": {
       "created": "2025-08-29T08:00:00.000Z",
       "modified": "2025-08-29T08:00:00.000Z",
-      "user": 1,
       "wine": 25,
       "year": 2022,
       "abv": 8.5,
       "barcode": "4012345678901",
-      "price": 14.0,
       "drink_by": "2032-01-01",
-      "comment": "Racy acidity, green apple, slate.",
-      "rating": 5
+      "created_by": 1
     }
   },
   {
@@ -1530,15 +1365,12 @@
     "fields": {
       "created": "2025-08-29T08:00:00.000Z",
       "modified": "2025-08-29T08:00:00.000Z",
-      "user": 1,
       "wine": 25,
       "year": 2021,
       "abv": 8.0,
       "barcode": "",
-      "price": 13.0,
       "drink_by": "2030-01-01",
-      "comment": "Light and lean.",
-      "rating": 4
+      "created_by": 1
     }
   },
   {
@@ -1547,15 +1379,977 @@
     "fields": {
       "created": "2025-08-29T08:00:00.000Z",
       "modified": "2025-08-29T08:00:00.000Z",
-      "user": 1,
       "wine": 25,
       "year": 2020,
       "abv": 8.5,
       "barcode": "",
-      "price": 13.5,
       "drink_by": "2029-01-01",
+      "created_by": 1
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 1,
+    "fields": {
+      "cellar": 1,
+      "wine": 1,
+      "added_by": 1,
+      "added": "2025-10-11T14:42:05.922Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 2,
+    "fields": {
+      "cellar": 1,
+      "wine": 2,
+      "added_by": 1,
+      "added": "2025-10-10T10:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 3,
+    "fields": {
+      "cellar": 1,
+      "wine": 3,
+      "added_by": 1,
+      "added": "2025-10-09T09:30:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 4,
+    "fields": {
+      "cellar": 1,
+      "wine": 4,
+      "added_by": 1,
+      "added": "2025-10-08T08:45:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 5,
+    "fields": {
+      "cellar": 1,
+      "wine": 5,
+      "added_by": 1,
+      "added": "2025-10-07T07:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 6,
+    "fields": {
+      "cellar": 1,
+      "wine": 6,
+      "added_by": 1,
+      "added": "2025-10-06T06:30:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 7,
+    "fields": {
+      "cellar": 1,
+      "wine": 7,
+      "added_by": 1,
+      "added": "2025-10-06T06:31:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 8,
+    "fields": {
+      "cellar": 1,
+      "wine": 8,
+      "added_by": 1,
+      "added": "2025-10-05T06:32:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 9,
+    "fields": {
+      "cellar": 1,
+      "wine": 9,
+      "added_by": 1,
+      "added": "2025-10-04T06:33:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 10,
+    "fields": {
+      "cellar": 1,
+      "wine": 10,
+      "added_by": 1,
+      "added": "2025-10-03T06:34:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 11,
+    "fields": {
+      "cellar": 1,
+      "wine": 11,
+      "added_by": 1,
+      "added": "2025-10-03T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 12,
+    "fields": {
+      "cellar": 1,
+      "wine": 12,
+      "added_by": 1,
+      "added": "2025-10-02T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 13,
+    "fields": {
+      "cellar": 1,
+      "wine": 13,
+      "added_by": 1,
+      "added": "2025-09-30T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 14,
+    "fields": {
+      "cellar": 1,
+      "wine": 14,
+      "added_by": 1,
+      "added": "2025-09-28T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 15,
+    "fields": {
+      "cellar": 1,
+      "wine": 15,
+      "added_by": 1,
+      "added": "2025-09-25T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 16,
+    "fields": {
+      "cellar": 1,
+      "wine": 16,
+      "added_by": 1,
+      "added": "2025-09-20T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 17,
+    "fields": {
+      "cellar": 1,
+      "wine": 17,
+      "added_by": 1,
+      "added": "2025-09-15T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 18,
+    "fields": {
+      "cellar": 1,
+      "wine": 18,
+      "added_by": 1,
+      "added": "2025-09-12T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 19,
+    "fields": {
+      "cellar": 1,
+      "wine": 19,
+      "added_by": 1,
+      "added": "2025-09-10T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 20,
+    "fields": {
+      "cellar": 1,
+      "wine": 20,
+      "added_by": 1,
+      "added": "2025-09-08T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 21,
+    "fields": {
+      "cellar": 1,
+      "wine": 21,
+      "added_by": 1,
+      "added": "2025-09-06T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 22,
+    "fields": {
+      "cellar": 1,
+      "wine": 22,
+      "added_by": 1,
+      "added": "2025-09-04T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 23,
+    "fields": {
+      "cellar": 1,
+      "wine": 23,
+      "added_by": 1,
+      "added": "2025-09-02T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 24,
+    "fields": {
+      "cellar": 1,
+      "wine": 24,
+      "added_by": 1,
+      "added": "2025-08-31T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "cellar.cellarwine",
+    "pk": 25,
+    "fields": {
+      "cellar": 1,
+      "wine": 25,
+      "added_by": 1,
+      "added": "2025-08-29T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 1,
+    "fields": {
+      "vintage": 1,
+      "user": 1,
+      "rating": 4,
+      "comment": "Bright and zesty with citrus and green apple notes.",
+      "tasting_notes": "",
+      "created": "2025-10-11T14:42:05.922Z",
+      "modified": "2025-10-11T14:42:05.922Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 2,
+    "fields": {
+      "vintage": 2,
+      "user": 1,
+      "rating": 5,
+      "comment": "Full-bodied with blackcurrant, oak, and spice notes.",
+      "tasting_notes": "",
+      "created": "2025-10-10T10:00:00.000Z",
+      "modified": "2025-10-10T10:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 3,
+    "fields": {
+      "vintage": 3,
+      "user": 1,
+      "rating": 5,
+      "comment": "Elegant and silky with cherry and earthy undertones.",
+      "tasting_notes": "",
+      "created": "2025-10-09T09:30:00.000Z",
+      "modified": "2025-10-09T09:30:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 4,
+    "fields": {
+      "vintage": 4,
+      "user": 1,
+      "rating": 4,
+      "comment": "Delicate sweetness balanced with vibrant acidity.",
+      "tasting_notes": "",
+      "created": "2025-10-08T08:45:00.000Z",
+      "modified": "2025-10-08T08:45:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 5,
+    "fields": {
+      "vintage": 5,
+      "user": 1,
+      "rating": 5,
+      "comment": "Bold and peppery with dark fruit concentration.",
+      "tasting_notes": "",
+      "created": "2025-10-07T07:00:00.000Z",
+      "modified": "2025-10-07T07:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 6,
+    "fields": {
+      "vintage": 6,
+      "user": 1,
+      "rating": 4,
+      "comment": "Soft tannins with plum and black cherry notes.",
+      "tasting_notes": "",
+      "created": "2025-10-06T06:30:00.000Z",
+      "modified": "2025-10-06T06:30:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 7,
+    "fields": {
+      "vintage": 7,
+      "user": 1,
+      "rating": 4,
+      "comment": "Creamy and round with notes of vanilla and pear.",
+      "tasting_notes": "",
+      "created": "2025-10-06T06:31:00.000Z",
+      "modified": "2025-10-06T06:31:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 8,
+    "fields": {
+      "vintage": 8,
+      "user": 1,
+      "rating": 5,
+      "comment": "Juicy and ripe with plum and chocolate flavors.",
+      "tasting_notes": "",
+      "created": "2025-10-05T06:32:00.000Z",
+      "modified": "2025-10-05T06:32:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 9,
+    "fields": {
+      "vintage": 9,
+      "user": 1,
+      "rating": 4,
+      "comment": "Classic Spanish red with red fruit and vanilla oak.",
+      "tasting_notes": "",
+      "created": "2025-10-04T06:33:00.000Z",
+      "modified": "2025-10-04T06:33:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 10,
+    "fields": {
+      "vintage": 10,
+      "user": 1,
+      "rating": 4,
+      "comment": "Lightly sparkling dessert wine with floral and peach aromas.",
+      "tasting_notes": "",
+      "created": "2025-10-03T06:34:00.000Z",
+      "modified": "2025-10-03T06:34:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 11,
+    "fields": {
+      "vintage": 11,
+      "user": 1,
+      "rating": 5,
+      "comment": "Elegant sparkling wine with brioche and citrus aromas.",
+      "tasting_notes": "",
+      "created": "2025-10-03T08:00:00.000Z",
+      "modified": "2025-10-03T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 12,
+    "fields": {
+      "vintage": 12,
+      "user": 1,
+      "rating": 5,
+      "comment": "Sweet fortified wine with dried fruit, fig, and spice.",
+      "tasting_notes": "",
+      "created": "2025-10-02T08:00:00.000Z",
+      "modified": "2025-10-02T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 13,
+    "fields": {
+      "vintage": 13,
+      "user": 1,
+      "rating": 5,
+      "comment": "Hungarian dessert wine with apricot and honey flavors.",
+      "tasting_notes": "",
+      "created": "2025-09-30T08:00:00.000Z",
+      "modified": "2025-09-30T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 14,
+    "fields": {
+      "vintage": 14,
+      "user": 1,
+      "rating": 3,
+      "comment": "Lively rosé with soft red fruit and light sweetness.",
+      "tasting_notes": "",
+      "created": "2025-09-28T08:00:00.000Z",
+      "modified": "2025-09-28T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 15,
+    "fields": {
+      "vintage": 15,
+      "user": 1,
+      "rating": 4,
+      "comment": "Rustic and savory with cherry, herbs, and leather notes.",
+      "tasting_notes": "",
+      "created": "2025-09-25T08:00:00.000Z",
+      "modified": "2025-09-25T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 16,
+    "fields": {
+      "vintage": 16,
+      "user": 1,
+      "rating": 5,
+      "comment": "Lusciously sweet with honey, apricot, and saffron notes.",
+      "tasting_notes": "",
+      "created": "2025-09-20T08:00:00.000Z",
+      "modified": "2025-09-20T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 17,
+    "fields": {
+      "vintage": 17,
+      "user": 1,
+      "rating": 4,
+      "comment": "Crisp Spanish sparkling with green apple and almond.",
+      "tasting_notes": "",
+      "created": "2025-09-15T08:00:00.000Z",
+      "modified": "2025-09-15T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 18,
+    "fields": {
+      "vintage": 18,
+      "user": 1,
+      "rating": 4,
+      "comment": "Fresh and fruity with notes of strawberry and herbs.",
+      "tasting_notes": "",
+      "created": "2025-09-12T08:00:00.000Z",
+      "modified": "2025-09-12T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 19,
+    "fields": {
+      "vintage": 19,
+      "user": 1,
+      "rating": 5,
+      "comment": "Fortified wine with caramel, nuts, and dried citrus peel.",
+      "tasting_notes": "",
+      "created": "2025-09-10T08:00:00.000Z",
+      "modified": "2025-09-10T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 20,
+    "fields": {
+      "vintage": 20,
+      "user": 1,
+      "rating": 5,
+      "comment": "Tropical fruit, gooseberry, and grassy freshness.",
+      "tasting_notes": "",
+      "created": "2025-09-08T08:00:00.000Z",
+      "modified": "2025-09-08T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 21,
+    "fields": {
+      "vintage": 21,
+      "user": 1,
+      "rating": 4,
+      "comment": "An earlier vintage of the same wine, sharing its barcode.",
+      "tasting_notes": "",
+      "created": "2025-10-11T14:42:05.922Z",
+      "modified": "2025-10-11T14:42:05.922Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 22,
+    "fields": {
+      "vintage": 22,
+      "user": 1,
+      "rating": 4,
+      "comment": "Flinty and crisp with lemon zest.",
+      "tasting_notes": "",
+      "created": "2025-10-11T14:42:05.922Z",
+      "modified": "2025-10-11T14:42:05.922Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 23,
+    "fields": {
+      "vintage": 23,
+      "user": 1,
+      "rating": 3,
+      "comment": "Past its best, fading fruit.",
+      "tasting_notes": "",
+      "created": "2025-10-11T14:42:05.922Z",
+      "modified": "2025-10-11T14:42:05.922Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 24,
+    "fields": {
+      "vintage": 25,
+      "user": 1,
+      "rating": 5,
+      "comment": "Dense cassis and cedar, needs time.",
+      "tasting_notes": "",
+      "created": "2025-10-10T10:00:00.000Z",
+      "modified": "2025-10-10T10:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 25,
+    "fields": {
+      "vintage": 26,
+      "user": 1,
+      "rating": 5,
+      "comment": "Mature with tobacco and graphite.",
+      "tasting_notes": "",
+      "created": "2025-10-10T10:00:00.000Z",
+      "modified": "2025-10-10T10:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 26,
+    "fields": {
+      "vintage": 27,
+      "user": 1,
+      "rating": 4,
+      "comment": "Red berries and forest floor.",
+      "tasting_notes": "",
+      "created": "2025-10-09T09:30:00.000Z",
+      "modified": "2025-10-09T09:30:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 27,
+    "fields": {
+      "vintage": 28,
+      "user": 1,
+      "rating": 4,
+      "comment": "Blackberry, licorice, and smoke.",
+      "tasting_notes": "",
+      "created": "2025-10-07T07:00:00.000Z",
+      "modified": "2025-10-07T07:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 28,
+    "fields": {
+      "vintage": 29,
+      "user": 1,
+      "rating": 5,
+      "comment": "Leathery and opulent.",
+      "tasting_notes": "",
+      "created": "2025-10-07T07:00:00.000Z",
+      "modified": "2025-10-07T07:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 29,
+    "fields": {
+      "vintage": 30,
+      "user": 1,
+      "rating": 4,
+      "comment": "Fully mature, savory finish.",
+      "tasting_notes": "",
+      "created": "2025-10-07T07:00:00.000Z",
+      "modified": "2025-10-07T07:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 30,
+    "fields": {
+      "vintage": 31,
+      "user": 1,
+      "rating": 4,
+      "comment": "Plum and cedar, firm tannins.",
+      "tasting_notes": "",
+      "created": "2025-10-06T06:30:00.000Z",
+      "modified": "2025-10-06T06:30:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 31,
+    "fields": {
+      "vintage": 32,
+      "user": 1,
+      "rating": 5,
+      "comment": "Structured, excellent vintage.",
+      "tasting_notes": "",
+      "created": "2025-10-06T06:30:00.000Z",
+      "modified": "2025-10-06T06:30:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 32,
+    "fields": {
+      "vintage": 33,
+      "user": 1,
+      "rating": 4,
+      "comment": "Ripe and round.",
+      "tasting_notes": "",
+      "created": "2025-10-06T06:30:00.000Z",
+      "modified": "2025-10-06T06:30:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 33,
+    "fields": {
+      "vintage": 34,
+      "user": 1,
+      "rating": 5,
+      "comment": "Tertiary notes, drink now.",
+      "tasting_notes": "",
+      "created": "2025-10-06T06:30:00.000Z",
+      "modified": "2025-10-06T06:30:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 34,
+    "fields": {
+      "vintage": 35,
+      "user": 1,
+      "rating": 3,
+      "comment": "Strawberry and dill.",
+      "tasting_notes": "",
+      "created": "2025-10-04T06:33:00.000Z",
+      "modified": "2025-10-04T06:33:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 35,
+    "fields": {
+      "vintage": 36,
+      "user": 1,
+      "rating": 4,
+      "comment": "Soft and savory.",
+      "tasting_notes": "",
+      "created": "2025-10-04T06:33:00.000Z",
+      "modified": "2025-10-04T06:33:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 36,
+    "fields": {
+      "vintage": 37,
+      "user": 1,
+      "rating": 4,
+      "comment": "Non-vintage house blend.",
+      "tasting_notes": "",
+      "created": "2025-10-03T08:00:00.000Z",
+      "modified": "2025-10-03T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 37,
+    "fields": {
+      "vintage": 38,
+      "user": 1,
+      "rating": 5,
+      "comment": "Powerful and inky, very young.",
+      "tasting_notes": "",
+      "created": "2025-10-02T08:00:00.000Z",
+      "modified": "2025-10-02T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 38,
+    "fields": {
+      "vintage": 39,
+      "user": 1,
+      "rating": null,
+      "comment": "Violets and blackberry jam.",
+      "tasting_notes": "",
+      "created": "2025-10-02T08:00:00.000Z",
+      "modified": "2025-10-02T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 39,
+    "fields": {
+      "vintage": 40,
+      "user": 1,
+      "rating": 5,
+      "comment": "Marmalade and saffron.",
+      "tasting_notes": "",
+      "created": "2025-09-30T08:00:00.000Z",
+      "modified": "2025-09-30T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 40,
+    "fields": {
+      "vintage": 41,
+      "user": 1,
+      "rating": 5,
+      "comment": "Sour cherry and violet.",
+      "tasting_notes": "",
+      "created": "2025-09-25T08:00:00.000Z",
+      "modified": "2025-09-25T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 41,
+    "fields": {
+      "vintage": 42,
+      "user": 1,
+      "rating": 3,
+      "comment": "Lighter, herbal.",
+      "tasting_notes": "",
+      "created": "2025-09-25T08:00:00.000Z",
+      "modified": "2025-09-25T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 42,
+    "fields": {
+      "vintage": 43,
+      "user": 1,
+      "rating": 5,
+      "comment": "Classic and long.",
+      "tasting_notes": "",
+      "created": "2025-09-25T08:00:00.000Z",
+      "modified": "2025-09-25T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 43,
+    "fields": {
+      "vintage": 44,
+      "user": 1,
+      "rating": 5,
+      "comment": "Rich botrytis, crème brûlée.",
+      "tasting_notes": "",
+      "created": "2025-09-20T08:00:00.000Z",
+      "modified": "2025-09-20T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 44,
+    "fields": {
+      "vintage": 45,
+      "user": 1,
+      "rating": 4,
+      "comment": "Lychee and rose petal.",
+      "tasting_notes": "",
+      "created": "2025-08-31T08:00:00.000Z",
+      "modified": "2025-08-31T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 45,
+    "fields": {
+      "vintage": 46,
+      "user": 1,
+      "rating": 3,
+      "comment": "Spicy, off-dry.",
+      "tasting_notes": "",
+      "created": "2025-08-31T08:00:00.000Z",
+      "modified": "2025-08-31T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 46,
+    "fields": {
+      "vintage": 47,
+      "user": 1,
+      "rating": 5,
+      "comment": "Tar and roses, very tannic.",
+      "tasting_notes": "",
+      "created": "2025-09-06T08:00:00.000Z",
+      "modified": "2025-09-06T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 47,
+    "fields": {
+      "vintage": 48,
+      "user": 1,
+      "rating": 4,
+      "comment": "Warm vintage, approachable.",
+      "tasting_notes": "",
+      "created": "2025-09-06T08:00:00.000Z",
+      "modified": "2025-09-06T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 48,
+    "fields": {
+      "vintage": 49,
+      "user": 1,
+      "rating": 5,
+      "comment": "Benchmark vintage.",
+      "tasting_notes": "",
+      "created": "2025-09-06T08:00:00.000Z",
+      "modified": "2025-09-06T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 49,
+    "fields": {
+      "vintage": 50,
+      "user": 1,
+      "rating": 4,
+      "comment": "Ripe and generous.",
+      "tasting_notes": "",
+      "created": "2025-09-06T08:00:00.000Z",
+      "modified": "2025-09-06T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 50,
+    "fields": {
+      "vintage": 51,
+      "user": 1,
+      "rating": 5,
+      "comment": "Classic structure, opening up.",
+      "tasting_notes": "",
+      "created": "2025-09-06T08:00:00.000Z",
+      "modified": "2025-09-06T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 51,
+    "fields": {
+      "vintage": 52,
+      "user": 1,
+      "rating": 5,
+      "comment": "Garrigue, kirsch, and spice.",
+      "tasting_notes": "",
+      "created": "2025-09-04T08:00:00.000Z",
+      "modified": "2025-09-04T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 52,
+    "fields": {
+      "vintage": 53,
+      "user": 1,
+      "rating": 4,
+      "comment": "Concentrated and warm.",
+      "tasting_notes": "",
+      "created": "2025-09-04T08:00:00.000Z",
+      "modified": "2025-09-04T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 53,
+    "fields": {
+      "vintage": 55,
+      "user": 1,
+      "rating": 5,
+      "comment": "Racy acidity, green apple, slate.",
+      "tasting_notes": "",
+      "created": "2025-08-29T08:00:00.000Z",
+      "modified": "2025-08-29T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 54,
+    "fields": {
+      "vintage": 56,
+      "user": 1,
+      "rating": 4,
+      "comment": "Light and lean.",
+      "tasting_notes": "",
+      "created": "2025-08-29T08:00:00.000Z",
+      "modified": "2025-08-29T08:00:00.000Z"
+    }
+  },
+  {
+    "model": "wine.vintagenote",
+    "pk": 55,
+    "fields": {
+      "vintage": 57,
+      "user": 1,
+      "rating": 4,
       "comment": "Peach and honey.",
-      "rating": 4
+      "tasting_notes": "",
+      "created": "2025-08-29T08:00:00.000Z",
+      "modified": "2025-08-29T08:00:00.000Z"
     }
   }
 ]

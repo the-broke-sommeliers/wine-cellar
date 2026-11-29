@@ -32,10 +32,16 @@
                     </ul>
                 {% endif %}
                 <div class="form__fields">
+                    {% if listed_elsewhere %}
+                        <p class="text--gray">
+                            <i class="fa-solid fa-users" aria-hidden="true"></i>
+                            {% translate "This wine is listed in more than one cellar. Changes to its details are visible in all of them; your rating and comment stay your own." %}
+                        </p>
+                    {% endif %}
                     {% if wine.vintages.count > 1 %}
                         {% translate "N/V" as nv_label %}
                         <p class="text--gray">
-                            {% blocktranslate with year=wine.latest_vintage.year|default:nv_label %}The vintage-specific fields below (ABV, barcode, price, drink-by date, rating, comment) apply only to the {{ year }} vintage. Use the Vintages section on the wine's detail page to edit its other vintages.{% endblocktranslate %}
+                            {% blocktranslate with year=wine.latest_vintage.year|default:nv_label %}The vintage-specific fields below (ABV, barcode, drink-by date, rating, comment) apply only to the {{ year }} vintage. Use the Vintages section on the wine's detail page to edit its other vintages.{% endblocktranslate %}
                         </p>
                     {% endif %}
                     {% for field in form %}

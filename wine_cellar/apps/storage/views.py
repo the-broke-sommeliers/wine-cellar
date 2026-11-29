@@ -12,6 +12,14 @@ from django.views import View
 from django.views.generic import DeleteView, DetailView, FormView, ListView
 from django.views.generic.list import MultipleObjectMixin
 
+from wine_cellar.apps.cellar.scoping import (
+    default_cellar,
+    visible_events,
+    visible_stock,
+    visible_storages,
+    visible_vintages,
+)
+from wine_cellar.apps.cellar.services import add_wine_to_cellar
 from wine_cellar.apps.storage.forms import StockForm, StockOpenForm, StorageForm
 from wine_cellar.apps.storage.models import (
     Storage,
@@ -21,7 +29,21 @@ from wine_cellar.apps.storage.models import (
     StorageLabel,
     StorageLabelAxis,
 )
-from wine_cellar.apps.wine.models import Vintage
+
+
+def _event(item, user, event_type, note=None):
+    vintage = item.vintage
+    return StorageItemEvent(
+        cellar_id=item.storage.cellar_id,
+        storage_item=item,
+        wine=vintage.wine,
+        wine_name=vintage.wine.name,
+        vintage=vintage,
+        vintage_year=vintage.year,
+        created_by=user,
+        event_type=event_type,
+        note=note,
+    )
 
 
 class SlotConflictError(Exception):
@@ -35,8 +57,11 @@ class StorageListView(ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        qs = super().get_queryset().order_by("created")
-        return qs.filter(user=self.request.user)
+        return (
+            visible_storages(self.request.user, getattr(self.request, "cellar", None))
+            .select_related("cellar")
+            .order_by("cellar__name", "created")
+        )
 
 
 class StorageDetailView(DetailView, MultipleObjectMixin):
@@ -101,11 +126,20 @@ class StorageDetailView(DetailView, MultipleObjectMixin):
         return context
 
     def get_queryset(self):
-        qs = super().get_queryset()
-        return qs.filter(user=self.request.user)
+        return visible_storages(self.request.user)
 
 
-class StorageCreateView(FormView):
+class StorageFormKwargsMixin:
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        kwargs["default_cellar"] = getattr(
+            self.request, "cellar", None
+        ) or default_cellar(self.request.user)
+        return kwargs
+
+
+class StorageCreateView(StorageFormKwargsMixin, FormView):
     template_name = "storage_create.html"
     form_class = StorageForm
     success_url = reverse_lazy("storage-list")
@@ -134,7 +168,8 @@ class StorageCreateView(FormView):
             swap_axes=swap_axes,
             row_labels_enabled=row_labels_enabled,
             column_labels_enabled=column_labels_enabled,
-            user=user,
+            cellar=cleaned_data["cellar"],
+            created_by=user,
         )
 
 
@@ -143,18 +178,20 @@ class StorageUpdateView(FormView):
     form_class = StorageForm
     success_url = reverse_lazy("storage-list")
 
+    def get_storage(self):
+        if not hasattr(self, "_storage"):
+            self._storage = get_object_or_404(
+                visible_storages(self.request.user), pk=self.kwargs["pk"]
+            )
+        return self._storage
+
     def get_initial(self):
         initial = super().get_initial()
-        storage = get_object_or_404(
-            Storage, pk=self.kwargs["pk"], user=self.request.user
-        )
-        initial.update(model_to_dict(storage))
+        initial.update(model_to_dict(self.get_storage()))
         return initial
 
     def form_valid(self, form):
-        storage = get_object_or_404(
-            Storage, pk=self.kwargs["pk"], user=self.request.user
-        )
+        storage = self.get_storage()
         self.process_form_data(storage, self.request.user, form.cleaned_data)
         self.success_url = reverse_lazy("storage-detail", kwargs={"pk": storage.pk})
         return super().form_valid(form)
@@ -178,7 +215,6 @@ class StorageUpdateView(FormView):
         storage.swap_axes = swap_axes
         storage.row_labels_enabled = row_labels_enabled
         storage.column_labels_enabled = column_labels_enabled
-        storage.user = user
         storage.save()
 
 
@@ -195,7 +231,7 @@ class StorageLabelsView(View):
     def _get_storage_and_count(request, pk, axis):
         if axis not in (StorageLabelAxis.ROW, StorageLabelAxis.COLUMN):
             raise Http404("Unknown axis")
-        storage = get_object_or_404(Storage, pk=pk, user=request.user)
+        storage = get_object_or_404(visible_storages(request.user), pk=pk)
         enabled = (
             storage.row_labels_enabled
             if axis == StorageLabelAxis.ROW
@@ -243,7 +279,7 @@ class StorageLabelsView(View):
                         storage=storage,
                         axis=axis,
                         index=index,
-                        defaults={"name": name, "user": request.user},
+                        defaults={"name": name, "created_by": request.user},
                     )
                 else:
                     StorageLabel.objects.filter(
@@ -260,7 +296,7 @@ class StorageDeleteView(DeleteView):
     success_url = reverse_lazy("storage-list")
 
     def form_valid(self, form):
-        storages = Storage.objects.filter(user=self.request.user).count()
+        storages = visible_storages(self.request.user).count()
         if storages <= 1:
             form.add_error(
                 None,
@@ -273,13 +309,12 @@ class StorageDeleteView(DeleteView):
         return super().form_valid(form)
 
     def get_queryset(self):
-        qs = super().get_queryset()
-        return qs.filter(user=self.request.user)
+        return visible_storages(self.request.user)
 
 
 def storage_picker_payload(user, exclude_item=None):
     """Per-storage JSON payload for the `stock_add.ts` slot picker."""
-    storages = list(Storage.objects.filter(user=user))
+    storages = list(visible_storages(user))
     gridded = [storage for storage in storages if not storage.is_unlimited]
     if gridded:
         # Two queries total for however many gridded storages the user has,
@@ -326,17 +361,15 @@ class StorageItemAddView(FormView):
         context = super().get_context_data(**kwargs)
         context["storage_cells_data"] = storage_picker_payload(self.request.user)
         context["is_edit"] = False
-        # Display-only - not scoped to request.user like form_valid()'s
-        # lookup: this is just the heading label, and re-renders on a form
-        # error must not 404 the whole page over an unrelated field error.
         context["vintage"] = get_object_or_404(
-            Vintage.objects.select_related("wine"), pk=self.kwargs["pk"]
+            visible_vintages(self.request.user).select_related("wine"),
+            pk=self.kwargs["pk"],
         )
         return context
 
     def form_valid(self, form):
         vintage = get_object_or_404(
-            Vintage, pk=self.kwargs["pk"], wine__user=self.request.user
+            visible_vintages(self.request.user), pk=self.kwargs["pk"]
         )
         try:
             self.process_form_data(vintage, self.request.user, form.cleaned_data)
@@ -361,11 +394,13 @@ class StorageItemAddView(FormView):
         with transaction.atomic():
             # Re-validate under lock - see SlotConflictError.
             storage = Storage.objects.select_for_update().get(pk=storage.pk)
+            # A cellar holding stock of a wine always lists it.
+            add_wine_to_cellar(wine, storage.cellar, user)
             if storage.is_unlimited:
                 quantity = cleaned_data.get("quantity") or 1
                 items = StorageItem.objects.bulk_create(
                     StorageItem(
-                        storage=storage, vintage=vintage, user=user, price=price
+                        storage=storage, vintage=vintage, created_by=user, price=price
                     )
                     for _ in range(quantity)
                 )
@@ -380,22 +415,16 @@ class StorageItemAddView(FormView):
                         vintage=vintage,
                         row=row,
                         column=column,
-                        user=user,
+                        created_by=user,
                         price=price,
                     )
                     for row, column in cleaned_data["slots"]
                 )
+            for item in items:
+                item.storage = storage
+                item.vintage = vintage
             StorageItemEvent.objects.bulk_create(
-                StorageItemEvent(
-                    storage_item=item,
-                    wine=wine,
-                    wine_name=wine.name,
-                    vintage=vintage,
-                    vintage_year=vintage.year,
-                    user=user,
-                    event_type=StorageItemEventType.ADDED,
-                )
-                for item in items
+                _event(item, user, StorageItemEventType.ADDED) for item in items
             )
 
 
@@ -406,9 +435,8 @@ class StorageItemUpdateView(FormView):
     def get_initial(self):
         initial = super().get_initial()
         self.storage_item = get_object_or_404(
-            StorageItem.objects.select_related("vintage__wine"),
+            visible_stock(self.request.user).select_related("vintage__wine"),
             pk=self.kwargs["pk"],
-            user=self.request.user,
         )
         initial.update(model_to_dict(self.storage_item))
         return initial
@@ -469,11 +497,12 @@ class StorageItemUpdateView(FormView):
                 storage.free_slots(exclude_item=storage_item)
             ):
                 raise SlotConflictError
+            if storage.cellar_id != storage_item.storage.cellar_id:
+                add_wine_to_cellar(storage_item.vintage.wine, storage.cellar, user)
             storage_item.storage = storage
             storage_item.row = row
             storage_item.column = column
             storage_item.price = cleaned_data.get("price")
-            storage_item.user = user
             storage_item.save()
 
 
@@ -488,23 +517,14 @@ class StorageItemDeleteView(DeleteView):
         return reverse_lazy("wine-detail", kwargs={"pk": self.object.vintage.wine.pk})
 
     def get_queryset(self):
-        qs = super().get_queryset()
-        return qs.filter(user=self.request.user, deleted=False)
+        return visible_stock(self.request.user).filter(deleted=False)
 
     def form_valid(self, form):
         self.object = self.get_object()
         with transaction.atomic():
             self.object.deleted = True
             self.object.save(update_fields=["deleted"])
-            StorageItemEvent.objects.create(
-                storage_item=self.object,
-                wine=self.object.vintage.wine,
-                wine_name=self.object.vintage.wine.name,
-                vintage=self.object.vintage,
-                vintage_year=self.object.vintage.year,
-                user=self.request.user,
-                event_type=StorageItemEventType.REMOVED,
-            )
+            _event(self.object, self.request.user, StorageItemEventType.REMOVED).save()
         return redirect(self.get_success_url())
 
 
@@ -514,9 +534,8 @@ class StorageItemOpenView(FormView):
 
     def get_object(self):
         return get_object_or_404(
-            StorageItem,
+            visible_stock(self.request.user),
             pk=self.kwargs["pk"],
-            user=self.request.user,
             deleted=False,
             opened=False,
         )
@@ -543,16 +562,9 @@ class StorageItemOpenView(FormView):
                     days=form.cleaned_data["drink_in_days"]
                 )
             self.object.save(update_fields=["opened", "opened_note", "drink_by"])
-            StorageItemEvent.objects.create(
-                storage_item=self.object,
-                wine=self.object.vintage.wine,
-                wine_name=self.object.vintage.wine.name,
-                vintage=self.object.vintage,
-                vintage_year=self.object.vintage.year,
-                user=self.request.user,
-                event_type=StorageItemEventType.OPENED,
-                note=note,
-            )
+            _event(
+                self.object, self.request.user, StorageItemEventType.OPENED, note
+            ).save()
         return redirect(self.get_success_url())
 
 
@@ -567,7 +579,7 @@ class StorageItemConsumeView(DeleteView):
         return reverse_lazy("wine-detail", kwargs={"pk": self.object.vintage.wine.pk})
 
     def get_queryset(self):
-        return super().get_queryset().filter(user=self.request.user, deleted=False)
+        return visible_stock(self.request.user).filter(deleted=False)
 
     def form_valid(self, form):
         self.object = self.get_object()
@@ -575,15 +587,7 @@ class StorageItemConsumeView(DeleteView):
             self.object.opened = True
             self.object.deleted = True
             self.object.save(update_fields=["opened", "deleted"])
-            StorageItemEvent.objects.create(
-                storage_item=self.object,
-                wine=self.object.vintage.wine,
-                wine_name=self.object.vintage.wine.name,
-                vintage=self.object.vintage,
-                vintage_year=self.object.vintage.year,
-                user=self.request.user,
-                event_type=StorageItemEventType.CONSUMED,
-            )
+            _event(self.object, self.request.user, StorageItemEventType.CONSUMED).save()
         return redirect(self.get_success_url())
 
 
@@ -598,11 +602,7 @@ class StorageItemUndoOpenView(DeleteView):
         return reverse_lazy("wine-detail", kwargs={"pk": self.object.vintage.wine.pk})
 
     def get_queryset(self):
-        return (
-            super()
-            .get_queryset()
-            .filter(user=self.request.user, deleted=False, opened=True)
-        )
+        return visible_stock(self.request.user).filter(deleted=False, opened=True)
 
     def form_valid(self, form):
         self.object = self.get_object()
@@ -611,15 +611,9 @@ class StorageItemUndoOpenView(DeleteView):
             self.object.opened_note = None
             self.object.drink_by = None
             self.object.save(update_fields=["opened", "opened_note", "drink_by"])
-            StorageItemEvent.objects.create(
-                storage_item=self.object,
-                wine=self.object.vintage.wine,
-                wine_name=self.object.vintage.wine.name,
-                vintage=self.object.vintage,
-                vintage_year=self.object.vintage.year,
-                user=self.request.user,
-                event_type=StorageItemEventType.UNDO_OPEN,
-            )
+            _event(
+                self.object, self.request.user, StorageItemEventType.UNDO_OPEN
+            ).save()
         return redirect(self.get_success_url())
 
 
@@ -630,12 +624,16 @@ class StorageItemHistoryView(ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        qs = super().get_queryset()
         return (
-            qs.filter(user=self.request.user)
-            .select_related("storage_item__storage", "wine")
+            visible_events(self.request.user, getattr(self.request, "cellar", None))
+            .select_related("storage_item__storage", "wine", "created_by", "cellar")
             .order_by("-created")
         )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["show_cellar"] = len(getattr(self.request, "cellars", [])) > 1
+        return context
 
 
 def _adjacent(r1, c1, r2, c2, max_cols):
@@ -720,16 +718,13 @@ def _shift_toward(storage, start_row, start_col, end_row, end_col, *, forward):
 
 class StorageItemSwapView(View):
     def post(self, request):
-        source = get_object_or_404(
-            StorageItem, pk=request.POST.get("item1"), user=request.user, deleted=False
-        )
+        stock = visible_stock(request.user)
+        source = get_object_or_404(stock, pk=request.POST.get("item1"), deleted=False)
 
         target_id = request.POST.get("item2")
         target = None
         if target_id:
-            target = get_object_or_404(
-                StorageItem, pk=target_id, user=request.user, deleted=False
-            )
+            target = get_object_or_404(stock, pk=target_id, deleted=False)
             if source.storage_id != target.storage_id:
                 return JsonResponse(
                     {"ok": False, "error": "Cannot move between different storages."},
