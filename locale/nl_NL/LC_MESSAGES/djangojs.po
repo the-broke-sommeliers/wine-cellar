@@ -1,0 +1,114 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Wine Cellar\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 13:11+0100\n"
+"PO-Revision-Date: 2026-11-29 13:11+0100\n"
+"Last-Translator: \n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: wine_cellar/static/ai_generate.js:1 wine_cellar/static/wine_upload_ai.js:1
+msgid "The AI request failed."
+msgstr "Het AI-verzoek is mislukt."
+
+#: wine_cellar/static/ai_generate.js:1 wine_cellar/static/wine_upload_ai.js:1
+msgid "This is taking longer than expected. Please try again in a few minutes."
+msgstr "Dit duurt langer dan verwacht. Probeer het over enkele minuten opnieuw."
+
+#: wine_cellar/static/ai_generate.js:1
+msgid "Asking the AI… this can take a moment."
+msgstr "De AI wordt geraadpleegd… dit kan even duren."
+
+#: wine_cellar/static/ai_generate.js:1
+msgid "Could not start the AI request."
+msgstr "Het AI-verzoek kon niet worden gestart."
+
+#: wine_cellar/static/image_preview.js:1
+msgid "Clear Image"
+msgstr "Afbeelding wissen"
+
+#: wine_cellar/static/image_preview.js:1
+msgid "Restore image"
+msgstr "Afbeelding herstellen"
+
+#: wine_cellar/static/maps.js:2 wine_cellar/static/react_choose_point.js:2
+msgctxt "Singular"
+msgid "Country"
+msgstr "Land"
+
+#: wine_cellar/static/maps.js:2 wine_cellar/static/react_choose_point.js:2
+msgid "Picture of a wine bottle."
+msgstr "Afbeelding van een wijnfles."
+
+#: wine_cellar/static/maps.js:2 wine_cellar/static/react_choose_point.js:2
+msgid "Vintage"
+msgstr "Jaargang"
+
+#: wine_cellar/static/maps.js:2 wine_cellar/static/react_choose_point.js:2
+msgid "Stock"
+msgstr "Voorraad"
+
+#: wine_cellar/static/maps.js:2
+msgid "Loading your wines…"
+msgstr "Uw wijnen laden…"
+
+#: wine_cellar/static/maps.js:2
+msgid "Updating…"
+msgstr "Bijwerken…"
+
+#: wine_cellar/static/maps.js:2
+msgid "Couldn't load your wines. Please try again."
+msgstr "Uw wijnen konden niet worden geladen. Probeer het opnieuw."
+
+#: wine_cellar/static/maps.js:2
+msgid "No wines match your filters"
+msgstr "Geen wijnen voldoen aan uw filters"
+
+#: wine_cellar/static/stock_add.js:1
+#, javascript-format
+msgid "%s bottle selected"
+msgid_plural "%s bottles selected"
+msgstr[0] "%s fles geselecteerd"
+msgstr[1] "%s flessen geselecteerd"
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Uploading your photos…"
+msgstr "Uw foto's uploaden…"
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Analyzing your label with AI… this can take up to a minute."
+msgstr "Uw etiket wordt met AI geanalyseerd… dit kan een minuut duren."
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Reading the menu with AI… this can take up to a minute."
+msgstr "Het menu wordt met AI gelezen… dit kan een minuut duren."
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Wine identified — now refining its location…"
+msgstr "Wijn herkend — de locatie wordt verfijnd…"
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Wine identified — now confirming its country of origin…"
+msgstr "Wijn herkend — het land van herkomst wordt bevestigd…"
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Wine identified — now confirming its type…"
+msgstr "Wijn herkend — de wijnsoort wordt bevestigd…"
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Wine identified — now confirming its sweetness…"
+msgstr "Wijn herkend — de zoetheid wordt bevestigd…"
+
+#: wine_cellar/static/wine_upload_ai.js:1
+msgid "Could not upload the images. Please try again."
+msgstr "De afbeeldingen konden niet worden geüpload. Probeer het opnieuw."
