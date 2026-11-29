@@ -27,7 +27,7 @@
 }
 
 .form {
-  input:not([type="checkbox"]):not([type="file"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   select,
   textarea {
     width: 100%;
@@ -76,6 +76,13 @@
 
   label {
     display: block;
+  }
+
+  label:has(> input[type="radio"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
   }
 
   .form-hint {
