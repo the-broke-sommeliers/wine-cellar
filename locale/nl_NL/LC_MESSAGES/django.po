@@ -532,6 +532,10 @@ msgstr "Instellingen"
 msgid "General"
 msgstr "Algemeen"
 
+#: wine_cellar/apps/user/whats_new.py:27
+msgid "Wine Cellar is now available in Dutch."
+msgstr "Wine Cellar is nu beschikbaar in het Nederlands."
+
 #: wine_cellar/apps/user/whats_new.py:29
 msgid ""
 "You can now add a wine from a photo of a menu or wine list. Optionally tell "
