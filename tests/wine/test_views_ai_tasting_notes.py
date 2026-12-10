@@ -49,7 +49,7 @@ def vintage(user, wine_factory, vintage_factory, grape_factory, region_factory):
 def test_generate_saves_notes_and_poll_returns_them(
     mock_completion, client, user, vintage, user_settings_factory
 ):
-    user_settings_factory(user=user, language="de-DE")
+    user_settings_factory(user=user, language="nl-NL")
     mock_completion.return_value = _mock_response("  Ruby red, rose and tar.  ")
     client.force_login(user)
     generate_url, poll_url, _ = _urls(vintage)
@@ -73,7 +73,7 @@ def test_generate_saves_notes_and_poll_returns_them(
         "Italy",
         "2016",
         "14.5%",
-        "Write in German",
+        "Write in Dutch",
     ):
         assert expected in prompt
 

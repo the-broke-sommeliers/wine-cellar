@@ -15,7 +15,7 @@ def test_user_settings_page(client, user):
     assertTemplateUsed(response=r, template_name="settings.html")
 
     data = {
-        "language": "de-DE",
+        "language": "nl-NL",
         "currency": "EUR",
         "max_wines_per_row": 0,
         "notifications": True,
@@ -24,7 +24,7 @@ def test_user_settings_page(client, user):
     assert r.status_code == HTTPStatus.OK
     assertRedirects(response=r, expected_url=reverse("user-settings"))
     user_settings = user.user_settings
-    assert user_settings.language == "de-DE"
+    assert user_settings.language == "nl-NL"
     assert user_settings.currency == "EUR"
     assert user_settings.notifications
 
