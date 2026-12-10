@@ -23,6 +23,12 @@ class WhatsNewRelease:
 # Not every release needs an entry, only ones with user-facing highlights.
 WHATS_NEW_RELEASES = [
     WhatsNewRelease(
+        version="0.16.1",
+        items=[
+            _("Wine Cellar is now available in Dutch."),
+        ],
+    ),
+    WhatsNewRelease(
         version="0.16.0",
         items=[
             _(

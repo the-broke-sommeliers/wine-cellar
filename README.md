@@ -40,3 +40,4 @@ The project is translated on transifex. If you want to help translating you shou
 Currently translated languages are:
 - German
 - French
+- Dutch

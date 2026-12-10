@@ -1,0 +1,1807 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Wine Cellar\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 13:11+0100\n"
+"PO-Revision-Date: 2026-11-29 13:11+0100\n"
+"Last-Translator: \n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: wine_cellar/apps/storage/forms.py:14
+msgid "Storage Name"
+msgstr "Naam van de opslag"
+
+#: wine_cellar/apps/storage/forms.py:15 wine_cellar/apps/storage/forms.py:79
+msgid "Enter the name of the storage."
+msgstr "Voer de naam van de opslag in."
+
+#: wine_cellar/apps/storage/forms.py:19
+msgid "Storage Description"
+msgstr "Omschrijving van de opslag"
+
+#: wine_cellar/apps/storage/forms.py:20
+msgid "Enter a description of the storage."
+msgstr "Voer een omschrijving van de opslag in."
+
+#: wine_cellar/apps/storage/forms.py:24
+#: wine_cellar/apps/storage/templates/storage_detail.html:34
+#: wine_cellar/apps/storage/templates/storage_list.html:22
+#: wine_cellar/apps/wine/templates/wine_detail.html:313
+msgid "Location"
+msgstr "Locatie"
+
+#: wine_cellar/apps/storage/forms.py:25
+msgid "Enter the location of the storage."
+msgstr "Voer de locatie van de opslag in."
+
+#: wine_cellar/apps/storage/forms.py:30
+msgid "Number of Rows"
+msgstr "Aantal rijen"
+
+#: wine_cellar/apps/storage/forms.py:31
+msgid "Enter the number of rows in the storage."
+msgstr "Voer het aantal rijen in de opslag in."
+
+#: wine_cellar/apps/storage/forms.py:36
+msgid "Number of Columns"
+msgstr "Aantal kolommen"
+
+#: wine_cellar/apps/storage/forms.py:37
+msgid "Enter the number of columns in the storage."
+msgstr "Voer het aantal kolommen in de opslag in."
+
+#: wine_cellar/apps/storage/forms.py:41
+msgid "Show Columns First"
+msgstr "Kolommen eerst weergeven"
+
+#: wine_cellar/apps/storage/forms.py:43
+msgid ""
+"Group the storage view by column instead of row, e.g. if you organize by "
+"column rather than by shelf."
+msgstr ""
+"Groepeer de opslagweergave op kolom in plaats van rij, bijvoorbeeld als u "
+"per kolom ordent in plaats van per plank."
+
+#: wine_cellar/apps/storage/forms.py:50
+msgid "Show Row Labels"
+msgstr "Rijlabels weergeven"
+
+#: wine_cellar/apps/storage/forms.py:51
+msgid "Display and allow naming individual rows (e.g. \"Top Shelf\")."
+msgstr "Afzonderlijke rijen weergeven en een naam geven (bijv. \"Bovenste plank\")."
+
+#: wine_cellar/apps/storage/forms.py:56
+msgid "Show Column Labels"
+msgstr "Kolomlabels weergeven"
+
+#: wine_cellar/apps/storage/forms.py:57
+msgid "Display and allow naming individual columns (e.g. \"Left Bin\")."
+msgstr "Afzonderlijke kolommen weergeven en een naam geven (bijv. \"Linker vak\")."
+
+#: wine_cellar/apps/storage/forms.py:74 wine_cellar/apps/wine/forms.py:209
+#: wine_cellar/apps/wine/forms.py:489
+#, python-format
+msgid "Enter the price of the bottle in %(currency)s."
+msgstr "Voer de prijs van de fles in %(currency)s in."
+
+#: wine_cellar/apps/storage/forms.py:85
+msgid "Quantity"
+msgstr "Aantal"
+
+#: wine_cellar/apps/storage/forms.py:86
+msgid "How many bottles to add."
+msgstr "Hoeveel flessen wilt u toevoegen?"
+
+#: wine_cellar/apps/storage/forms.py:102 wine_cellar/apps/storage/forms.py:111
+msgid "Invalid slot selection."
+msgstr "Ongeldige vakselectie."
+
+#: wine_cellar/apps/storage/forms.py:116
+msgid "The same slot was selected more than once."
+msgstr "Hetzelfde vak is meer dan één keer geselecteerd."
+
+#: wine_cellar/apps/storage/forms.py:135
+msgid "Select at least one slot."
+msgstr "Selecteer ten minste één vak."
+
+#: wine_cellar/apps/storage/forms.py:140 wine_cellar/apps/storage/views.py:347
+msgid "One or more of the selected slots are no longer free. Please reselect."
+msgstr "Een of meer geselecteerde vakken zijn niet meer vrij. Selecteer opnieuw."
+
+#: wine_cellar/apps/storage/forms.py:150
+msgid "The selected storage has no rows or columns."
+msgstr "De geselecteerde opslag heeft geen rijen of kolommen."
+
+#: wine_cellar/apps/storage/forms.py:155
+msgid "Select a slot for this bottle."
+msgstr "Selecteer een vak voor deze fles."
+
+#: wine_cellar/apps/storage/forms.py:163
+#, python-format
+msgid ""
+"The selected slot (row: %(row)s, column: %(column)s) is already occupied in "
+"the storage."
+msgstr ""
+"Het geselecteerde vak (rij: %(row)s, kolom: %(column)s) is al bezet in de "
+"opslag."
+
+#: wine_cellar/apps/storage/forms.py:174
+msgid "Note"
+msgstr "Notitie"
+
+#: wine_cellar/apps/storage/forms.py:177
+msgid "Why are you opening this bottle? (e.g. birthday dinner)"
+msgstr "Waarom opent u deze fles? (bijv. verjaardagsdiner)"
+
+#: wine_cellar/apps/storage/forms.py:180
+msgid "Drink Reminder"
+msgstr "Drinkherinnering"
+
+#: wine_cellar/apps/storage/forms.py:184
+msgid "Send a reminder to drink the rest of this bottle by this many days."
+msgstr "Stuur een herinnering om de rest van deze fles binnen dit aantal dagen te drinken."
+
+#: wine_cellar/apps/storage/models.py:9
+#: wine_cellar/apps/storage/templates/storage_detail.html:73
+#: wine_cellar/apps/storage/templates/storage_detail.html:75
+#: wine_cellar/apps/storage/templates/storage_item_history.html:37
+#: wine_cellar/apps/storage/templates/storage_labels.html:30
+#: wine_cellar/apps/wine/templates/wine_detail.html:314
+msgid "Row"
+msgstr "Rij"
+
+#: wine_cellar/apps/storage/models.py:10
+#: wine_cellar/apps/storage/templates/storage_detail.html:72
+#: wine_cellar/apps/storage/templates/storage_detail.html:76
+#: wine_cellar/apps/storage/templates/storage_labels.html:32
+msgid "Column"
+msgstr "Kolom"
+
+#: wine_cellar/apps/storage/models.py:151
+msgid "Added"
+msgstr "Toegevoegd"
+
+#: wine_cellar/apps/storage/models.py:152
+#: wine_cellar/apps/storage/templates/storage_detail.html:110
+#: wine_cellar/apps/storage/templates/storage_detail.html:136
+#: wine_cellar/apps/wine/templates/wine_detail.html:326
+#: wine_cellar/apps/wine/templates/wine_detail.html:346
+msgid "Opened"
+msgstr "Geopend"
+
+#: wine_cellar/apps/storage/models.py:153
+msgid "Consumed"
+msgstr "Gedronken"
+
+#: wine_cellar/apps/storage/models.py:154
+msgid "Removed"
+msgstr "Verwijderd"
+
+#: wine_cellar/apps/storage/models.py:155
+msgid "Opening Undone"
+msgstr "Openen ongedaan gemaakt"
+
+#: wine_cellar/apps/storage/models.py:156
+msgid "Wine Added"
+msgstr "Wijn toegevoegd"
+
+#: wine_cellar/apps/storage/models.py:157
+msgid "Wine Removed"
+msgstr "Wijn verwijderd"
+
+#: wine_cellar/apps/storage/models.py:158
+msgid "Vintage Removed"
+msgstr "Jaargang verwijderd"
+
+#: wine_cellar/apps/storage/templates/stock_add.html:12
+msgid "Edit Bottle"
+msgstr "Fles bewerken"
+
+#: wine_cellar/apps/storage/templates/stock_add.html:14
+msgid "Add Bottle"
+msgstr "Fles toevoegen"
+
+#: wine_cellar/apps/storage/templates/stock_add.html:18
+#: wine_cellar/apps/wine/templates/vintage_ai_tasting_notes_form.html:7
+#: wine_cellar/apps/wine/templates/vintage_confirm_delete.html:16
+#: wine_cellar/apps/wine/templates/wine_detail.html:19
+#: wine_cellar/apps/wine/templates/wine_edit.html:36
+msgid "N/V"
+msgstr "Z.j."
+
+#: wine_cellar/apps/storage/templates/stock_add.html:21
+#, python-format
+msgid "Edit Bottle — %(wine)s (%(year)s)"
+msgstr "Fles bewerken — %(wine)s (%(year)s)"
+
+#: wine_cellar/apps/storage/templates/stock_add.html:23
+#, python-format
+msgid "Add Bottle — %(wine)s (%(year)s)"
+msgstr "Fles toevoegen — %(wine)s (%(year)s)"
+
+#: wine_cellar/apps/storage/templates/stock_add.html:49
+msgid "Auto-fill"
+msgstr "Automatisch vullen"
+
+#: wine_cellar/apps/storage/templates/stock_add.html:57
+msgid "Only as many free slots as are available were selected."
+msgstr "Er zijn alleen zoveel vrije vakken geselecteerd als beschikbaar zijn."
+
+#: wine_cellar/apps/storage/templates/stock_add.html:74
+#: wine_cellar/apps/storage/templates/storage_create.html:35
+#: wine_cellar/apps/storage/templates/storage_edit.html:30
+#: wine_cellar/apps/storage/templates/storage_labels.html:51
+#: wine_cellar/apps/user/templates/settings.html:34
+#: wine_cellar/apps/wine/templates/vintage_ai_tasting_notes_form.html:27
+#: wine_cellar/apps/wine/templates/vintage_form.html:55
+#: wine_cellar/apps/wine/templates/wine_edit.html:53
+msgid "Save"
+msgstr "Opslaan"
+
+#: wine_cellar/apps/storage/templates/stock_consume.html:4
+#: wine_cellar/apps/storage/templates/stock_consume.html:7
+#: wine_cellar/apps/storage/templates/stock_consume.html:31
+#: wine_cellar/apps/storage/templates/storage_detail.html:127
+#: wine_cellar/apps/wine/templates/wine_detail.html:338
+msgid "Finish Bottle"
+msgstr "Fles opmaken"
+
+#: wine_cellar/apps/storage/templates/stock_consume.html:17
+#, python-format
+msgid ""
+"Are you sure you have finished the bottle \"%(name)s\" from \"%(storage)s\"? "
+"It will be marked as consumed in your history."
+msgstr ""
+"Weet u zeker dat u de fles \"%(name)s\" uit \"%(storage)s\" heeft "
+"opgemaakt? Deze wordt in uw geschiedenis als gedronken gemarkeerd."
+
+#: wine_cellar/apps/storage/templates/stock_consume.html:24
+#: wine_cellar/apps/storage/templates/stock_consume.html:27
+#: wine_cellar/apps/storage/templates/stock_open.html:33
+#: wine_cellar/apps/storage/templates/stock_open.html:36
+#: wine_cellar/apps/storage/templates/stock_undo_open.html:24
+#: wine_cellar/apps/storage/templates/stock_undo_open.html:27
+#: wine_cellar/apps/storage/templates/storage_confirm_delete.html:28
+#: wine_cellar/apps/storage/templates/storage_item_confirm_delete.html:23
+#: wine_cellar/apps/wine/templates/vintage_confirm_delete.html:34
+#: wine_cellar/apps/wine/templates/wine_confirm_delete.html:23
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: wine_cellar/apps/storage/templates/stock_open.html:4
+#: wine_cellar/apps/storage/templates/stock_open.html:7
+#: wine_cellar/apps/storage/templates/stock_open.html:40
+msgid "Open Bottle"
+msgstr "Fles openen"
+
+#: wine_cellar/apps/storage/templates/stock_undo_open.html:4
+#: wine_cellar/apps/storage/templates/stock_undo_open.html:7
+#: wine_cellar/apps/storage/templates/stock_undo_open.html:31
+#: wine_cellar/apps/storage/templates/storage_detail.html:125
+#: wine_cellar/apps/wine/templates/wine_detail.html:336
+msgid "Undo Opening"
+msgstr "Openen ongedaan maken"
+
+#: wine_cellar/apps/storage/templates/stock_undo_open.html:17
+#, python-format
+msgid ""
+"Mark \"%(name)s\" as sealed again? This will clear the drink reminder and "
+"opening note."
+msgstr ""
+"Wilt u \"%(name)s\" weer als ongeopend markeren? De drinkherinnering en "
+"openingsnotitie worden dan verwijderd."
+
+#: wine_cellar/apps/storage/templates/storage_confirm_delete.html:4
+#: wine_cellar/apps/storage/templates/storage_confirm_delete.html:7
+msgid "Delete Storage"
+msgstr "Opslag verwijderen"
+
+#: wine_cellar/apps/storage/templates/storage_confirm_delete.html:17
+#, python-format
+msgid ""
+"Do you really want to permanently delete the storage \"%(name)s\"? This "
+"action cannot be undone."
+msgstr ""
+"Weet u zeker dat u de opslaglocatie \"%(name)s\" definitief wilt verwijderen? "
+"Deze actie kan niet ongedaan worden gemaakt."
+
+#: wine_cellar/apps/storage/templates/storage_confirm_delete.html:31
+#: wine_cellar/apps/storage/templates/storage_item_confirm_delete.html:26
+#: wine_cellar/apps/storage/templates/storage_list.html:42
+#: wine_cellar/apps/wine/templates/includes/edit_delete_buttons.html:3
+#: wine_cellar/apps/wine/templates/vintage_confirm_delete.html:37
+#: wine_cellar/apps/wine/templates/wine_confirm_delete.html:26
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: wine_cellar/apps/storage/templates/storage_create.html:9
+#: wine_cellar/apps/storage/templates/storage_create.html:12
+#: wine_cellar/apps/storage/templates/storage_list.html:13
+msgid "Add Storage"
+msgstr "Opslag toevoegen"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:11
+msgid "Overview"
+msgstr "Overzicht"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:19
+msgid "Bottles"
+msgstr "Flessen"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:24
+msgid "Capacity"
+msgstr "Capaciteit"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:29
+msgid "Grid"
+msgstr "Raster"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:39
+msgid "Description"
+msgstr "Omschrijving"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:49
+msgid "Contents"
+msgstr "Inhoud"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:52
+#: wine_cellar/apps/storage/templates/storage_detail.html:53
+#: wine_cellar/apps/storage/templates/storage_labels.html:5
+#: wine_cellar/apps/storage/templates/storage_labels.html:13
+msgid "Name Rows"
+msgstr "Rijen benoemen"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:57
+#: wine_cellar/apps/storage/templates/storage_detail.html:58
+#: wine_cellar/apps/storage/templates/storage_labels.html:7
+#: wine_cellar/apps/storage/templates/storage_labels.html:15
+msgid "Name Columns"
+msgstr "Kolommen benoemen"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:70
+msgid "Wine"
+msgstr "Wijn"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:78
+#: wine_cellar/apps/wine/templates/wine_detail.html:316
+msgid "Drink by"
+msgstr "Drinken vóór"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:121
+#: wine_cellar/apps/storage/templates/storage_list.html:41
+#: wine_cellar/apps/wine/templates/includes/ai_box.html:23
+#: wine_cellar/apps/wine/templates/includes/edit_delete_buttons.html:2
+#: wine_cellar/apps/wine/templates/wine_detail.html:332
+msgid "Edit"
+msgstr "Bewerken"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:123
+#: wine_cellar/apps/wine/templates/wine_detail.html:334
+msgid "Open"
+msgstr "Openen"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:128
+#: wine_cellar/apps/wine/templates/includes/ai_box.html:31
+#: wine_cellar/apps/wine/templates/wine_detail.html:339
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: wine_cellar/apps/storage/templates/storage_detail.html:140
+#: wine_cellar/apps/storage/templates/storage_item_history.html:48
+msgid "No wines here yet."
+msgstr "Hier staan nog geen wijnen."
+
+#: wine_cellar/apps/storage/templates/storage_edit.html:9
+#: wine_cellar/apps/storage/templates/storage_edit.html:12
+msgid "Edit Storage"
+msgstr "Opslag bewerken"
+
+#: wine_cellar/apps/storage/templates/storage_item_confirm_delete.html:4
+#: wine_cellar/apps/storage/templates/storage_item_confirm_delete.html:7
+msgid "Delete Bottle"
+msgstr "Fles verwijderen"
+
+#: wine_cellar/apps/storage/templates/storage_item_confirm_delete.html:17
+#, python-format
+msgid ""
+"Are you sure you want to take the bottle \"%(name)s\" out of "
+"\"%(storage)s\"? This will remove it from your cellar inventory."
+msgstr ""
+"Weet u zeker dat u de fles \"%(name)s\" uit \"%(storage)s\" wilt halen? "
+"Deze wordt uit de voorraad van uw kelder verwijderd."
+
+#: wine_cellar/apps/storage/templates/storage_item_history.html:4
+#: wine_cellar/apps/storage/templates/storage_item_history.html:11
+#: wine_cellar/apps/storage/templates/storage_list.html:14
+msgid "History"
+msgstr "Geschiedenis"
+
+#: wine_cellar/apps/storage/templates/storage_item_history.html:12
+msgid "Back to Storages"
+msgstr "Terug naar opslaglocaties"
+
+#: wine_cellar/apps/storage/templates/storage_item_history.html:37
+#: wine_cellar/apps/wine/templates/wine_detail.html:315
+msgid "Cell"
+msgstr "Vak"
+
+#: wine_cellar/apps/storage/templates/storage_labels.html:42
+msgid "This storage has no grid to name yet."
+msgstr "Deze opslag heeft nog geen raster om te benoemen."
+
+#: wine_cellar/apps/storage/templates/storage_labels.html:50
+msgid "Back to Storage"
+msgstr "Terug naar opslag"
+
+#: wine_cellar/apps/storage/templates/storage_list.html:4
+msgid "Storages"
+msgstr "Opslaglocaties"
+
+#: wine_cellar/apps/storage/templates/storage_list.html:11
+msgid "Your Storages"
+msgstr "Uw opslaglocaties"
+
+#: wine_cellar/apps/storage/templates/storage_list.html:21
+msgid "Name"
+msgstr "Naam"
+
+#: wine_cellar/apps/storage/templates/storage_list.html:23
+msgid "Slots"
+msgstr "Vakken"
+
+#: wine_cellar/apps/storage/templates/storage_list.html:49
+msgid "No storages yet."
+msgstr "Er zijn nog geen opslaglocaties."
+
+#: wine_cellar/apps/storage/views.py:268
+msgid "You must have at least one storage. Cannot delete the last storage."
+msgstr "U moet ten minste één opslaglocatie hebben. De laatste kan niet worden verwijderd."
+
+#: wine_cellar/apps/storage/views.py:453
+msgid "The selected slot is no longer free. Please reselect."
+msgstr "Het geselecteerde vak is niet meer vrij. Selecteer opnieuw."
+
+#: wine_cellar/apps/user/forms.py:19
+msgid "Language"
+msgstr "Taal"
+
+#: wine_cellar/apps/user/forms.py:20
+msgid "Currency"
+msgstr "Valuta"
+
+#: wine_cellar/apps/user/forms.py:21
+msgid "Wines per Row"
+msgstr "Wijnen per rij"
+
+#: wine_cellar/apps/user/forms.py:22
+msgid "Compact Wine List"
+msgstr "Compacte wijnlijst"
+
+#: wine_cellar/apps/user/forms.py:23
+msgid "Email Notifications"
+msgstr "E-mailmeldingen"
+
+#: wine_cellar/apps/user/forms.py:26
+msgid "The language the site is displayed in."
+msgstr "De taal waarin de website wordt weergegeven."
+
+#: wine_cellar/apps/user/forms.py:27
+msgid "The default currency used for the price of a wine."
+msgstr "De standaardvaluta voor de prijs van een wijn."
+
+#: wine_cellar/apps/user/forms.py:29
+msgid ""
+"The maximum number of wines shown next to each other in the wine list. "
+"Narrower screens may show fewer."
+msgstr ""
+"Het maximumaantal wijnen dat naast elkaar in de wijnlijst wordt weergegeven. "
+"Op smallere schermen kunnen dit er minder zijn."
+
+#: wine_cellar/apps/user/forms.py:33
+msgid ""
+"On wide screens, keep the wine cards at a compact size and center the wine "
+"list instead of using the full width."
+msgstr ""
+"Houd op brede schermen de wijnkaarten compact en centreer de wijnlijst in "
+"plaats van de volledige breedte te gebruiken."
+
+#: wine_cellar/apps/user/forms.py:36
+msgid "Receive email notifications."
+msgstr "Ontvang e-mailmeldingen."
+
+#: wine_cellar/apps/user/models.py:8
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: wine_cellar/apps/user/templates/settings.html:9
+#: wine_cellar/templates/base.html:79 wine_cellar/templates/base.html:122
+msgid "Settings"
+msgstr "Instellingen"
+
+#: wine_cellar/apps/user/templates/settings.html:19
+msgid "General"
+msgstr "Algemeen"
+
+#: wine_cellar/apps/user/whats_new.py:27
+msgid "Wine Cellar is now available in Dutch."
+msgstr "Wine Cellar is nu beschikbaar in het Nederlands."
+
+#: wine_cellar/apps/user/whats_new.py:29
+msgid ""
+"You can now add a wine from a photo of a menu or wine list. Optionally tell "
+"the AI which wine you mean."
+msgstr ""
+"U kunt nu een wijn toevoegen vanaf een foto van een menu of wijnkaart. "
+"U kunt de AI eventueel vertellen welke wijn u bedoelt."
+
+#: wine_cellar/apps/user/whats_new.py:33
+msgid ""
+"The wine list now makes better use of wide screens. Under Settings you can "
+"choose how many wines are shown per row, or keep the list compact."
+msgstr ""
+"De wijnlijst maakt nu beter gebruik van brede schermen. Kies bij Instellingen "
+"hoeveel wijnen per rij worden weergegeven, of houd de lijst compact."
+
+#: wine_cellar/apps/user/whats_new.py:38
+msgid ""
+"Filters on the wine list now apply as soon as you change them, no need to "
+"press the filter button anymore."
+msgstr ""
+"Filters op de wijnlijst worden nu meteen toegepast wanneer u ze wijzigt. "
+"U hoeft niet meer op de filterknop te drukken."
+
+#: wine_cellar/apps/user/whats_new.py:42
+msgid ""
+"Vintages now have their own tasting notes field, and the comment is no "
+"longer limited to 250 characters."
+msgstr ""
+"Jaargangen hebben nu een eigen veld voor proefnotities en de opmerking is "
+"niet langer beperkt tot 250 tekens."
+
+#: wine_cellar/apps/user/whats_new.py:46
+msgid ""
+"The wine's detail page has an AI tasting notes box for each vintage and a "
+"food pairings box for the wine. If AI is set up, Generate fills them in for "
+"you. You can also edit them or paste in notes from any AI tool you like."
+msgstr ""
+"De detailpagina van een wijn heeft nu per jaargang een vak voor AI-proefnotities "
+"en een vak voor wijn-spijscombinaties. Als AI is ingesteld, vult Genereren "
+"deze voor u in. U kunt ze ook bewerken of notities van een AI-tool naar keuze plakken."
+
+#: wine_cellar/apps/user/whats_new.py:57
+msgid ""
+"Adding a wine via AI now checks if you already have it. If a match is found, "
+"you can add it as a new vintage of that wine instead of accidentally "
+"creating a duplicate."
+msgstr ""
+"Bij het toevoegen van een wijn met AI wordt nu gecontroleerd of u deze al "
+"heeft. Als er een overeenkomst wordt gevonden, kunt u de wijn als nieuwe "
+"jaargang toevoegen in plaats van per ongeluk een duplicaat aan te maken."
+
+#: wine_cellar/apps/user/whats_new.py:67
+msgid ""
+"As it's now the season, Federweisser and Federroter are now available as "
+"wine types."
+msgstr ""
+"Omdat het seizoen is aangebroken, zijn Federweisser en Federroter nu "
+"beschikbaar als wijnsoorten."
+
+#: wine_cellar/apps/user/whats_new.py:76
+msgid ""
+"A wine can now have several vintages, so you no longer need a separate entry "
+"for every year. Your existing wines were automatically merged to fit the new "
+"setup. Let us know what you think of the new design."
+msgstr ""
+"Een wijn kan nu meerdere jaargangen hebben. U hoeft dus niet meer voor elk "
+"jaar een aparte wijn toe te voegen. Uw bestaande wijnen zijn automatisch "
+"samengevoegd voor deze nieuwe opzet. Laat ons weten wat u van het nieuwe "
+"ontwerp vindt."
+
+#: wine_cellar/apps/user/whats_new.py:81
+msgid "Added a \"What's New\" screen to highlight notable changes."
+msgstr "Er is een scherm 'Wat is er nieuw' toegevoegd met belangrijke wijzigingen."
+
+#: wine_cellar/apps/user/whats_new.py:83
+msgid ""
+"The map view can now be filtered just like the wine list, and out-of-stock "
+"wines are shown with a distinct marker color."
+msgstr ""
+"De kaartweergave kan nu net als de wijnlijst worden gefilterd. Wijnen die "
+"niet op voorraad zijn, hebben een andere markeerkleur."
+
+#: wine_cellar/apps/wine/emails.py:13
+msgid "Reminder to finish your opened wine(s)"
+msgstr "Herinnering om uw geopende wijn(en) op te maken"
+
+#: wine_cellar/apps/wine/emails.py:25
+msgid "Reminder to drink your wine(s)"
+msgstr "Herinnering om uw wijn(en) te drinken"
+
+#: wine_cellar/apps/wine/fields.py:26
+#, python-format
+msgid "'%(pk)s' is not a valid value."
+msgstr "'%(pk)s' is geen geldige waarde."
+
+#: wine_cellar/apps/wine/filters.py:35
+msgid "Name contains"
+msgstr "Naam bevat"
+
+#: wine_cellar/apps/wine/filters.py:39
+msgid "Show only in stock"
+msgstr "Alleen voorraad weergeven"
+
+#: wine_cellar/apps/wine/filters.py:40
+msgid "No"
+msgstr "Nee"
+
+#: wine_cellar/apps/wine/filters.py:40
+msgid "Yes"
+msgstr "Ja"
+
+#: wine_cellar/apps/wine/filters.py:47 wine_cellar/apps/wine/filters.py:122
+#: wine_cellar/templates/base.html:71 wine_cellar/templates/base.html:114
+msgid "Storage"
+msgstr "Opslag"
+
+#: wine_cellar/apps/wine/filters.py:49 wine_cellar/apps/wine/filters.py:116
+#: wine_cellar/apps/wine/templates/wine_card.html:21
+#: wine_cellar/apps/wine/templates/wine_card.html:24
+#: wine_cellar/apps/wine/templates/wine_detail.html:312
+msgid "Vintage"
+msgstr "Jaargang"
+
+#: wine_cellar/apps/wine/filters.py:52
+msgid "Recently Added"
+msgstr "Onlangs toegevoegd"
+
+#: wine_cellar/apps/wine/filters.py:53
+msgid "Least Recently Added"
+msgstr "Langst geleden toegevoegd"
+
+#: wine_cellar/apps/wine/filters.py:54
+msgid "Name Descending"
+msgstr "Naam aflopend"
+
+#: wine_cellar/apps/wine/filters.py:55
+msgid "Name Ascending"
+msgstr "Naam oplopend"
+
+#: wine_cellar/apps/wine/filters.py:56
+msgid "Youngest First"
+msgstr "Jongste eerst"
+
+#: wine_cellar/apps/wine/filters.py:57
+msgid "Oldest First"
+msgstr "Oudste eerst"
+
+#: wine_cellar/apps/wine/filters.py:58
+#: wine_cellar/apps/wine/templates/wine_card.html:28
+#: wine_cellar/apps/wine/templates/wine_detail.html:229
+msgid "Drink By"
+msgstr "Drinken vóór"
+
+#: wine_cellar/apps/wine/filters.py:59
+msgid "Highest Price (Avg)"
+msgstr "Hoogste prijs (gem.)"
+
+#: wine_cellar/apps/wine/filters.py:60
+msgid "Lowest Price (Avg)"
+msgstr "Laagste prijs (gem.)"
+
+#: wine_cellar/apps/wine/filters.py:62
+msgid "Sorting"
+msgstr "Sorteren"
+
+#: wine_cellar/apps/wine/filters.py:112
+msgid "Name Contains"
+msgstr "Naam bevat"
+
+#: wine_cellar/apps/wine/filters.py:113
+msgid "Wine Type"
+msgstr "Wijnsoort"
+
+#: wine_cellar/apps/wine/filters.py:114
+#: wine_cellar/apps/wine/templates/wine_detail.html:142
+msgid "Attributes"
+msgstr "Kenmerken"
+
+#: wine_cellar/apps/wine/filters.py:115
+#: wine_cellar/apps/wine/templates/wine_detail.html:70
+msgid "Category"
+msgstr "Categorie"
+
+#: wine_cellar/apps/wine/filters.py:117 wine_cellar/apps/wine/forms.py:376
+#: wine_cellar/apps/wine/templates/wine_detail.html:110
+msgid "Vineyard"
+msgstr "Wijngaard"
+
+#: wine_cellar/apps/wine/filters.py:118
+#: wine_cellar/apps/wine/templates/wine_card.html:17
+#: wine_cellar/apps/wine/templates/wine_detail.html:104
+msgid "Grapes"
+msgstr "Druiven"
+
+#: wine_cellar/apps/wine/filters.py:119
+#: wine_cellar/apps/wine/templates/wine_detail.html:158
+msgid "Food Pairings"
+msgstr "Wijn-spijscombinaties"
+
+#: wine_cellar/apps/wine/filters.py:120 wine_cellar/apps/wine/forms.py:646
+msgid "Source"
+msgstr "Herkomst"
+
+#: wine_cellar/apps/wine/filters.py:121
+msgid "Country"
+msgstr "Land"
+
+#: wine_cellar/apps/wine/forms.py:254
+msgid "Enter the name of the wine as indicated on the label."
+msgstr "Voer de naam van de wijn in zoals vermeld op het etiket."
+
+#: wine_cellar/apps/wine/forms.py:259
+msgid "Select the type of wine from the dropdown."
+msgstr "Selecteer de wijnsoort in de keuzelijst."
+
+#: wine_cellar/apps/wine/forms.py:262
+msgid "Sweetness"
+msgstr "Zoetheid"
+
+#: wine_cellar/apps/wine/forms.py:266
+msgid "Select the sweetness level of the wine."
+msgstr "Selecteer de zoetheid van de wijn."
+
+#: wine_cellar/apps/wine/forms.py:274
+msgid "Select the country the wine was produced in as indicated on the label."
+msgstr "Selecteer het land waar de wijn is geproduceerd, zoals vermeld op het etiket."
+
+#: wine_cellar/apps/wine/forms.py:281
+msgid "Enter the name of the region the wine is from."
+msgstr "Voer de naam in van de regio waar de wijn vandaan komt."
+
+#: wine_cellar/apps/wine/forms.py:287
+msgid "Enter the name of the appellation of the wine."
+msgstr "Voer de appellatie van de wijn in."
+
+#: wine_cellar/apps/wine/forms.py:293
+msgid ""
+"Select the location (region, vineyard, site) the wine is from. Click inside "
+"the map to set a marker. The marker can be dragged when pressed."
+msgstr ""
+"Selecteer de locatie (regio, wijngaard, plek) waar de wijn vandaan komt. "
+"Klik op de kaart om een markering te plaatsen. U kunt de markering verslepen."
+
+#: wine_cellar/apps/wine/forms.py:304 wine_cellar/apps/wine/models.py:56
+#: wine_cellar/apps/wine/templates/wine_detail.html:92
+msgid "Size"
+msgstr "Inhoud"
+
+#: wine_cellar/apps/wine/forms.py:306
+msgid "Please enter the volume of bottle or box ect. in liters, e.g. 0.75."
+msgstr "Voer de inhoud van de fles of doos in liters in, bijvoorbeeld 0,75."
+
+#: wine_cellar/apps/wine/forms.py:316 wine_cellar/apps/wine/forms.py:530
+msgid ""
+"Please enter the percentage of alcohol in the wine. This information is "
+"typically found on the label and indicates the strength of the wine."
+msgstr ""
+"Voer het alcoholpercentage van de wijn in. Deze informatie staat meestal "
+"op het etiket en geeft de sterkte van de wijn aan."
+
+#: wine_cellar/apps/wine/forms.py:332 wine_cellar/apps/wine/forms.py:513
+msgid "Vintage Year"
+msgstr "Jaargang"
+
+#: wine_cellar/apps/wine/forms.py:338 wine_cellar/apps/wine/forms.py:519
+msgid ""
+"Enter the year the grapes were harvested to produce the wine. Typically, "
+"vintage years are prominently displayed on wine labels."
+msgstr ""
+"Voer het jaar in waarin de druiven voor deze wijn zijn geoogst. Het "
+"oogstjaar staat meestal duidelijk op het wijnetiket."
+
+#: wine_cellar/apps/wine/forms.py:347
+msgid ""
+"Select or add the grape varieties used to produce the wine. You can select "
+"multiple options if applicable."
+msgstr ""
+"Selecteer of voeg de druivenrassen toe waarmee de wijn is gemaakt. U kunt "
+"meerdere opties selecteren."
+
+#: wine_cellar/apps/wine/forms.py:356
+msgid ""
+"Add any attributes that apply to this wine, such as natural, retsina or "
+"organic."
+msgstr ""
+"Voeg kenmerken van deze wijn toe, zoals natuurwijn, retsina of biologisch."
+
+#: wine_cellar/apps/wine/forms.py:362 wine_cellar/apps/wine/forms.py:566
+msgid "Select the date this wine should be drunk by."
+msgstr "Selecteer de datum waarop deze wijn gedronken moet zijn."
+
+#: wine_cellar/apps/wine/forms.py:371
+msgid ""
+"Enter dishes, cuisines, or ingredients that complement the flavors of this "
+"wine."
+msgstr ""
+"Voer gerechten, keukens of ingrediënten in die goed passen bij de smaken "
+"van deze wijn."
+
+#: wine_cellar/apps/wine/forms.py:380
+msgid "Enter the names of the vineyards which produced the wine."
+msgstr "Voer de namen in van de wijngaarden waar de wijn is geproduceerd."
+
+#: wine_cellar/apps/wine/forms.py:386
+msgid "Where did you get the wine from?"
+msgstr "Waar heeft u de wijn gekocht?"
+
+#: wine_cellar/apps/wine/forms.py:406 wine_cellar/apps/wine/forms.py:547
+msgid ""
+"Enter the barcode number of the wine as indicated on the label or scan using "
+"the button below."
+msgstr ""
+"Voer de barcode van de wijn in zoals vermeld op het etiket, of scan deze "
+"met de knop hieronder."
+
+#: wine_cellar/apps/wine/forms.py:413 wine_cellar/apps/wine/forms.py:578
+msgid "Describe how the wine looks, smells and tastes."
+msgstr "Beschrijf hoe de wijn eruitziet, ruikt en smaakt."
+
+#: wine_cellar/apps/wine/forms.py:419 wine_cellar/apps/wine/forms.py:584
+msgid ""
+"Share your thoughts, tasting experiences, or any anecdotes related to this "
+"wine."
+msgstr ""
+"Deel uw gedachten, proefervaringen of anekdotes over deze wijn."
+
+#: wine_cellar/apps/wine/forms.py:426 wine_cellar/apps/wine/forms.py:573
+msgid "Rate this wine on a scale from 0 to 10."
+msgstr "Beoordeel deze wijn op een schaal van 0 tot 10."
+
+#: wine_cellar/apps/wine/forms.py:431 wine_cellar/apps/wine/forms.py:591
+msgid "Upload a photo of the front of the wine bottle."
+msgstr "Upload een foto van de voorkant van de wijnfles."
+
+#: wine_cellar/apps/wine/forms.py:436 wine_cellar/apps/wine/forms.py:596
+msgid "Upload a photo of the back of the wine bottle."
+msgstr "Upload een foto van de achterkant van de wijnfles."
+
+#: wine_cellar/apps/wine/forms.py:441 wine_cellar/apps/wine/forms.py:601
+msgid "Upload a photo of the front of the bottle label."
+msgstr "Upload een foto van de voorkant van het etiket."
+
+#: wine_cellar/apps/wine/forms.py:446 wine_cellar/apps/wine/forms.py:606
+msgid "Upload a photo of the back of the bottle label."
+msgstr "Upload een foto van de achterkant van het etiket."
+
+#: wine_cellar/apps/wine/forms.py:482 wine_cellar/apps/wine/views.py:415
+#: wine_cellar/apps/wine/views.py:491 wine_cellar/apps/wine/views.py:770
+#: wine_cellar/apps/wine/views.py:828
+msgid "A vintage with this year already exists for this wine."
+msgstr "Er bestaat al een jaargang van deze wijn voor dit jaar."
+
+#: wine_cellar/apps/wine/forms.py:614
+#: wine_cellar/apps/wine/templates/wine_detail.html:255
+msgid "AI Tasting Notes"
+msgstr "AI-proefnotities"
+
+#: wine_cellar/apps/wine/forms.py:616
+msgid ""
+"Edit the text or paste tasting notes from another AI tool. Leave empty to "
+"remove them."
+msgstr ""
+"Bewerk de tekst of plak proefnotities van een andere AI-tool. Laat leeg om "
+"de notities te verwijderen."
+
+#: wine_cellar/apps/wine/forms.py:642
+msgid "Bottle label"
+msgstr "Flesetiket"
+
+#: wine_cellar/apps/wine/forms.py:642
+msgid "Menu / wine list"
+msgstr "Menu / wijnkaart"
+
+#: wine_cellar/apps/wine/forms.py:651
+msgid "Upload an image of the front label."
+msgstr "Upload een afbeelding van de voorkant van het etiket."
+
+#: wine_cellar/apps/wine/forms.py:656
+msgid "Upload an image of the back label."
+msgstr "Upload een afbeelding van de achterkant van het etiket."
+
+#: wine_cellar/apps/wine/forms.py:661
+msgid "Use these images as the wine's front and back photos"
+msgstr "Gebruik deze afbeeldingen als voor- en achterfoto van de wijn"
+
+#: wine_cellar/apps/wine/forms.py:663
+msgid ""
+"If checked, the images uploaded above will be attached to the new wine as "
+"its front and back photos."
+msgstr ""
+"Als u dit aanvinkt, worden de hierboven geüploade afbeeldingen als voor- en "
+"achterfoto aan de nieuwe wijn toegevoegd."
+
+#: wine_cellar/apps/wine/forms.py:670
+msgid "Upload a photo of the menu or wine list."
+msgstr "Upload een foto van het menu of de wijnkaart."
+
+#: wine_cellar/apps/wine/forms.py:675
+msgid "Which wine?"
+msgstr "Welke wijn?"
+
+#: wine_cellar/apps/wine/forms.py:676
+msgid "Which wine on the menu? e.g. '2019 Barolo, Vietti'"
+msgstr "Welke wijn staat op het menu? Bijvoorbeeld '2019 Barolo, Vietti'"
+
+#: wine_cellar/apps/wine/forms.py:684
+msgid "A photo of the menu must be uploaded."
+msgstr "Er moet een foto van het menu worden geüpload."
+
+#: wine_cellar/apps/wine/forms.py:690
+msgid "At least one image (front or back) must be uploaded."
+msgstr "Er moet ten minste één afbeelding (voor- of achterkant) worden geüpload."
+
+#: wine_cellar/apps/wine/models.py:29
+msgid "White"
+msgstr "Wit"
+
+#: wine_cellar/apps/wine/models.py:30
+msgid "Red"
+msgstr "Rood"
+
+#: wine_cellar/apps/wine/models.py:31
+msgid "Rose"
+msgstr "Rosé"
+
+#: wine_cellar/apps/wine/models.py:32
+msgid "Sparkling"
+msgstr "Mousserend"
+
+#: wine_cellar/apps/wine/models.py:33
+msgid "Dessert"
+msgstr "Dessert"
+
+#: wine_cellar/apps/wine/models.py:34
+msgid "Fortified"
+msgstr "Versterkt"
+
+#: wine_cellar/apps/wine/models.py:35
+msgid "Orange"
+msgstr "Oranje"
+
+#: wine_cellar/apps/wine/models.py:36
+msgid "Federweisser"
+msgstr "Federweisser"
+
+#: wine_cellar/apps/wine/models.py:37
+msgid "Federroter"
+msgstr "Federroter"
+
+#: wine_cellar/apps/wine/models.py:41
+msgid "Dry"
+msgstr "Droog"
+
+#: wine_cellar/apps/wine/models.py:42
+msgid "Semi-Dry"
+msgstr "Halfdroog"
+
+#: wine_cellar/apps/wine/models.py:43
+msgid "Medium Sweet"
+msgstr "Halfzoet"
+
+#: wine_cellar/apps/wine/models.py:44
+msgid "Sweet"
+msgstr "Zoet"
+
+#: wine_cellar/apps/wine/models.py:45
+msgid "Feinherb"
+msgstr "Feinherb"
+
+#: wine_cellar/apps/wine/models.py:49
+msgid "Front"
+msgstr "Voorkant"
+
+#: wine_cellar/apps/wine/models.py:50
+#: wine_cellar/apps/wine/templates/vintage_ai_tasting_notes_form.html:23
+#: wine_cellar/apps/wine/templates/vintage_form.html:51
+#: wine_cellar/apps/wine/templates/wine_create.html:130
+msgid "Back"
+msgstr "Achterkant"
+
+#: wine_cellar/apps/wine/models.py:51
+msgid "Label Front"
+msgstr "Etiket voorkant"
+
+#: wine_cellar/apps/wine/models.py:52
+msgid "Label Back"
+msgstr "Etiket achterkant"
+
+#: wine_cellar/apps/wine/models.py:71
+msgid "Grape"
+msgstr "Druif"
+
+#: wine_cellar/apps/wine/models.py:88
+#: wine_cellar/apps/wine/templates/wine_detail.html:80
+msgid "Region"
+msgstr "Regio"
+
+#: wine_cellar/apps/wine/models.py:103
+#: wine_cellar/apps/wine/templates/wine_detail.html:86
+msgid "Appellation"
+msgstr "Appellatie"
+
+#: wine_cellar/apps/wine/models.py:140
+msgid "Food"
+msgstr "Eten"
+
+#: wine_cellar/apps/wine/tasks.py:40
+msgid "The AI request failed. Please try again."
+msgstr "Het AI-verzoek is mislukt. Probeer het opnieuw."
+
+#: wine_cellar/apps/wine/tasks.py:279
+msgid "AI request failed: invalid API key. Please check your configuration."
+msgstr "AI-verzoek mislukt: ongeldige API-sleutel. Controleer de configuratie."
+
+#: wine_cellar/apps/wine/tasks.py:283
+msgid ""
+"AI request failed: rate limit reached. Please wait a moment and try again."
+msgstr "AI-verzoek mislukt: limiet bereikt. Wacht even en probeer het opnieuw."
+
+#: wine_cellar/apps/wine/tasks.py:291
+msgid ""
+"AI service is temporarily unavailable. Please try again in a few minutes."
+msgstr "De AI-dienst is tijdelijk niet beschikbaar. Probeer het over enkele minuten opnieuw."
+
+#: wine_cellar/apps/wine/tasks.py:296
+msgid "AI request timed out. Please try again."
+msgstr "Time-out bij het AI-verzoek. Probeer het opnieuw."
+
+#: wine_cellar/apps/wine/tasks.py:300
+msgid ""
+"Could not connect to the AI service. Please check your network and "
+"configuration."
+msgstr "Kan geen verbinding maken met de AI-dienst. Controleer uw netwerk en configuratie."
+
+#: wine_cellar/apps/wine/tasks.py:305
+msgid "AI request failed. Please try again or check your configuration."
+msgstr "AI-verzoek mislukt. Probeer het opnieuw of controleer de configuratie."
+
+#: wine_cellar/apps/wine/tasks.py:370
+msgid ""
+"Failed to process AI response. Please check the uploaded images and try "
+"again."
+msgstr "De AI-reactie kon niet worden verwerkt. Controleer de geüploade afbeeldingen en probeer het opnieuw."
+
+#: wine_cellar/apps/wine/tasks.py:381
+msgid ""
+"No matching wine found on the menu. Try a clearer photo or a more specific "
+"hint."
+msgstr "Geen overeenkomende wijn op het menu gevonden. Probeer een scherpere foto of een specifiekere aanwijzing."
+
+#: wine_cellar/apps/wine/tasks.py:579
+msgid "This vintage no longer exists."
+msgstr "Deze jaargang bestaat niet meer."
+
+#: wine_cellar/apps/wine/tasks.py:593
+msgid "The AI returned no tasting notes. Please try again."
+msgstr "De AI heeft geen proefnotities gegeven. Probeer het opnieuw."
+
+#: wine_cellar/apps/wine/tasks.py:643
+msgid "This wine no longer exists."
+msgstr "Deze wijn bestaat niet meer."
+
+#: wine_cellar/apps/wine/tasks.py:667
+msgid "The AI returned no food pairings. Please try again."
+msgstr "De AI heeft geen wijn-spijscombinaties gegeven. Probeer het opnieuw."
+
+#: wine_cellar/apps/wine/templates/emails/drink_by_reminder.txt:2
+#, python-format
+msgid ""
+"\n"
+"Hello %(user)s,\n"
+"\n"
+"this is a reminder that the following wines in your cellar should be drunk "
+"soon:\n"
+msgstr ""
+"\n"
+"Hallo %(user)s,\n"
+"\n"
+"dit is een herinnering dat de volgende wijnen in uw kelder binnenkort "
+"gedronken moeten worden:\n"
+
+#: wine_cellar/apps/wine/templates/emails/drink_by_reminder.txt:8
+msgid "drink by"
+msgstr "drinken vóór"
+
+#: wine_cellar/apps/wine/templates/emails/drink_by_reminder.txt:11
+#: wine_cellar/apps/wine/templates/emails/opened_bottle_reminder.txt:11
+msgid "You can find your cellar here:"
+msgstr "U vindt uw wijnkelder hier:"
+
+#: wine_cellar/apps/wine/templates/emails/opened_bottle_reminder.txt:2
+#, python-format
+msgid ""
+"\n"
+"Hello %(user)s,\n"
+"\n"
+"this is a reminder that you have opened bottle(s) that should be finished "
+"soon:\n"
+msgstr ""
+"\n"
+"Hallo %(user)s,\n"
+"\n"
+"dit is een herinnering dat u flessen heeft geopend die binnenkort "
+"opgedronken moeten worden:\n"
+
+#: wine_cellar/apps/wine/templates/emails/opened_bottle_reminder.txt:8
+msgid "finish by"
+msgstr "opmaken vóór"
+
+#: wine_cellar/apps/wine/templates/forms/form_field.html:8
+#: wine_cellar/templates/allauth/elements/field.html:24
+msgid "This field is optional"
+msgstr "Dit veld is optioneel"
+
+#: wine_cellar/apps/wine/templates/forms/form_field.html:8
+#: wine_cellar/templates/allauth/elements/field.html:24
+msgid "(Optional)"
+msgstr "(Optioneel)"
+
+#: wine_cellar/apps/wine/templates/homepage.html:4
+msgid "My Wine Cellar"
+msgstr "Mijn wijnkelder"
+
+#: wine_cellar/apps/wine/templates/homepage.html:14
+msgid "Recorded Wine"
+msgid_plural "Recorded Wines"
+msgstr[0] "Geregistreerde wijn"
+msgstr[1] "Geregistreerde wijnen"
+
+#: wine_cellar/apps/wine/templates/homepage.html:22
+msgid "Wine in Stock"
+msgid_plural "Wines in Stock"
+msgstr[0] "Wijn op voorraad"
+msgstr[1] "Wijnen op voorraad"
+
+#: wine_cellar/apps/wine/templates/homepage.html:30
+msgid "Bottle in Stock"
+msgid_plural "Bottles in Stock"
+msgstr[0] "Fles op voorraad"
+msgstr[1] "Flessen op voorraad"
+
+#: wine_cellar/apps/wine/templates/homepage.html:38
+msgctxt "stats"
+msgid "Country"
+msgid_plural "Countries"
+msgstr[0] "Land"
+msgstr[1] "Landen"
+
+#: wine_cellar/apps/wine/templates/homepage.html:46
+msgid "Total Value in Stock"
+msgstr "Totale waarde van de voorraad"
+
+#: wine_cellar/apps/wine/templates/homepage.html:53
+msgid "Oldest Wine"
+msgstr "Oudste wijn"
+
+#: wine_cellar/apps/wine/templates/homepage.html:60
+msgid "Youngest Wine"
+msgstr "Jongste wijn"
+
+#: wine_cellar/apps/wine/templates/includes/ai_box.html:11
+#: wine_cellar/apps/wine/templates/includes/ai_box.html:18
+msgid "Generate"
+msgstr "Genereren"
+
+#: wine_cellar/apps/wine/templates/includes/ai_box.html:17
+msgid "AI is not configured on this server."
+msgstr "AI is niet geconfigureerd op deze server."
+
+#: wine_cellar/apps/wine/templates/includes/pagination.html:15
+msgid "(current)"
+msgstr "(huidig)"
+
+#: wine_cellar/apps/wine/templates/vintage_ai_tasting_notes_form.html:4
+msgid "Edit AI Tasting Notes"
+msgstr "AI-proefnotities bewerken"
+
+#: wine_cellar/apps/wine/templates/vintage_confirm_delete.html:4
+#: wine_cellar/apps/wine/templates/vintage_confirm_delete.html:7
+#: wine_cellar/apps/wine/templates/wine_detail.html:170
+msgid "Delete Vintage"
+msgstr "Jaargang verwijderen"
+
+#: wine_cellar/apps/wine/templates/vintage_confirm_delete.html:18
+#, python-format
+msgid ""
+"Do you really want to permanently delete the %(year)s vintage of "
+"\"%(wine)s\"? This action cannot be undone."
+msgstr ""
+"Weet u zeker dat u jaargang %(year)s van \"%(wine)s\" definitief wilt "
+"verwijderen? Deze actie kan niet ongedaan worden gemaakt."
+
+#: wine_cellar/apps/wine/templates/vintage_confirm_delete.html:22
+#, python-format
+msgid ""
+"This vintage still has %(counter)s bottle in stock. Deleting it will also "
+"remove that bottle and log it as removed."
+msgid_plural ""
+"This vintage still has %(counter)s bottles in stock. Deleting it will also "
+"remove those bottles and log them as removed."
+msgstr[0] "Deze jaargang heeft nog %(counter)s fles op voorraad. Verwijderen haalt ook die fles weg en registreert deze als verwijderd."
+msgstr[1] "Deze jaargang heeft nog %(counter)s flessen op voorraad. Verwijderen haalt ook die flessen weg en registreert ze als verwijderd."
+
+#: wine_cellar/apps/wine/templates/vintage_form.html:16
+#: wine_cellar/apps/wine/templates/wine_detail.html:169
+msgid "Edit Vintage"
+msgstr "Jaargang bewerken"
+
+#: wine_cellar/apps/wine/templates/vintage_form.html:18
+#: wine_cellar/apps/wine/templates/wine_detail.html:196
+msgid "Add Vintage"
+msgstr "Jaargang toevoegen"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:4
+msgid "Possible existing wine"
+msgstr "Mogelijk bestaande wijn"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:7
+msgid "This might already be in your cellar"
+msgstr "Deze wijn staat mogelijk al in uw kelder"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:15
+msgid ""
+"This looks very similar to a wine you already have - only the capitalization "
+"of the name differs:"
+msgstr ""
+"Deze wijn lijkt sterk op een wijn die u al heeft; alleen het gebruik van "
+"hoofdletters in de naam verschilt:"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:17
+msgid "The details we extracted match a wine you already have:"
+msgstr "De herkende gegevens komen overeen met een wijn die u al heeft:"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:23
+msgid "Is this the same wine?"
+msgstr "Is dit dezelfde wijn?"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:26
+#, python-format
+msgid ""
+"You already have a %(year)s vintage of this wine. Adding another vintage for "
+"that year will fail unless you change the year."
+msgstr ""
+"U heeft al een jaargang %(year)s van deze wijn. Een extra jaargang voor dat "
+"jaar toevoegen lukt alleen als u het jaartal wijzigt."
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:34
+msgid "Yes, add a new vintage to it"
+msgstr "Ja, voeg er een nieuwe jaargang aan toe"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:38
+msgid "No, add as a new wine"
+msgstr "Nee, voeg toe als nieuwe wijn"
+
+#: wine_cellar/apps/wine/templates/wine_ai_existing_match.html:42
+msgid ""
+"If you choose to add it as a new wine, at least one of name, type, size, or "
+"country will need to be different, or saving will fail."
+msgstr ""
+"Als u deze als nieuwe wijn toevoegt, moet ten minste de naam, soort, inhoud "
+"of het land verschillen. Anders kan de wijn niet worden opgeslagen."
+
+#: wine_cellar/apps/wine/templates/wine_card.html:10
+#, python-format
+msgid "Image of a glass of %(type)s wine"
+msgstr "Afbeelding van een glas %(type)s wijn"
+
+#: wine_cellar/apps/wine/templates/wine_card.html:31
+#: wine_cellar/apps/wine/templates/wine_detail.html:234
+msgid "Drink soon"
+msgstr "Binnenkort drinken"
+
+#: wine_cellar/apps/wine/templates/wine_card.html:36
+#, python-format
+msgid "Rating: %(rating)s out of 10"
+msgstr "Beoordeling: %(rating)s van de 10"
+
+#: wine_cellar/apps/wine/templates/wine_card.html:43
+msgid "Stock:"
+msgstr "Voorraad:"
+
+#: wine_cellar/apps/wine/templates/wine_choose_action.html:4
+msgid "Choose how to add a wine"
+msgstr "Kies hoe u een wijn wilt toevoegen"
+
+#: wine_cellar/apps/wine/templates/wine_choose_action.html:12
+msgid "Add Manually"
+msgstr "Handmatig toevoegen"
+
+#: wine_cellar/apps/wine/templates/wine_choose_action.html:13
+msgid "Fill in all details yourself using the step-by-step form."
+msgstr "Vul alle gegevens zelf in met het stapsgewijze formulier."
+
+#: wine_cellar/apps/wine/templates/wine_choose_action.html:17
+msgid "AI Upload"
+msgstr "Uploaden met AI"
+
+#: wine_cellar/apps/wine/templates/wine_choose_action.html:18
+msgid ""
+"Upload a photo of the bottle label or a menu and let AI fill in the details."
+msgstr "Upload een foto van het flesetiket of een menu en laat AI de gegevens invullen."
+
+#: wine_cellar/apps/wine/templates/wine_choose_action.html:23
+msgid ""
+"To use AI-based wine creation a valid AI model and API key need to be "
+"configured. See <a href=\"https://the-broke-sommeliers.github.io/wine-cellar/"
+"setup/deployment/#ai-setup\">the docs</a> for more information."
+msgstr ""
+"Om met AI een wijn aan te maken, moet een geldig AI-model en een API-sleutel "
+"zijn ingesteld. Zie <a href=\"https://the-broke-sommeliers.github.io/wine-cellar/"
+"setup/deployment/#ai-setup\">de documentatie</a> voor meer informatie."
+
+#: wine_cellar/apps/wine/templates/wine_confirm_delete.html:4
+#: wine_cellar/apps/wine/templates/wine_confirm_delete.html:7
+msgid "Delete Wine"
+msgstr "Wijn verwijderen"
+
+#: wine_cellar/apps/wine/templates/wine_confirm_delete.html:17
+#, python-format
+msgid ""
+"Do you really want to permanently delete the wine \"%(name)s\"? This action "
+"cannot be undone."
+msgstr ""
+"Weet u zeker dat u de wijn \"%(name)s\" definitief wilt verwijderen? Deze "
+"actie kan niet ongedaan worden gemaakt."
+
+#: wine_cellar/apps/wine/templates/wine_create.html:16
+msgid "Create Wine"
+msgstr "Wijn aanmaken"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:19
+#: wine_cellar/templates/base.html:62 wine_cellar/templates/base.html:105
+msgid "Add Wine"
+msgstr "Wijn toevoegen"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:37
+#: wine_cellar/apps/wine/templates/wine_detail.html:57
+msgid "Details"
+msgstr "Details"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:48
+msgid "Characteristics"
+msgstr "Kenmerken"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:60
+#: wine_cellar/apps/wine/templates/wine_detail.html:282
+msgid "Origin"
+msgstr "Herkomst"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:71
+msgid "Purchase"
+msgstr "Aankoop"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:84
+msgid "Personal Notes"
+msgstr "Persoonlijke notities"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:96
+msgid "Image"
+msgstr "Afbeelding"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:103
+#: wine_cellar/apps/wine/templates/wine_create.html:113
+#, python-format
+msgid "Photo \"%(name)s\" will be used"
+msgstr "Foto \"%(name)s\" wordt gebruikt"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:136
+msgid "Continue"
+msgstr "Doorgaan"
+
+#: wine_cellar/apps/wine/templates/wine_create.html:141
+msgid "Save and Finish"
+msgstr "Opslaan en voltooien"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:36
+msgid "Picture of a wine bottle"
+msgstr "Afbeelding van een wijnfles"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:41
+msgid "Image carousel controls"
+msgstr "Bediening van de afbeeldingscarrousel"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:45
+#: wine_cellar/apps/wine/templates/wine_detail.html:47
+msgid "Previous image"
+msgstr "Vorige afbeelding"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:50
+#: wine_cellar/apps/wine/templates/wine_detail.html:51
+msgid "Next image"
+msgstr "Volgende afbeelding"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:65
+msgid "Type"
+msgstr "Soort"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:75
+msgctxt "Singular"
+msgid "Country"
+msgstr "Land"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:98
+msgid "ABV Range"
+msgstr "Alcoholpercentage"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:116
+#: wine_cellar/apps/wine/templates/wine_detail.html:173
+msgid "Vintages"
+msgstr "Jaargangen"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:120
+msgid "In Stock"
+msgstr "Op voorraad"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:125
+msgid "Avg Rating"
+msgstr "Gem. beoordeling"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:131
+msgid "Avg Price"
+msgstr "Gem. prijs"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:148
+msgid "Sources"
+msgstr "Bronnen"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:160
+msgid ""
+"Let the AI suggest food pairings based on the wine's details, or add them "
+"yourself with Edit."
+msgstr ""
+"Laat de AI wijn-spijscombinaties voorstellen op basis van de wijngegevens, "
+"of voeg ze zelf toe via Bewerken."
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:162
+msgid "Use Edit to add food pairings."
+msgstr "Gebruik Bewerken om wijn-spijscombinaties toe te voegen."
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:211
+msgid "ABV"
+msgstr "Alcoholpercentage"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:217
+msgid "Rating"
+msgstr "Beoordeling"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:223
+msgid "Price"
+msgstr "Prijs"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:241
+msgid "Average Price"
+msgstr "Gemiddelde prijs"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:248
+msgid "Tasting Notes"
+msgstr "Proefnotities"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:256
+msgid "AI suggestion based on the wine's details, not an actual tasting."
+msgstr "AI-suggestie op basis van de wijngegevens, niet van een echte proeverij."
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:258
+msgid ""
+"Let the AI suggest how this wine probably tastes, based on its details, or "
+"add notes yourself with Edit."
+msgstr ""
+"Laat de AI op basis van de gegevens voorstellen hoe deze wijn waarschijnlijk "
+"smaakt, of voeg zelf notities toe via Bewerken."
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:260
+msgid "Use Edit to paste tasting notes from an AI tool of your choice."
+msgstr "Gebruik Bewerken om proefnotities van een AI-tool naar keuze te plakken."
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:265
+msgid "Comment"
+msgstr "Opmerking"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:273
+msgid "No vintages yet."
+msgstr "Er zijn nog geen jaargangen."
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:292
+msgid "Stock"
+msgstr "Voorraad"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:295
+#, python-format
+msgid ""
+"\n"
+"                                %(counter)s bottle\n"
+"                            "
+msgid_plural ""
+"\n"
+"                                %(counter)s bottles\n"
+"                            "
+msgstr[0] "\n"
+"                                %(counter)s fles\n"
+"                            "
+msgstr[1] "\n"
+"                                %(counter)s flessen\n"
+"                            "
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:304
+msgid "Add"
+msgstr "Toevoegen"
+
+#: wine_cellar/apps/wine/templates/wine_detail.html:349
+msgid "No bottles in stock."
+msgstr "Geen flessen op voorraad."
+
+#: wine_cellar/apps/wine/templates/wine_edit.html:16
+#: wine_cellar/apps/wine/templates/wine_edit.html:19
+msgid "Edit Wine"
+msgstr "Wijn bewerken"
+
+#: wine_cellar/apps/wine/templates/wine_edit.html:38
+#, python-format
+msgid ""
+"The vintage-specific fields below (ABV, barcode, price, drink-by date, "
+"rating, comment) apply only to the %(year)s vintage. Use the Vintages "
+"section on the wine's detail page to edit its other vintages."
+msgstr ""
+"De onderstaande velden voor deze jaargang (alcoholpercentage, barcode, prijs, "
+"uiterste drinkdatum, beoordeling en opmerking) gelden alleen voor jaargang "
+"%(year)s. Bewerk andere jaargangen in het onderdeel Jaargangen op de "
+"detailpagina van de wijn."
+
+#: wine_cellar/apps/wine/templates/wine_list.html:9
+msgid "Wine List"
+msgstr "Wijnlijst"
+
+#: wine_cellar/apps/wine/templates/wine_list.html:21
+msgid "Filter & Sorting"
+msgstr "Filteren en sorteren"
+
+#: wine_cellar/apps/wine/templates/wine_list.html:28
+msgid "Narrow Your Selection"
+msgstr "Verfijn uw selectie"
+
+#: wine_cellar/apps/wine/templates/wine_list.html:36
+#: wine_cellar/apps/wine/templates/wine_map.html:38
+msgid "Clear all filters and reset the form"
+msgstr "Alle filters wissen en het formulier herstellen"
+
+#: wine_cellar/apps/wine/templates/wine_list.html:37
+#: wine_cellar/apps/wine/templates/wine_map.html:39
+msgid "Clear"
+msgstr "Wissen"
+
+#: wine_cellar/apps/wine/templates/wine_list.html:39
+#: wine_cellar/apps/wine/templates/wine_map.html:24
+#: wine_cellar/apps/wine/templates/wine_map.html:41
+msgid "Filter"
+msgstr "Filteren"
+
+#: wine_cellar/apps/wine/templates/wine_list.html:52
+msgid "There are no wines yet."
+msgstr "Er zijn nog geen wijnen."
+
+#: wine_cellar/apps/wine/templates/wine_map.html:5
+msgid "Map of your wines"
+msgstr "Kaart van uw wijnen"
+
+#: wine_cellar/apps/wine/templates/wine_map.html:54
+msgid "In stock"
+msgstr "Op voorraad"
+
+#: wine_cellar/apps/wine/templates/wine_map.html:58
+msgid "Out of stock"
+msgstr "Niet op voorraad"
+
+#: wine_cellar/apps/wine/templates/wine_scan.html:5
+msgid "Scan Barcode"
+msgstr "Barcode scannen"
+
+#: wine_cellar/apps/wine/templates/wine_scan.html:12
+msgid ""
+"Scan the barcode of a bottle to quickly add or remove a wine from your "
+"cellar."
+msgstr ""
+"Scan de barcode van een fles om snel een wijn aan uw kelder toe te voegen "
+"of eruit te verwijderen."
+
+#: wine_cellar/apps/wine/templates/wine_scan_multiple.html:4
+msgid "Multiple wines found"
+msgstr "Meerdere wijnen gevonden"
+
+#: wine_cellar/apps/wine/templates/wine_scan_multiple.html:12
+#, python-format
+msgid ""
+"This barcode (<strong>%(code)s</strong>) matches multiple vintages of the "
+"same wine in your cellar."
+msgstr ""
+"Deze barcode (<strong>%(code)s</strong>) hoort bij meerdere jaargangen van "
+"dezelfde wijn in uw kelder."
+
+#: wine_cellar/apps/wine/templates/wine_scan_multiple.html:14
+#, python-format
+msgid ""
+"Multiple wines in your cellar share the barcode <strong>%(code)s</strong>."
+msgstr ""
+"Meerdere wijnen in uw kelder hebben dezelfde barcode "
+"<strong>%(code)s</strong>."
+
+#: wine_cellar/apps/wine/templates/wine_scanned.html:4
+msgid "No wine found"
+msgstr "Geen wijn gevonden"
+
+#: wine_cellar/apps/wine/templates/wine_scanned.html:11
+#, python-format
+msgid "No wine with barcode <strong>%(code)s</strong> found."
+msgstr "Geen wijn gevonden met barcode <strong>%(code)s</strong>."
+
+#: wine_cellar/apps/wine/templates/wine_scanned.html:13
+msgid "Would you like to add a new wine with that barcode?"
+msgstr "Wilt u een nieuwe wijn met deze barcode toevoegen?"
+
+#: wine_cellar/apps/wine/templates/wine_scanned.html:16
+msgid "Scan again"
+msgstr "Opnieuw scannen"
+
+#: wine_cellar/apps/wine/templates/wine_scanned.html:18
+msgid "Add new wine"
+msgstr "Nieuwe wijn toevoegen"
+
+#: wine_cellar/apps/wine/templates/wine_upload_ai.html:18
+msgid "Create Wine with AI"
+msgstr "Wijn aanmaken met AI"
+
+#: wine_cellar/apps/wine/templates/wine_upload_ai.html:25
+msgid ""
+"To use ai-based wine creation a valid ai model and api key need to be "
+"configured. See <a href=\"https://the-broke-sommeliers.github.io/wine-cellar/"
+"setup/deployment/#ai-setup\">the docs</a> for more information."
+msgstr ""
+"Om met AI een wijn aan te maken, moet een geldig AI-model en een API-sleutel "
+"zijn ingesteld. Zie <a href=\"https://the-broke-sommeliers.github.io/wine-cellar/"
+"setup/deployment/#ai-setup\">de documentatie</a> voor meer informatie."
+
+#: wine_cellar/apps/wine/templates/wine_upload_ai.html:56
+msgid "Upload"
+msgstr "Uploaden"
+
+#: wine_cellar/apps/wine/templates/wine_upload_ai.html:63
+msgid "Uploading your photos…"
+msgstr "Uw foto's uploaden…"
+
+#: wine_cellar/apps/wine/templates/wine_upload_ai.html:74
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+#: wine_cellar/apps/wine/views.py:229
+msgid "A wine with these details already exists in your cellar:"
+msgstr "Er staat al een wijn met deze gegevens in uw kelder:"
+
+#: wine_cellar/apps/wine/views.py:425 wine_cellar/apps/wine/views.py:501
+msgid "A wine with these details already exists in your cellar."
+msgstr "Er staat al een wijn met deze gegevens in uw kelder."
+
+#: wine_cellar/apps/wine/views.py:690
+msgid "Removed automatically because the wine was deleted."
+msgstr "Automatisch verwijderd omdat de wijn is verwijderd."
+
+#: wine_cellar/apps/wine/views.py:885 wine_cellar/apps/wine/views.py:1180
+msgid "Could not start the AI request. Please try again."
+msgstr "Het AI-verzoek kon niet worden gestart. Probeer het opnieuw."
+
+#: wine_cellar/apps/wine/views.py:900 wine_cellar/apps/wine/views.py:1202
+msgid "This AI request has expired."
+msgstr "Dit AI-verzoek is verlopen."
+
+#: wine_cellar/apps/wine/views.py:1022
+msgid ""
+"Cannot delete the last vintage. Delete the wine instead to remove it "
+"entirely."
+msgstr ""
+"De laatste jaargang kan niet worden verwijderd. Verwijder de wijn om deze "
+"helemaal te verwijderen."
+
+#: wine_cellar/apps/wine/views.py:1046
+msgid "Removed automatically because the vintage was deleted."
+msgstr "Automatisch verwijderd omdat de jaargang is verwijderd."
+
+#: wine_cellar/conf/settings.py:158
+msgid "German"
+msgstr "Duits"
+
+#: wine_cellar/conf/settings.py:159
+msgid "French"
+msgstr "Frans"
+
+#: wine_cellar/conf/settings.py:160
+msgid "Dutch"
+msgstr "Nederlands"
+
+#: wine_cellar/conf/settings.py:161
+msgid "Swedish"
+msgstr "Zweeds"
+
+#: wine_cellar/conf/settings.py:162
+msgid "British English"
+msgstr "Brits Engels"
+
+#: wine_cellar/conf/settings.py:168
+msgid "Euro"
+msgstr "Euro"
+
+#: wine_cellar/conf/settings.py:169
+msgid "Dollar"
+msgstr "Dollar"
+
+#: wine_cellar/conf/settings.py:170
+msgid "Pound Sterling"
+msgstr "Britse pond"
+
+#: wine_cellar/templates/base.html:27
+msgid "What's New"
+msgstr "Wat is er nieuw"
+
+#: wine_cellar/templates/base.html:37
+msgid "Got it"
+msgstr "Begrepen"
+
+#: wine_cellar/templates/base.html:59 wine_cellar/templates/base.html:102
+msgid "Wines"
+msgstr "Wijnen"
+
+#: wine_cellar/templates/base.html:65 wine_cellar/templates/base.html:108
+msgid "Scan Wine"
+msgstr "Wijn scannen"
+
+#: wine_cellar/templates/base.html:68 wine_cellar/templates/base.html:111
+msgid "Map"
+msgstr "Kaart"
+
+#: wine_cellar/templates/base.html:75 wine_cellar/templates/base.html:118
+msgid "Django Admin"
+msgstr "Django-beheer"
+
+#: wine_cellar/templates/base.html:84 wine_cellar/templates/base.html:127
+msgid "Logout"
+msgstr "Uitloggen"
+
+#: wine_cellar/templates/base.html:89 wine_cellar/templates/base.html:132
+msgid "Login"
+msgstr "Inloggen"
+
+#: wine_cellar/templates/base.html:151
+msgid "Version"
+msgstr "Versie"
+
+#: wine_cellar/templates/includes/settings_sidebar.html:6
+msgid "General Settings"
+msgstr "Algemene instellingen"
+
+#: wine_cellar/templates/includes/settings_sidebar.html:9
+msgid "Email Addresses"
+msgstr "E-mailadressen"
+
+#: wine_cellar/templates/includes/settings_sidebar.html:12
+msgid "Change Password"
+msgstr "Wachtwoord wijzigen"
+
+#: wine_cellar/templates/includes/settings_sidebar.html:15
+msgid "Social Accounts"
+msgstr "Sociale accounts"
