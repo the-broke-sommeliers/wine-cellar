@@ -415,6 +415,10 @@ msgstr "Réglages"
 msgid "General"
 msgstr "Général"
 
+#: wine_cellar/apps/user/whats_new.py:27
+msgid "Wine Cellar is now available in Dutch."
+msgstr "Wine Cellar est maintenant disponible en néerlandais."
+
 #: wine_cellar/apps/user/whats_new.py:29
 msgid ""
 "As it's now the season, Federweisser and Federroter are now available as "

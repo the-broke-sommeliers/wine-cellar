@@ -3685,7 +3685,7 @@ brotli = [
 
 [[package]]
 name = "wine-cellar"
-version = "0.16.0rc0"
+version = "0.16.1rc0"
 source = { virtual = "." }
 dependencies = [
     { name = "celery" },
