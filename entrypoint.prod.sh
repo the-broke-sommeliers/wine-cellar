@@ -16,7 +16,7 @@ if [ "$CONTAINER_ROLE" = "web" ]
 then
 
 chown -R $(id -u):$(id -g) /home/app/web/staticfiles || true
-python manage.py migrate
+python -m wine_cellar.backup.guarded python manage.py migrate
 
 if ! cmp -s staticfiles_build/staticfiles.json staticfiles/staticfiles.json; then
     echo "Updating static files..."
@@ -24,7 +24,7 @@ if ! cmp -s staticfiles_build/staticfiles.json staticfiles/staticfiles.json; the
     cp -a staticfiles_build/. staticfiles/
 fi
 
-cat <<EOF | python manage.py shell || echo "Warning: admin superuser bootstrap failed" >&2
+cat <<EOF | python -m wine_cellar.backup.guarded python manage.py shell || echo "Warning: admin superuser bootstrap failed" >&2
 from django.contrib.auth import get_user_model
 
 User = get_user_model()  # get the currently active user model,
