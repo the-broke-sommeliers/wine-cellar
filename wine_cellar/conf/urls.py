@@ -66,8 +66,39 @@ from wine_cellar.apps.wine.views import (
     WineUploadAIView,
     health_check,
 )
+from wine_cellar.backup import admin_views as backup_admin
 
 urlpatterns = [
+    path(
+        "admin/backups/",
+        admin.site.admin_view(backup_admin.backup_index),
+        name="backup-admin",
+    ),
+    path(
+        "admin/backups/status/",
+        admin.site.admin_view(backup_admin.backup_status),
+        name="backup-status",
+    ),
+    path(
+        "admin/backups/inspect/",
+        admin.site.admin_view(backup_admin.backup_inspect),
+        name="backup-inspect",
+    ),
+    path(
+        "admin/backups/restore/<str:job_id>/",
+        admin.site.admin_view(backup_admin.backup_restore),
+        name="backup-restore",
+    ),
+    path(
+        "admin/backups/discard/<str:job_id>/",
+        admin.site.admin_view(backup_admin.backup_discard),
+        name="backup-discard",
+    ),
+    path(
+        "admin/backups/download/<str:filename>/",
+        admin.site.admin_view(backup_admin.backup_download),
+        name="backup-download",
+    ),
     path("admin/", admin.site.urls),
     path("accounts/", include("allauth.urls")),
     path("user/settings/", UserSettingsView.as_view(), name="user-settings"),
