@@ -2,6 +2,45 @@
 
 It is recommended to make periodic backups and ideally also before major version upgrades.
 
+## Portable ZIP backups
+
+A superuser can open **Manage backups** in Django admin to create and download
+a ZIP, or upload and inspect one before confirming a restore. The Celery worker
+must be running. Restoring replaces **all users, application data and media**.
+Users must sign in again using accounts from the backup.
+
+Alternatively, create a ZIP from the command line:
+
+```sh
+docker compose -f docker-compose.prod.yml exec -T web python manage.py backup create
+```
+
+Backups are stored in the `backup_volume` Docker volume at
+`/home/app/backups`. Protect them: they include password hashes and other
+private information. Arrange retention and off-host copies separately; for
+example, give Restic access to this volume. Configuration, Redis queues and
+sessions are not included. Pending tasks from before a restore are discarded.
+
+To restore a trusted ZIP, first place it in the backup volume and then run:
+
+```sh
+docker compose -f docker-compose.prod.yml exec web python manage.py backup restore /home/app/backups/your-backup.zip --yes
+```
+
+The application version and migrations must match. A recovery ZIP is created
+automatically before replacement. Backups and restores temporarily block
+application requests and tasks; stop external database and media writers too.
+Ensure the web, worker and Beat services share the configured coordination
+volume and have been recreated with the updated image and Compose file.
+
+If a restore is interrupted, first confirm the worker or command is no longer
+running. Find the operation ID with `python manage.py backup status` in the
+web container, then run `python manage.py backup recover --operation-id <id>
+--yes` there to roll back. Maintenance remains active if recovery fails; fix
+the error and retry. Keep the recovery ZIP until recovery succeeds.
+
+The existing database and media backup procedure remains available below.
+
 ## Backup
 
 ### Database Backup
