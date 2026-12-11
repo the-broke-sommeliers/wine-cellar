@@ -1,0 +1,15 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+{% block content %}
+    {% if request.user.is_superuser %}
+        <div class="module">
+            <table>
+                <caption>{% translate "Backups (beta)" %}</caption>
+                <tr>
+                    <th scope="row"><a href="{% url 'backup-admin' %}">{% translate "Manage backups" %} <small>({% translate "beta" %})</small></a></th>
+                </tr>
+            </table>
+        </div>
+    {% endif %}
+    {{ block.super }}
+{% endblock %}
