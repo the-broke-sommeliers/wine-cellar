@@ -3,7 +3,7 @@ import logging
 from datetime import timedelta
 
 import pycountry
-from celery import shared_task
+from celery import Task, shared_task
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
@@ -34,6 +34,28 @@ from wine_cellar.apps.wine.utils import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+@shared_task(base=Task, ignore_result=True)
+def create_backup_task(job_id):
+    from wine_cellar.backup.jobs import run_backup
+
+    run_backup(job_id)
+
+
+@shared_task(base=Task, ignore_result=True)
+def inspect_backup_task(job_id):
+    from wine_cellar.backup.jobs import run_inspection
+
+    run_inspection(job_id)
+
+
+@shared_task(base=Task, ignore_result=True)
+def restore_backup_task(job_id):
+    from wine_cellar.backup.jobs import run_restore
+
+    run_restore(job_id)
+
 
 AI_REQUEST_TIMEOUT = 60  # seconds
 AI_REPROMPT_TIMEOUT = 20  # seconds
