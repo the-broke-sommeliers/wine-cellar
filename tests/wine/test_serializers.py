@@ -271,3 +271,39 @@ def test_deserialize_ai_payload_resolves_size(size_factory):
     payload = {"name": "Wine", "size": size.pk}
     result = serializer.deserialize_ai_payload(payload)
     assert result["size"] == size
+
+
+@pytest.mark.django_db
+def test_serialize_relation_ignores_other_users_rows(user, user_factory):
+    Region.objects.create(name="Private Region", user=user_factory())
+    result = WineAiSerializer(user.pk).serialize_relation(
+        "Private Region", Region, multi=False
+    )
+    assert result == {"new": "Private Region"}
+
+
+@pytest.mark.django_db
+def test_serialize_relation_prefers_own_row_over_shared(user):
+    Grape.objects.create(name="Merlot", user=None)
+    own = Grape.objects.create(name="Merlot", user=user)
+    result = WineAiSerializer(user.pk).serialize_relation("Merlot", Grape, multi=True)
+    assert result == [own.pk]
+
+
+@pytest.mark.django_db
+def test_serialize_ai_payload_ignores_other_users_size(user, user_factory):
+    Size.objects.create(name=4.2, user=user_factory())
+    initial = WineAiSerializer(user.pk).serialize_ai_payload({"size": 4.2})
+    assert "size" not in initial
+
+
+@pytest.mark.django_db
+def test_deserialize_ai_payload_ignores_other_users_rows(user, user_factory):
+    other = user_factory()
+    region = Region.objects.create(name="Private Region", user=other)
+    size = Size.objects.create(name=0.75, user=other)
+    result = WineAiSerializer(user.pk).deserialize_ai_payload(
+        {"region": region.pk, "size": size.pk}
+    )
+    assert result["region"] is None
+    assert result["size"] is None
