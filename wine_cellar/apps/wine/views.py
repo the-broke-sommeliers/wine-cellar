@@ -365,7 +365,11 @@ class WineCreateView(AiPrefillMixin, WineBaseView):
         initial = super().get_initial()
         data = self._get_prefill_data()
         if data.get("initial"):
-            initial.update(WineAiSerializer().deserialize_ai_payload(data["initial"]))
+            initial.update(
+                WineAiSerializer(self.request.user.pk).deserialize_ai_payload(
+                    data["initial"]
+                )
+            )
         if token := self._get_prefill_token():
             initial["prefill_token"] = token
         _stash_pending_ai_images(initial, data.get("images", {}))

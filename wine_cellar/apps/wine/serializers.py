@@ -1,6 +1,7 @@
 import re
 
 import pycountry
+from django.db.models import F, Q
 
 from wine_cellar.apps.wine.models import (
     Appellation,
@@ -51,6 +52,15 @@ class WineAiSerializer:
         "appellation": {"model": Appellation, "multi": False},
     }
 
+    def __init__(self, user_id=None):
+        self.user_id = user_id
+
+    def _visible(self, model):
+        # Own rows sort last so they win over shared ones of the same name.
+        return model.objects.filter(Q(user=None) | Q(user_id=self.user_id)).order_by(
+            F("user").asc(nulls_first=True)
+        )
+
     def serialize_relation(self, value, model, multi=False):
         if multi:
             if value is None:
@@ -64,7 +74,7 @@ class WineAiSerializer:
                 )
 
         values = value if multi else [value]
-        objs = model.objects.filter(name__in=values).only("pk", "name")
+        objs = self._visible(model).filter(name__in=values).only("pk", "name")
         lookup = {o.name: o.pk for o in objs}
 
         result = []
@@ -87,7 +97,7 @@ class WineAiSerializer:
 
         values = value if multi else [value]
         pks = [v for v in values if isinstance(v, int)]
-        objs = {o.pk: o for o in model.objects.filter(pk__in=pks)}
+        objs = {o.pk: o for o in self._visible(model).filter(pk__in=pks)}
 
         result = []
         for v in values:
@@ -141,7 +151,7 @@ class WineAiSerializer:
 
         size_val = _normalize_size_liters(ai_json.get("size"))
         if size_val:
-            size_obj = Size.objects.filter(name=size_val).only("id").first()
+            size_obj = self._visible(Size).filter(name=size_val).only("id").last()
             if size_obj:
                 initial["size"] = size_obj.id
 
@@ -166,6 +176,6 @@ class WineAiSerializer:
 
         size_val = initial.get("size")
         if isinstance(size_val, int):
-            initial["size"] = Size.objects.filter(pk=size_val).first()
+            initial["size"] = self._visible(Size).filter(pk=size_val).first()
 
         return initial

@@ -415,7 +415,7 @@ def _process_ai_wine_upload(
         "sweetness",
     )
 
-    initial = WineAiSerializer().serialize_ai_payload(ai_json)
+    initial = WineAiSerializer(user_id).serialize_ai_payload(ai_json)
     if barcode:
         initial["barcode"] = barcode
 
