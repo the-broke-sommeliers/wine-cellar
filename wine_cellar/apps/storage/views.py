@@ -326,11 +326,10 @@ class StorageItemAddView(FormView):
         context = super().get_context_data(**kwargs)
         context["storage_cells_data"] = storage_picker_payload(self.request.user)
         context["is_edit"] = False
-        # Display-only - not scoped to request.user like form_valid()'s
-        # lookup: this is just the heading label, and re-renders on a form
-        # error must not 404 the whole page over an unrelated field error.
         context["vintage"] = get_object_or_404(
-            Vintage.objects.select_related("wine"), pk=self.kwargs["pk"]
+            Vintage.objects.select_related("wine"),
+            pk=self.kwargs["pk"],
+            wine__user=self.request.user,
         )
         return context
 
