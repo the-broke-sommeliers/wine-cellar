@@ -3,20 +3,39 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.16.0-rc.0 (2026-11-22)
+## 0.16.0 (2026-12-14)
 
 ### feat
 
+- **dutch**: added whats new update
+- **dutch**: added Dutch translation
 - add tasting notes and ai suggestions for tasting notes and food pairings
 
 - add wines per row setting for the wine list
 
 - keep card widths consistent
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
 - auto-update form on input change
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
 - support wider screens
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
 - **wine**: add menu photo mode to ai upload
 
 ### fix
+
+- scope ai serializer lookups to request user
+
+- scope vintage lookup in stock add view to request user
+
+- **deps**: update all non-major dependencies
+- **deps**: update dependency django to v6.1.4 [security]
+- radio buttons for ai adding of a wine
 
 - avoid double submit of auto-submitted filter form
 
@@ -30,6 +49,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - align filter box with first row of wine cards
 
 - **deps**: update all non-major dependencies
+
+### perf
+
+- **docker**: build static files and translations at image build time
 
 ### refactor
 
