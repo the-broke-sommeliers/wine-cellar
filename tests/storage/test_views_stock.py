@@ -113,8 +113,7 @@ def test_user_cant_add_stock_to_other_users_storage(
         data=data,
         follow=True,
     )
-    assert r.status_code == HTTPStatus.OK
-    assert r.context["form"].errors
+    assert r.status_code == HTTPStatus.NOT_FOUND
     assert other_storage.used_slots == 0
     assert StorageItem.objects.count() == 0
     data = {
@@ -128,6 +127,17 @@ def test_user_cant_add_stock_to_other_users_storage(
     assert r.status_code == HTTPStatus.NOT_FOUND
     assert other_storage.used_slots == 0
     assert StorageItem.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_user_cant_view_add_stock_for_other_users_vintage(
+    client, user, user_factory, wine_factory
+):
+    other_wine = wine_factory(user=user_factory(), name="Other Users Wine")
+    client.force_login(user)
+    r = client.get(reverse("stock-add", kwargs={"pk": other_wine.latest_vintage.pk}))
+    assert r.status_code == HTTPStatus.NOT_FOUND
+    assert "Other Users Wine" not in r.content.decode()
 
 
 @pytest.mark.django_db
