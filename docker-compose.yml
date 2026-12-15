@@ -7,12 +7,15 @@ services:
       sh -c "npm install && npm run watch & exec python manage.py runserver 0.0.0.0:8000"
     volumes:
       - .:/usr/src/app
+      - backup_volume:/backups
     ports:
       - 127.0.0.1:8000:8000
     env_file:
       - ./.env.dev
     environment:
       - CONTAINER_ROLE=web
+      - BACKUP_DIRECTORY=/backups
+      - BACKUP_COORDINATION_DIR=/backups
     depends_on:
       - db
       - redis
@@ -37,6 +40,12 @@ services:
     command: celery -A wine_cellar.conf worker -l info
     env_file:
       - ./.env.dev
+    environment:
+      - BACKUP_DIRECTORY=/backups
+      - BACKUP_COORDINATION_DIR=/backups
+    volumes:
+      - backup_volume:/backups
+      - ./media:/usr/src/app/media
     depends_on:
       web:
         condition: service_healthy
@@ -47,6 +56,10 @@ services:
     command: celery -A wine_cellar.conf beat -l info
     env_file:
       - ./.env.dev
+    environment:
+      - BACKUP_COORDINATION_DIR=/backups
+    volumes:
+      - backup_volume:/backups
     depends_on:
       web:
         condition: service_healthy
@@ -55,3 +68,4 @@ services:
 
 volumes:
   postgres_data:
+  backup_volume:

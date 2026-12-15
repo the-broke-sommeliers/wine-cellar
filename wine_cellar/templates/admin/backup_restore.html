@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}
+    <div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Home" %}</a> / <a href="{% url 'backup-admin' %}">{% translate "Backups" %}</a> / {% translate "Confirm restore" %}</div>
+{% endblock %}
+{% block content %}
+    <div id="content-main">
+        <p class="errornote">{% translate "Restoring replaces all existing users, data and uploads in this installation. You will be signed out and must use an account from the backup." %}</p>
+        <p>{% translate "A recovery backup of the current installation will be created before anything is replaced. The application will be unavailable during restore." %}</p>
+        <p>{% translate "Backup created" %}: {{ inspection.created_at }}<br>
+        {% translate "Backup version" %}: {{ inspection.application_version }}</p>
+        <form method="post">
+            {% csrf_token %}
+            <p>
+                <label>
+                    <input type="checkbox" name="confirm" value="replace" required>
+                    {% translate "I understand that all current data and uploads will be replaced." %}
+                </label>
+            </p>
+            <input type="submit" value="{% translate 'Restore backup' %}">
+            <a href="{% url 'backup-admin' %}">{% translate "Cancel" %}</a>
+        </form>
+    </div>
+{% endblock %}

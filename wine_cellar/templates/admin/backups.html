@@ -1,0 +1,109 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+{% block extrastyle %}{{ block.super }}<script src="{% static 'backup/status.js' %}" defer></script>{% endblock %}
+{% block breadcrumbs %}
+    <div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Home" %}</a> / {% translate "Backups" %}</div>
+{% endblock %}
+{% block content %}
+    <div id="content-main">
+        <p class="warning"><strong>{% translate "Beta" %}:</strong> {% translate "Backup and restore is still being tested. Keep an additional copy of your data before restoring." %}</p>
+        <p>{% translate "Backups include private account data. Store them securely. The application is temporarily unavailable while a backup is created." %}</p>
+        <form method="post">
+            {% csrf_token %}
+            <input type="submit" value="{% translate 'Create backup' %}">
+        </form>
+        <h2>{% translate "Backup operations" %}</h2>
+        {% if jobs %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% translate "Started" %}</th>
+                        <th>{% translate "User" %}</th>
+                        <th>{% translate "Action" %}</th>
+                        <th>{% translate "Status" %}</th>
+                        <th>{% translate "Result" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                        <tr>
+                            <td>{{ job.created_at }}</td>
+                            <td>{{ job.username }}</td>
+                            <td>
+                                {% if job.kind == "inspection" %}
+                                    {% translate "Inspect" %}
+                                {% elif job.kind == "restore" %}
+                                    {% translate "Restore" %}
+                                {% else %}
+                                    {% translate "Create backup" %}
+                                {% endif %}
+                            </td>
+                            <td{% if job.status == "queued" or job.status == "running" %} data-backup-status="{% url 'backup-status' %}?id={{ job.id }}" data-backup-index="{% url 'backup-admin' %}" data-status-error="{% translate 'Unable to check status; retrying.' %}"{% if restore_status.id == job.id %} data-status-token="{{ restore_status.token }}"{% endif %}{% endif %}>{{ job.status }}</td>
+                            <td data-backup-result
+                                data-download-label="{% translate 'Download backup' %}">
+                                {% if job.error %}{{ job.error }}{% endif %}
+                                {% if job.kind == "backup" and job.status == "succeeded" and job.archive in archives %}
+                                    <a href="{% url 'backup-download' job.archive %}">{% translate "Download backup" %}</a>
+                                {% endif %}
+                                {% if job.inspection %}
+                                    <p>{% translate "ZIP structure and checksums are valid." %}</p>
+                                    <p>{% translate "Created" %}: {{ job.inspection.created_at }}<br>
+                                        {% translate "Backup version" %}: {{ job.inspection.application_version }}<br>
+                                    {% translate "This installation's version" %}: {{ job.inspection.current_version }}</p>
+                                    {% if job.inspection.issues %}
+                                        <ul>
+                                            {% for issue in job.inspection.issues %}
+                                                {% if issue == "version" %}
+                                                    <li>{% translate "The application version does not match this installation." %}</li>
+                                                {% endif %}
+                                                {% if issue == "migrations" %}
+                                                    <li>{% translate "The database migrations do not match this installation." %}</li>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <p>{% translate "The application version and migrations match." %}</p>
+                                    {% endif %}
+                                    {% if job.can_restore %}
+                                        <p><a href="{% url 'backup-restore' job.id %}">{% translate "Restore this backup" %}</a></p>
+                                        <form method="post" action="{% url 'backup-discard' job.id %}">
+                                            {% csrf_token %}
+                                            <input type="submit" value="{% translate 'Discard uploaded ZIP' %}">
+                                        </form>
+                                    {% endif %}
+                                {% endif %}
+                                {% if job.recovery %}<p>{% translate "Recovery backup" %}: {{ job.recovery }}</p>{% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p>{% translate "If a backup is queued, the Celery worker must be running. For failed backups, check the server logs." %}</p>
+            <p>{% translate "If a backup is interrupted, check the server logs. If maintenance is still active, use the backup status and recover commands in the backup plan after verifying the backup has stopped." %}</p>
+        {% else %}
+            <p>{% translate "No admin backup operations yet." %}</p>
+        {% endif %}
+        <h2>{% translate "Available backups" %}</h2>
+        <ul data-backup-list{% if not archives %} hidden{% endif %}>
+            {% for archive in archives %}
+                <li><a href="{% url 'backup-download' archive %}">{{ archive }}</a></li>
+            {% endfor %}
+        </ul>
+        <p data-backup-empty{% if archives %} hidden{% endif %}>{% translate "No backups available." %}</p>
+        <h2>{% translate "Inspect a backup" %}</h2>
+        <p>{% translate "Inspect a ZIP before restoring. This does not change any data." %}</p>
+        <p>{% translate "Checksums detect corruption, not whether the backup is from a trusted source. Restore only backups you trust." %}</p>
+        <form method="post"
+              action="{% url 'backup-inspect' %}"
+              enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="backup-archive">{% translate "Backup ZIP" %}</label>
+            <input id="backup-archive"
+                   type="file"
+                   name="archive"
+                   accept=".zip,application/zip"
+                   required>
+            <input type="submit" value="{% translate 'Inspect backup' %}">
+        </form>
+    </div>
+{% endblock %}

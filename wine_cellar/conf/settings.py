@@ -59,6 +59,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "wine_cellar.backup.middleware.BackupMaintenanceMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -72,6 +73,9 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
 ]
+
+BACKUP_COORDINATION_DIR = os.environ.get("BACKUP_COORDINATION_DIR", "")
+BACKUP_DIRECTORY = os.environ.get("BACKUP_DIRECTORY", "")
 
 ROOT_URLCONF = "wine_cellar.conf.urls"
 
