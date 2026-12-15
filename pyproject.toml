@@ -22,7 +22,7 @@ dependencies = [
     "django-webpack-loader==3.2.4",
     "django-widget-tweaks==1.6.0",
     "fastmcp==4.2.7",
-    "litellm==1.112.2",
+    "litellm==1.112.3",
     "pillow==13.0.0",
     "pycountry==26.2.16",
     "requests==2.34.2",
