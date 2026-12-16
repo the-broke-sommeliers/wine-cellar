@@ -23,7 +23,7 @@ services:
       retries: 5
       start_period: 20s
   db:
-    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    image: postgres:19@sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553
     volumes:
       - postgres_data:/var/lib/postgresql/data/
     environment:
